@@ -561,8 +561,8 @@ Box_mem_to_mem(xb,yb);
 Rect wiz_ch(Vec2D(xb+10,yb+40), Vec2D( 460,100));
 wiz_ch.SetRoundness(15);
 wiz_ch.Draw(CouleurFond.WithAlpha(0.5));
-petitchiffre.Print("Selected Channels:   /",(xb+20), (yb+55));
-petitchiffre.Print(ol::ToString(number_inchannels),(xb+170), (yb+55));
+petitchiffre.Print("Selected Channels:",(xb+20), (yb+55));
+petitchiffre.Print(ol::ToString(number_inchannels),(xb+20)+petitchiffre.TextWidth("Selected Channels: "), (yb+55));
 for(int ly=0;ly<5;ly++)
 {
 petitpetitchiffre.Print(show_buff_wizIN[ly+position_ligne_wizard_in],(xb+30), (yb+75)+(ly*15));
@@ -605,8 +605,8 @@ wc_scrollbar_logic(W_WIZARD, xb+452, yb+278, 86, &position_ligne_wizard_out, tot
                    &wizard_out_scroll_dragging, &wizard_out_scroll_start_y, &wizard_out_scroll_start_pos);
 wc_scrollbar_draw(xb+452, yb+278, 86, position_ligne_wizard_out, tot, 5, wizard_out_scroll_dragging);
 }
-petitchiffre.Print("To Channels:   /",(xb+20), (yb+285));
-petitchiffre.Print(ol::ToString(number_outchannels),(xb+170), (yb+285));
+petitchiffre.Print("To Channels:",(xb+20), (yb+285));
+petitchiffre.Print(ol::ToString(number_outchannels),(xb+20)+petitchiffre.TextWidth("To Channels: "), (yb+285));
 for(int ly=0;ly<5;ly++)
 {
 petitpetitchiffre.Print(show_buff_wizOUT[ly+position_ligne_wizard_out],(xb+30), (yb+300)+(ly*15));
