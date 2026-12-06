@@ -7275,6 +7275,7 @@ rest(10);
 
 }
 
+devval_repair_unset_fixtures();   // [devices] appareils jamais regles dans une memoire (tout a 0) -> home
 refresh_mem_onstage(position_onstage);
 refresh_mem_onpreset(position_preset);
 
@@ -7287,7 +7288,14 @@ for(int _o=1;_o<514;_o++)
     bool _recorded=false;
     for(int _m=0;_m<(int)mem_existantes_size && !_recorded;_m++)
         if(MemoiresExistantes[_m] && Memoires_devval[_m][_o]!=0) _recorded=true;
-    if(!_recorded) output_devval[_o]=output_devdefault[_o];
+    if(!_recorded)
+    {
+        output_devval[_o]=output_devdefault[_o];
+        devval_preset[_o]=output_devdefault[_o];
+        // [devices] aucune cue ne regle cet output (vieux show, ou appareil patche apres les cues) :
+        // les cues prennent la valeur home au lieu de 0 (0 = shutter ferme / couleur noire = eteint au rappel)
+        for(int _m=0;_m<10000;_m++) Memoires_devval[_m][_o]=output_devdefault[_o];
+    }
 }
 
 detect_mem_before_one();

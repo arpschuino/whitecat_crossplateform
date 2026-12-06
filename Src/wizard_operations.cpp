@@ -165,7 +165,7 @@ for(int cho=0;cho<513;cho++)
 {
 Memoires[pm][cho]=0;
 }
-for(int o=0;o<514;o++){Memoires_devval[pm][o]=0;} // [devices] attributs des fixtures suivent la memoire
+devval_fill_default(pm); // [devices] case videe : attributs a home (pas 0 = eteint)
 Times_Memoires[pm][0]=0.0;
 Times_Memoires[pm][1]=0.0;
 Times_Memoires[pm][2]=0.0;
@@ -270,7 +270,7 @@ for(int cho=0;cho<513;cho++)
 {
 Memoires[pm][cho]=0;
 }
-for(int o=0;o<514;o++){Memoires_devval[pm][o]=0;} // [devices] attributs des fixtures suivent la memoire
+devval_fill_default(pm); // [devices] case videe : attributs a home (pas 0 = eteint)
 Times_Memoires[pm][0]=0.0;
 Times_Memoires[pm][1]=0.0;
 Times_Memoires[pm][2]=0.0;
@@ -345,7 +345,7 @@ for(int cho=0;cho<513;cho++)
 {
 Memoires[pm][cho]=0;
 }
-for(int o=0;o<514;o++){Memoires_devval[pm][o]=0;} // [devices] attributs des fixtures suivent la memoire
+devval_fill_default(pm); // [devices] case videe : attributs a home (pas 0 = eteint)
 Times_Memoires[pm][0]=0.0;
 Times_Memoires[pm][1]=0.0;
 Times_Memoires[pm][2]=0.0;

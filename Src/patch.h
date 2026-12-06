@@ -47,7 +47,19 @@ extern unsigned short output_devval[514];      // [devices] valeur vivante 16 bi
                                                //           Ecrit par l'editeur de la fenetre Control Fixtures + palettes.
 extern bool           devval_frozen[514];     // [devices] attribut gele (par output coarse) : sortie = devval_freeze_val
 extern unsigned short devval_freeze_val[514]; // [devices] valeur gelee 16 bit (capturee a la sortie du moment)
-extern unsigned short devval_preset[514];      // [devices] endpoint "cue entrante" du crossfade (analogue de bufferBlind) ;
+extern unsigned short devval_preset[514];
+// [devices] Buffer d'attributs EDITE par Control Fixtures : la scene (output_devval) hors blind,
+// la cue en preparation (devval_preset) en blind -- meme logique que bufferSaisie / bufferBlind.
+unsigned short* devval_edit_buffer();
+// Enregistre dans la memoire <mem> les attributs du buffer edite (scene ou blind) : tous, ou seulement
+// ceux des appareils dont le circuit est selectionne (Modify).
+void devval_record_all(int mem);
+void devval_record_selected(int mem);
+// [devices] Attributs "jamais regles" = valeurs HOME du patch (defaut GDTF : shutter ouvert, couleurs
+// a fond, pan/tilt au centre...), pas 0 (0 = shutter ferme / couleur noire -> appareil eteint).
+void devval_fill_default(int mem);                        // toute une memoire -> home
+void devval_home_new_fixture(const wc::Fixture& fx);      // nouvel appareil : ses outputs -> home dans toutes les memoires + scene + preset      // [devices] endpoint "cue entrante" du crossfade (analogue de bufferBlind) ;
+int  devval_repair_unset_fixtures();   // memoire ou TOUS les attributs d'un appareil valent 0 = jamais regle -> home (retourne le nb de reparations)
                                                //           rempli par refresh_mem_onpreset depuis Memoires_devval[preset].
                                                //           Le hot path interpole output_devval -> devval_preset via niveauX2.
 extern char string_monitor_patch[1024];

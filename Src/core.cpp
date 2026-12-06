@@ -3564,8 +3564,8 @@ int record_memory(int mem_is)
         }
         Selected_Channel[u]=0;
     }
-    // [devices] capture des valeurs d'attributs devices (par output) avec la cue
-    for (int o=1; o<514; o++) { Memoires_devval[mem_is][o]=output_devval[o]; }
+    // [devices] capture des attributs devices avec la cue : scene, ou cue en preparation en blind
+    devval_record_all(mem_is);
     ratio_cross_manuel[mem_is]=ratio_X1X2_together;
     return(0);
 }

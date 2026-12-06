@@ -136,7 +136,7 @@ for (int a=0;a<514;a++)
 bufferSaisie[a]=bufferBlind[a];
 }
 // [devices] la cue qui arrive sur scene impose ses attributs devices (LTP snap en fin de GO)
-for (int o=1;o<514;o++) { output_devval[o]=Memoires_devval[mem_is_now_onstage][o]; }
+for (int o=1;o<514;o++) { output_devval[o]=devval_preset[o]; }   // = bufferSaisie=bufferBlind : la cue preparee (blind compris) passe en scene
 stage_is_crossfade_snapshot=0;// [show change] scene = memoire en scene : comparaison a nouveau valable
 detect_mem_preset();
 refresh_mem_onpreset(position_preset);
@@ -190,6 +190,7 @@ else if( index_do_dock==1 && index_affect_time==0 )
  }
  Selected_Channel[dc]=0;
  }
+ devval_record_all(mem_is);   // [devices] attributs aussi (scene ou blind) -- n'etaient pas enregistres
  index_do_dock=0;
  ratio_cross_manuel[mem_is]= ratio_X1X2_together;
 }
@@ -197,6 +198,7 @@ else if( index_do_dock==0 && index_do_modify==1 && index_do_report==0 && index_a
 {
  for (int dc=1;dc<514;dc++)
  {
+ if(dc==1){ devval_record_selected(mem_is); }   // [devices] attributs des appareils selectionnes (avant de vider la selection)
  if(Selected_Channel[dc]==1)
  {
  if(index_blind==0)

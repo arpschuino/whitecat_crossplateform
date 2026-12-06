@@ -48,6 +48,83 @@ WWWWWWWW           C  WWWWWWWW   |
 #include "gestionaire_fenetres2.h"   // [devices] add_a_window / substract_a_window (bouton Patch device)
 
 // ============================================================================
+// [devices] Blind des attributs : buffer edite + enregistrement (cf. patch.h)
+// ============================================================================
+unsigned short* devval_edit_buffer()
+{
+    return (index_blind==1) ? devval_preset : output_devval;
+}
+void devval_record_all(int mem)
+{
+    if(mem<0 || mem>9999) return;
+    unsigned short* src = devval_edit_buffer();
+    for (int o=1; o<514; o++) { Memoires_devval[mem][o]=src[o]; }
+}
+void devval_record_selected(int mem)
+{
+    if(mem<0 || mem>9999) return;
+    unsigned short* src = devval_edit_buffer();
+    for(size_t f=0; f<wc_patch.size(); f++){
+        if(wc_patch[f].channels.empty()) continue;
+        int circ=(int)wc_patch[f].channels[0].circuit;
+        if(circ<1 || circ>512 || Selected_Channel[circ]!=1) continue;
+        for(size_t c=0;c<wc_patch[f].channels.size();c++){
+            const wc::Channel& ch=wc_patch[f].channels[c];
+            if(ch.attribute==wc::ATTR_DIMMER) continue;
+            int o=(int)ch.coarse_addr;
+            if(o>0 && o<514) Memoires_devval[mem][o]=src[o];
+        }
+    }
+}
+
+void devval_fill_default(int mem)
+{
+    if(mem<0 || mem>9999) return;
+    for (int o=0; o<514; o++) { Memoires_devval[mem][o]=output_devdefault[o]; }
+}
+void devval_home_new_fixture(const wc::Fixture& fx)
+{
+    for(size_t c=0;c<fx.channels.size();c++){
+        const wc::Channel& ch=fx.channels[c];
+        if(ch.attribute==wc::ATTR_DIMMER) continue;
+        int o=(int)ch.coarse_addr;
+        if(o<1 || o>513) continue;
+        for(int m=0;m<10000;m++){ Memoires_devval[m][o]=ch.home; }
+        output_devval[o]=ch.home;
+        devval_preset[o]=ch.home;
+    }
+}
+
+// Une memoire ou TOUS les attributs non-Dimmer d'un appareil valent 0 n'a jamais regle cet appareil
+// (enregistree avant son patch, ou par un chemin qui n'enregistrait pas les attributs) : une vraie cue
+// avec obturateur, couleurs, pan, tilt, zoom... tous a 0 n'a pas de sens -> valeurs home.
+int devval_repair_unset_fixtures()
+{
+    int repaired=0;
+    for(size_t f=0; f<wc_patch.size(); f++){
+        int outs[64]; unsigned short homes[64]; int n=0;
+        for(size_t c=0;c<wc_patch[f].channels.size() && n<64;c++){
+            const wc::Channel& ch=wc_patch[f].channels[c];
+            if(ch.attribute==wc::ATTR_DIMMER) continue;
+            int o=(int)ch.coarse_addr;
+            if(o<1 || o>513) continue;
+            outs[n]=o; homes[n]=ch.home; n++;
+        }
+        if(n==0) continue;
+        bool any_home=false; for(int k=0;k<n;k++) if(homes[k]!=0) any_home=true;
+        if(!any_home) continue;                       // home tout a 0 : rien a reparer
+        for(int m=0;m<10000;m++){
+            if(MemoiresExistantes[m]!=1) continue;
+            bool all0=true; for(int k=0;k<n && all0;k++) if(Memoires_devval[m][outs[k]]!=0) all0=false;
+            if(!all0) continue;
+            for(int k=0;k<n;k++) Memoires_devval[m][outs[k]]=homes[k];
+            repaired++;
+        }
+    }
+    return repaired;
+}
+
+// ============================================================================
 // [Fixtures] Pont entre le modele wc_patch (source de verite) et les tableaux
 // legacy que le rendu balaie (cohabitation). Voir wc_fixture.h.
 // ============================================================================
@@ -185,6 +262,7 @@ int create_rgb_device_at(int base, int circuit)
         fx.channels.push_back(ch);
     }
     wc_patch.push_back(fx);
+    devval_home_new_fixture(wc_patch.back());   // [devices] memoires existantes : ses attributs a home (pas 0 = eteint)
 
     rebuild_patch_from_fixtures();   // modele -> tableaux legacy (le rendu balaie ceux-ci)
     return 0;
@@ -248,6 +326,7 @@ int create_mac_aura_at(int base, int circuit)
       ch.coarse_addr=(uint16_t)(base+9+k); ch.circuit=(uint16_t)circuit; fx.channels.push_back(ch); }
 
     wc_patch.push_back(fx);
+    devval_home_new_fixture(wc_patch.back());   // [devices] memoires existantes : ses attributs a home (pas 0 = eteint)
     rebuild_patch_from_fixtures();
 
     // [devices] valeurs vivantes de test (echelle 16 bit x257) : la lyre est visible tout de suite
@@ -295,6 +374,7 @@ int create_device_from_gdtf_at(const char* xmlpath, int mode_index, int base, in
     }
 
     wc_patch.push_back(fx);
+    devval_home_new_fixture(wc_patch.back());   // [devices] memoires existantes : ses attributs a home (pas 0 = eteint)
     rebuild_patch_from_fixtures();
 
     // [devices] valeurs par defaut GDTF (Default de chaque canal) posees dans output_devval :

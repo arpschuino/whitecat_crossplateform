@@ -203,11 +203,12 @@ static int fxc_build_display(std::string* out, int maxn)
 
 // Valeur affichee d'un attribut + drapeau "mixte" (plusieurs devices selectionnes aux valeurs
 // differentes -> le nombre n'a plus de sens, on affichera "..."). Pour Int : bufferSaisie[circuit].
-static void fxc_value_and_mixed(const std::string& key, int& val, bool& mixed)
+static void fxc_value_and_mixed(const std::string& key, int& val, bool& mixed, bool stage=false)
 {
     mixed=false; int first=-1;
     if(fxc_is_int(key)){
-        for(int c=1;c<514;c++) if(Selected_Channel[c]==1){ int v=(int)bufferSaisie[c]; if(first<0)first=v; else if(v!=first) mixed=true; }
+        unsigned short* ib = stage ? bufferSequenciel : ((index_blind==1)?bufferBlind:bufferSaisie);   // [blind] cue en preparation ; stage = niveau en scene (comme l espace circuits)
+        for(int c=1;c<514;c++) if(Selected_Channel[c]==1){ int v=(int)ib[c]; if(first<0)first=v; else if(v!=first) mixed=true; }
         val = first<0?0:first; return;
     }
     for(size_t f=0; f<wc_patch.size(); f++){
@@ -218,7 +219,7 @@ static void fxc_value_and_mixed(const std::string& key, int& val, bool& mixed)
             const wc::Channel& ch=wc_patch[f].channels[c];
             if(ch.attribute==wc::ATTR_DIMMER) continue;
             if(fxc_chan_key(ch)!=key) continue;
-            int v=(int)output_devval[ch.coarse_addr];
+            int v=(int)(stage ? output_devval : devval_edit_buffer())[ch.coarse_addr];   // [blind] scene ou cue en preparation
             if(first<0)first=v; else if(v!=first) mixed=true;
             break;
         }
@@ -310,9 +311,9 @@ static void fxc_step_slot(const std::string& key, int dir)
             if(ch.slots.size()>=2){
                 int o=(int)ch.coarse_addr;
                 if(o>0 && o<514){
-                    int idx=fxc_slot_index(&ch,(int)output_devval[o]); if(idx<0) idx=0;
+                    int idx=fxc_slot_index(&ch,(int)devval_edit_buffer()[o]); if(idx<0) idx=0;
                     idx+=dir; if(idx<0)idx=0; if(idx>=(int)ch.slots.size())idx=(int)ch.slots.size()-1;
-                    output_devval[o]=ch.slots[idx].from16;
+                    devval_edit_buffer()[o]=ch.slots[idx].from16;
                 }
             }
             break;
@@ -335,7 +336,7 @@ static void fxc_set_slot(const std::string& key, int idx)
                 int o=(int)ch.coarse_addr;
                 if(o>0 && o<514){
                     int i2=idx; if(i2<0)i2=0; if(i2>=(int)ch.slots.size())i2=(int)ch.slots.size()-1;
-                    output_devval[o]=ch.slots[i2].from16;
+                    devval_edit_buffer()[o]=ch.slots[i2].from16;
                 }
             }
             break;
@@ -363,7 +364,7 @@ void fxc_apply_delta(const char* name, int delta)
     if(fxc_is_int(key))   // level : applique a TOUS les circuits selectionnes (classiques + devices)
     {
         for(int c=1;c<514;c++)
-            if(Selected_Channel[c]==1){ int v=(int)bufferSaisie[c]+delta; if(v<0)v=0; if(v>65535)v=65535; bufferSaisie[c]=(unsigned short)v; }
+            if(Selected_Channel[c]==1){ unsigned short* ib=(index_blind==1)?bufferBlind:bufferSaisie; int v=(int)ib[c]+delta; if(v<0)v=0; if(v>65535)v=65535; ib[c]=(unsigned short)v; }
         return;
     }
     for(size_t f=0; f<wc_patch.size(); f++)
@@ -377,7 +378,7 @@ void fxc_apply_delta(const char* name, int delta)
             if(ch.attribute==wc::ATTR_DIMMER) continue;
             if(fxc_chan_key(ch)!=key) continue;
             int o=(int)ch.coarse_addr;
-            if(o>0 && o<514){ int v=(int)output_devval[o]+delta; if(v<0)v=0; if(v>65535)v=65535; output_devval[o]=(unsigned short)v; }
+            if(o>0 && o<514){ unsigned short* b=devval_edit_buffer(); int v=(int)b[o]+delta; if(v<0)v=0; if(v>65535)v=65535; b[o]=(unsigned short)v; }
             break; // 1 channel de cet attribut par device
         }
     }
@@ -388,7 +389,7 @@ void fxc_apply_delta(const char* name, int delta)
 static void fxc_apply_home(const std::string& key)
 {
     if(fxc_is_int(key)){
-        for(int c=1;c<514;c++) if(Selected_Channel[c]==1) bufferSaisie[c]=0;
+        for(int c=1;c<514;c++) if(Selected_Channel[c]==1){ if(index_blind==1) bufferBlind[c]=0; else bufferSaisie[c]=0; }
         return;
     }
     for(size_t f=0; f<wc_patch.size(); f++){
@@ -400,7 +401,7 @@ static void fxc_apply_home(const std::string& key)
             if(ch.attribute==wc::ATTR_DIMMER) continue;
             if(fxc_chan_key(ch)!=key) continue;
             int o=(int)ch.coarse_addr;
-            if(o>0&&o<514) output_devval[o]=output_devdefault[o];
+            if(o>0&&o<514) devval_edit_buffer()[o]=output_devdefault[o];
             break;
         }
     }
@@ -602,8 +603,12 @@ static std::string fxc_value_text(const std::string& key, int refval, bool mixed
 //   BAS  = valeur DMX (continu) OU declencheur du menu de modes " nom v " (slotted).
 // slotted (canal a modes) = facon EOS : la molette reste (plage continue) ET un declencheur de menu
 // en bas. mixed = plusieurs devices aux valeurs differentes -> "..." au lieu du nombre/mode.
+// [blind] deux valeurs empilees sous la molette (scene / preset) : la rangee home + F descend d'une ligne
+static inline int fxc_blind_dy(){ return (index_blind==1) ? 12 : 0; }
+
 static void fxc_draw_encoder(int cx, int cy, const std::string& key, int refval, bool mixed, bool hovered,
-                             bool slotted, const std::string& slotName)
+                             bool slotted, const std::string& slotName,
+                             bool show_stage=false, int stageval=0, bool stagemixed=false)
 {
     int w = FXC_ROL_W, h = FXC_ROL_H;
     int left = cx - w/2, top = cy - h/2;
@@ -667,7 +672,13 @@ static void fxc_draw_encoder(int cx, int cy, const std::string& key, int refval,
         petitchiffre.Print(sn.c_str(), cx - 6 - petitchiffre.TextWidth(sn.c_str())/2, by);
     } else {
         std::string vs = fxc_value_text(key, refval, mixed);   // physique (unite) si pertinent, sinon %/DMX
-        petitchiffre.Print(vs.c_str(), cx - petitchiffre.TextWidth(vs.c_str())/2, by);
+        if(show_stage){   // [blind] comme l'espace circuits : scene (blanc) | preset (rouge)
+            std::string ss = fxc_value_text(key, stageval, stagemixed);
+            petitchiffre.Print(ss.c_str(), cx - petitchiffre.TextWidth(ss.c_str())/2, by);                 // scene
+            petitchiffrerouge.Print(vs.c_str(), cx - petitchiffrerouge.TextWidth(vs.c_str())/2, by + 12);  // preset (dessous)
+        } else {
+            petitchiffre.Print(vs.c_str(), cx - petitchiffre.TextWidth(vs.c_str())/2, by);
+        }
     }
 }
 
@@ -739,7 +750,7 @@ static bool fxc_dropdown_geom(int xf, int yf, const wc::Channel*& ch,
     maxsc = nb - vis; if(maxsc<0) maxsc=0;
     if(g_fxc_drop_scroll>maxsc)g_fxc_drop_scroll=maxsc; if(g_fxc_drop_scroll<0)g_fxc_drop_scroll=0;
     lw = has_sc ? w-16 : w-4;
-    int o=(ch->coarse_addr>0 && ch->coarse_addr<514) ? (int)output_devval[ch->coarse_addr] : 0;
+    int o=(ch->coarse_addr>0 && ch->coarse_addr<514) ? (int)devval_edit_buffer()[ch->coarse_addr] : 0;
     active = fxc_slot_index(ch, o);
     return true;
 }
@@ -789,7 +800,7 @@ int fixturectl_window(int xf, int yf)
     FixturePanel.SetRoundness(15);
     FixturePanel.SetLineWidth(epaisseur_bordure_fenetre);
     FixturePanel.Draw(CouleurFond);
-    if (window_focus_id == W_FIXTURECTL) { FixturePanel.DrawOutline(CouleurFader); }
+    if (window_focus_id == W_FIXTURECTL) { FixturePanel.DrawOutline(CouleurFader); }   // (blind : signale par le badge + valeurs rouges, pas par le cadre)
     else                                 { FixturePanel.DrawOutline(CouleurLigne); }
 
     neuro.Print("CONTROL FIXTURES", xf + 100, yf + 30);
@@ -806,6 +817,14 @@ int fixturectl_window(int xf, int yf)
     if(nsel==0) sprintf(hdr, "Select one or more channels");
     else        sprintf(hdr, "%d channel(s) selected", nsel);
     petitchiffre.Print(hdr, xf + 30, yf + 52);
+    if(index_blind==1)   // [blind] badge : les molettes reglent la memoire en preset, pas la scene
+    {
+        char bl[48]; snprintf(bl, sizeof(bl), "BLIND : preset %d.%d", position_preset/10, position_preset%10);
+        int bx = xf + 30 + petitchiffre.TextWidth(hdr) + 14;
+        Rect Badge(Vec2D(bx, yf + 39), Vec2D(petitchiffre.TextWidth(bl) + 14, 18)); Badge.SetRoundness(5);
+        Badge.Draw(CouleurSurvol);   // meme rouge que le bouton BLIND allume (command_button_view 754)
+        petitchiffre.Print(bl, bx + 7, yf + 52);
+    }
 
     // colonne de filtres de categorie a gauche (afficher/masquer par categorie)
     {
@@ -838,7 +857,7 @@ int fixturectl_window(int xf, int yf)
     // clip : borne gauche juste APRES les boutons (pas VL) -> le texte (en-tetes) peut s'afficher dans
     // la zone libre entre les boutons et la 1re roue ; borne droite = bord fenetre.
     int clipLeft = xf + FXC_LEFT_X + FXC_LEFT_W + 3;
-    int clipTop = cy - FXC_ROL_H/2 - 36, clipBot = cy + FXC_ROL_H/2 + 44;   // au-dessus des en-tetes de categorie
+    int clipTop = cy - FXC_ROL_H/2 - 36, clipBot = cy + FXC_ROL_H/2 + 44 + fxc_blind_dy();   // au-dessus des en-tetes de categorie
     Canvas::SetClipping(clipLeft, clipTop, VR-clipLeft, clipBot-clipTop);
 
     int prev_cat_all=-1, prev_scx_all=0, prev_vis_cat=-1;
@@ -876,6 +895,10 @@ int fixturectl_window(int xf, int yf)
             std::string slotName;
             if(slotted){ int si=fxc_slot_index(refCh, val); if(si>=0) slotName=refCh->slots[si].name; }
             if(btnlist) fxc_draw_buttonlist(scx, cy, disp[i], refCh, fxc_slot_index(refCh, val), mixed, hov);
+            else if(index_blind==1){   // [blind] afficher aussi la valeur en scene
+                int sval; bool smixed; fxc_value_and_mixed(disp[i], sval, smixed, true);
+                fxc_draw_encoder(scx, cy, disp[i], val, mixed, hov, slotted, slotName, true, sval, smixed);
+            }
             else        fxc_draw_encoder(scx, cy, disp[i], val, mixed, hov, slotted, slotName);
             if(hov){ strncpy(fixturectl_wheel_hover, disp[i].c_str(), 23); fixturectl_wheel_hover[23]=0; }
             // roue a crans actionnee (drag/molette souris) : montrer le NOM DE MODE sous la roue en info-bulle,
@@ -900,7 +923,7 @@ int fixturectl_window(int xf, int yf)
                 hov_full = mixed?std::string():slotName; hov_trunc = petitchiffre.TextWidth(hov_full.c_str())>FXC_ENC_DX-24; hov_scx=scx; hov_top=false;
             }
 
-            int hy = cy + FXC_ROL_H/2 + 26;
+            int hy = cy + FXC_ROL_H/2 + 26 + fxc_blind_dy();
             Rect Home(Vec2D(scx-16, hy), Vec2D(32,14)); Home.SetRoundness(3);
             Home.Draw(CouleurGrisAnthracite);
             Home.DrawOutline(CouleurGrisClair);
@@ -936,7 +959,7 @@ int fixturectl_window(int xf, int yf)
         int tx = hov_scx - tw/2;
         if(tx < xf+4) tx = xf+4;
         if(tx+tw > xf+fixturectl_window_w-4) tx = xf+fixturectl_window_w-4-tw;
-        int ty = cy + FXC_ROL_H/2 + 52;                          // defaut : sous le bouton home
+        int ty = cy + FXC_ROL_H/2 + 52 + fxc_blind_dy();                          // defaut : sous le bouton home
         if(hov_top && cy - FXC_ROL_H/2 - 41 >= yf + 18) ty = cy - FXC_ROL_H/2 - 30;   // libelle du haut : au-dessus
         Rect Tip(Vec2D(tx, ty-11), Vec2D(tw,14)); Tip.SetRoundness(3);
         Tip.Draw(CouleurGrisAnthracite); Tip.DrawOutline(CouleurFader);
@@ -952,7 +975,7 @@ static std::string fxc_home_at_point(int xf, int yf, int px, int py)
 {
     std::string disp[FXC_MAXENC]; int n = fxc_build_display(disp, FXC_MAXENC);
     int cx_rel[FXC_MAXENC], content_w; fxc_layout(disp, n, cx_rel, content_w); fxc_clamp_scroll(content_w, xf);
-    int cy = yf + FXC_ENC_CY, hy = cy + FXC_ROL_H/2 + 26, VL = fxc_view_left(xf), VR = fxc_view_right(xf);
+    int cy = yf + FXC_ENC_CY, hy = cy + FXC_ROL_H/2 + 26 + fxc_blind_dy(), VL = fxc_view_left(xf), VR = fxc_view_right(xf);
     for(int i=0;i<n;i++){
         int scx = fxc_scx(xf, i, cx_rel);
         if(scx+16 < VL || scx-16 > VR) continue;
@@ -966,7 +989,7 @@ static std::string fxc_freeze_at_point(int xf, int yf, int px, int py)
 {
     std::string disp[FXC_MAXENC]; int n = fxc_build_display(disp, FXC_MAXENC);
     int cx_rel[FXC_MAXENC], content_w; fxc_layout(disp, n, cx_rel, content_w); fxc_clamp_scroll(content_w, xf);
-    int cy = yf + FXC_ENC_CY, hy = cy + FXC_ROL_H/2 + 26, VL = fxc_view_left(xf), VR = fxc_view_right(xf);
+    int cy = yf + FXC_ENC_CY, hy = cy + FXC_ROL_H/2 + 26 + fxc_blind_dy(), VL = fxc_view_left(xf), VR = fxc_view_right(xf);
     for(int i=0;i<n;i++){
         int scx = fxc_scx(xf, i, cx_rel);
         if(scx+32 < VL || scx+18 > VR) continue;
