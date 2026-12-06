@@ -810,6 +810,9 @@ int do_lfos() {
 
 ////////////////////////////////////////////////////////////////////////////////
 
+static int directch_written[48] = { -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+                                    -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1 };   // [direct channel] derniere valeur ecrite par chaque fader
+
 int Merger_Faders() {
 
     // merging des valeurs des faders en HTP
@@ -1060,8 +1063,14 @@ int calculs_etats_faders_et_contenus() {
                 case 10: // direct channeling remoting
                     if (!index_fader_is_manipulated[f])
                     {
+                        // [fix] ne relire le circuit QUE s'il a ete change par autre chose que ce fader (GO, clavier...).
+                        // Avant : relecture a chaque image de la valeur qu'on venait d'ecrire (apres courbe) -> boucle
+                        // fader <-> circuit : le fader "resistait" ou ne descendait plus.
+                        int _dcur = (int)bufferSequenciel[(FaderDirectChan[f][d])];
+                        if (_dcur == directch_written[f]) break;
+                        directch_written[f] = _dcur;
                         beforeloop_for_directch[f] = Fader[f];
-                        Fader[f] = bufferSequenciel[(FaderDirectChan[f][d])];  // [fader 16 bit] direct 16 bit
+                        Fader[f] = (unsigned short)_dcur;  // [fader 16 bit] direct 16 bit
                         if (Fader[f] == 65535) {
                             midi_levels[f] = 127;
                         } else {
@@ -1076,12 +1085,14 @@ int calculs_etats_faders_et_contenus() {
                         { // [fix] Fader[f] est en 16 bit (0-65535) : l'utiliser comme index de curve_report[16][256]
                           // lisait hors tableau (niveau aleatoire). Meme courbe interpolee que les autres docks.
                           int _dcv = FaderCurves[f]; if (_dcv < 0 || _dcv > 15) _dcv = 0;
-                          int _di  = Fader[f] >> 8, _df = Fader[f] & 0xFF;
+                          int _dp  = (int)(((long long)Fader[f] * 255 * 256) / 65535);   // [fix] position sur l'echelle 0..255 (x256) : courbe lineaire = identite exacte
+                          int _di  = _dp >> 8, _df = _dp & 0xFF;
                           int _d0  = 255 - curve_report[_dcv][_di];
                           int _d1  = 255 - curve_report[_dcv][_di < 255 ? _di + 1 : 255];
                           int _dv  = _d0 * 257 + ((_d1 - _d0) * 257 * _df) / 256;
                           if (_dv < 0) _dv = 0; if (_dv > 65535) _dv = 65535;
                           bufferSaisie[(FaderDirectChan[f][d])] = (unsigned short)_dv;   // buffer saisi, 16 bit
+                          directch_written[f] = _dv;   // valeur ecrite par CE fader : ne pas la relire
                         }
                         index_fader_is_manipulated[f] = 0;
                     }
@@ -1159,8 +1170,9 @@ int calculs_etats_faders_et_contenus() {
                 // [fader 16 bit] courbe INTERPOLEE : Fader[f] 16 bit -> idx=octet fort, frac=octet faible.
                 // niveau courbe (0-255) interpole entre curve[idx] et curve[idx+1], remis a l'echelle 16 bit (x257).
                 int _cv  = FaderCurves[f];
-                int _idx = Fader[f] >> 8;
-                int _frc = Fader[f] & 0xFF;
+                int _pos = (int)(((long long)Fader[f] * 255 * 256) / 65535);   // [fix] echelle 255 tranches de 257 (et non 256 de 256) :
+                int _idx = _pos >> 8;                                      //       courbe lineaire = identite exacte (avant : jusqu'a +1 cran DMX)
+                int _frc = _pos & 0xFF;
                 int _c0  = 255 - curve_report[_cv][_idx];
                 int _c1  = 255 - curve_report[_cv][_idx < 255 ? _idx + 1 : 255];
                 int _curve16 = _c0 * 257 + ((_c1 - _c0) * 257 * _frc) / 256; // 0..65535
