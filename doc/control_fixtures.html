@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>Contrôler les appareils asservis (Control Fixtures) — WhiteCat</title>
+  <meta name="date" content="2026-12-06"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
+</head>
+<body>
+<div class="dokuwiki export">
+
+<div class="lang-switch"><a href="control_fixtures_eng.html">🇬🇧 English</a></div>
+
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table des matières</h3>
+<div>
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#control_fixtures">Contrôler les appareils asservis (Control Fixtures)</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#ouvrir">Ouvrir la fenêtre</a></div></li>
+<li class="level2"><div class="li"><a href="#selectionner">Sélectionner les appareils</a></div></li>
+<li class="level2"><div class="li"><a href="#molettes">Les molettes</a></div></li>
+<li class="level2"><div class="li"><a href="#modes">Paramètres à modes (gobos, roues de couleur, macros…)</a></div></li>
+<li class="level2"><div class="li"><a href="#filtres">Afficher ou masquer des catégories</a></div></li>
+<li class="level2"><div class="li"><a href="#home_freeze">home et F : valeur par défaut et gel</a></div></li>
+<li class="level2"><div class="li"><a href="#memoires">Paramètres et mémoires</a></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1><a name="control_fixtures" id="control_fixtures">Contrôler les appareils asservis (Control Fixtures)</a></h1>
+
+<p class="level1">
+Un appareil asservi (lyre, wash à LED, découpe motorisée…) n'occupe qu'<strong>un circuit</strong>, qui porte son <strong>intensité</strong> et sert à le <strong>sélectionner</strong> (voir <a href="espace_circuits_patch_devices.html" class="wikilink1">Patcher des appareils asservis (devices)</a>). Tous ses autres paramètres (position, couleur, gobo, zoom, prisme…) se règlent dans la fenêtre <strong>Control Fixtures</strong>.
+</p>
+<p class="level1">
+La fenêtre agit toujours sur <strong>les circuits sélectionnés</strong>, paramètre par paramètre : tourner la molette <em>Pan</em> fait tourner le pan de toutes les lyres sélectionnées en même temps.
+</p>
+<p>
+<a href="control_fixtures.png" class="media" title="control_fixtures.png"><img src="control_fixtures.png" class="mediacenter" title="Fenêtre Control Fixtures" alt="Fenêtre Control Fixtures" /></a>
+</p>
+
+
+<h2><a name="ouvrir" id="ouvrir">Ouvrir la fenêtre</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> dans la fenêtre <strong>MENUS</strong>, cliquer <strong>[CTRL FIXT.]</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> ou <strong>[Ctrl]+[F]</strong> au clavier (ouvre / ferme) ;</div>
+</li>
+<li class="level1"><div class="li"> l'ouverture peut aussi être affectée à une commande MIDI (<em>Call Control Fixtures window</em>).</div>
+</li>
+</ul>
+<p class="level2">
+La fenêtre se déplace comme les autres et se <strong>redimensionne</strong> en tirant le petit triangle du coin bas-droit. Sa position est enregistrée avec le spectacle.
+</p>
+
+
+<h2><a name="selectionner" id="selectionner">Sélectionner les appareils</a></h2>
+<p class="level2">
+Sélectionner les circuits des appareils dans l'espace circuits, comme pour régler une intensité (souris, clavier, thru…). L'en-tête de la fenêtre indique le nombre de circuits sélectionnés ; sans sélection, il affiche <em>Select one or more channels</em>.
+</p>
+<p class="level2">
+La fenêtre ne montre que les paramètres <strong>présents dans la sélection</strong>. Plusieurs modèles d'appareils peuvent être sélectionnés ensemble : chaque paramètre n'agit que sur les appareils qui le possèdent.
+</p>
+
+
+<h2><a name="molettes" id="molettes">Les molettes</a></h2>
+<p class="level2">
+Chaque paramètre a sa <strong>molette</strong> (un rouleau vertical) : son nom en haut, sa valeur en bas. Les molettes sont <strong>regroupées par catégorie</strong> (Intensity, Position, Color, Gobo, Beam, Framing, Control, Other), avec un titre au-dessus de chaque groupe. La première, <strong>Int</strong>, règle l'intensité des circuits sélectionnés.
+</p>
+<p class="level2">
+Pour changer une valeur :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>glisser</strong> la molette verticalement (vers le haut = plus) ;</div>
+</li>
+<li class="level1"><div class="li"> ou la <strong>molette de la souris</strong> en survolant la molette ;</div>
+</li>
+<li class="level1"><div class="li"> avec <strong>[Ctrl]</strong> maintenu, le réglage est <strong>fin</strong> (le plus petit pas possible, utile pour les paramètres en 16 bit comme Pan et Tilt) ; sans [Ctrl], le pas est d'un cran DMX.</div>
+</li>
+</ul>
+<p class="level2">
+Le réglage est <strong>relatif</strong> : la même variation est ajoutée à chaque appareil sélectionné. Les écarts entre appareils sont donc conservés (un éventail de lyres reste un éventail quand on le déplace).
+</p>
+<p class="level2">
+La valeur affichée :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> en <strong>%</strong> ou en <strong>DMX (0-255)</strong>, selon le mode d'affichage des circuits ;</div>
+</li>
+<li class="level1"><div class="li"> en <strong>unité physique</strong> quand le fichier GDTF de l'appareil la fournit : degrés pour Pan / Tilt, kelvins pour une température de couleur, hertz pour un strobe… ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>…</strong> quand les appareils sélectionnés n'ont pas tous la même valeur.</div>
+</li>
+</ul>
+<p class="level2">
+Un nom ou un mode trop long est raccourci ; le survoler l'affiche en entier. Pendant qu'on tourne une molette, sa valeur s'affiche en info-bulle.
+</p>
+
+
+<h2><a name="modes" id="modes">Paramètres à modes (gobos, roues de couleur, macros…)</a></h2>
+<p class="level2">
+Certains paramètres n'ont pas une plage continue mais une liste de <strong>modes</strong> nommés (gobo 1, gobo 2, open, macro…). Deux présentations :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>peu de modes</strong> (6 au plus) : les modes sont affichés en <strong>boutons empilés</strong> à la place de la molette ; cliquer un bouton va directement à ce mode, le mode actif est en orange ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>beaucoup de modes</strong>, ou paramètre mixte (une partie continue + des modes, comme un iris ou un shutter) : la molette reste, et un <strong>bouton « nom ▾ »</strong> sous elle ouvre la liste des modes. Cliquer un mode pour y aller ; la molette de la souris fait défiler la liste ; recliquer le bouton la referme.</div>
+</li>
+</ul>
+
+
+<h2><a name="filtres" id="filtres">Afficher ou masquer des catégories</a></h2>
+<p class="level2">
+La colonne de boutons à gauche liste les catégories présentes dans la sélection. Cliquer une catégorie la <strong>masque</strong> (bouton plus sombre) ; recliquer l'affiche à nouveau. Pratique avec les gros appareils, qui ont des dizaines de paramètres.
+</p>
+<p class="level2">
+Quand toutes les molettes ne tiennent pas dans la fenêtre, un <strong>ascenseur horizontal</strong> apparaît en bas : le glisser, ou agrandir la fenêtre.
+</p>
+
+
+<h2><a name="home_freeze" id="home_freeze">home et F : valeur par défaut et gel</a></h2>
+<p class="level2">
+Sous chaque molette, deux petits boutons agissent sur les appareils sélectionnés :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>home</strong> remet le paramètre à sa <strong>valeur par défaut</strong> (celle du fichier GDTF de l'appareil) ; pour <em>Int</em>, l'intensité revient à 0 ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>F</strong> <strong>gèle</strong> le paramètre à sa valeur de sortie du moment (fondu en cours compris). Tant qu'il est gelé, ni les mémoires, ni les GO, ni les molettes ne le font bouger ; les autres paramètres continuent de suivre la conduite. Le bouton est <strong>rouge</strong> si le paramètre est gelé sur tous les appareils sélectionnés, <strong>rouge pâle</strong> s'il ne l'est que sur certains. Recliquer dégèle : la valeur gelée devient la valeur courante, sans saut.</div>
+</li>
+</ul>
+<p class="level2">
+Sur la molette <em>Int</em>, le bouton F utilise le <strong>Freeze</strong> habituel des circuits (F rouge dans l'espace circuits). Les gels sont enregistrés avec le spectacle.
+</p>
+<p class="level2">
+Pendant un gel, la molette continue d'afficher et de modifier la valeur courante : c'est cette valeur qui s'appliquera au dégel.
+</p>
+
+
+<h2><a name="memoires" id="memoires">Paramètres et mémoires</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> enregistrer une mémoire enregistre aussi les paramètres des appareils, tels que réglés dans la fenêtre ;</div>
+</li>
+<li class="level1"><div class="li"> au <strong>GO</strong>, les paramètres passent en fondu de leur valeur sur scène à celle de la mémoire suivante, dans le temps du transfert ;</div>
+</li>
+<li class="level1"><div class="li"> pour modifier un paramètre sur toute la conduite (par exemple le zoom d'une sélection de lyres), utiliser <a href="wizard.html#attribut_des_appareils" class="wikilink1">Wizard CH, attribut des appareils</a>.</div>
+</li>
+</ul>
+
+
+</div>
+</body>
+</html>

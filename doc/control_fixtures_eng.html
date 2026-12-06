@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>Controlling moving fixtures (Control Fixtures) — WhiteCat</title>
+  <meta name="date" content="2026-12-06"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
+</head>
+<body>
+<div class="dokuwiki export">
+
+<div class="lang-switch"><a href="control_fixtures.html">🇫🇷 Français</a></div>
+
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table of contents</h3>
+<div>
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#control_fixtures">Controlling moving fixtures (Control Fixtures)</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#opening">Opening the window</a></div></li>
+<li class="level2"><div class="li"><a href="#selecting">Selecting the fixtures</a></div></li>
+<li class="level2"><div class="li"><a href="#wheels">The wheels</a></div></li>
+<li class="level2"><div class="li"><a href="#modes">Parameters with modes (gobos, colour wheels, macros…)</a></div></li>
+<li class="level2"><div class="li"><a href="#filters">Showing or hiding categories</a></div></li>
+<li class="level2"><div class="li"><a href="#home_freeze">home and F: default value and freeze</a></div></li>
+<li class="level2"><div class="li"><a href="#memories">Parameters and memories</a></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1><a name="control_fixtures" id="control_fixtures">Controlling moving fixtures (Control Fixtures)</a></h1>
+
+<p class="level1">
+A moving fixture (moving head, LED wash, motorised profile…) uses <strong>one channel</strong>, which carries its <strong>intensity</strong> and is used to <strong>select</strong> it (see <a href="espace_circuits_patch_devices_eng.html" class="wikilink1">Patching moving fixtures (devices)</a>). All its other parameters (position, colour, gobo, zoom, prism…) are set in the <strong>Control Fixtures</strong> window.
+</p>
+<p class="level1">
+The window always works on <strong>the selected channels</strong>, parameter by parameter: turning the <em>Pan</em> wheel pans all the selected moving heads at once.
+</p>
+<p>
+<a href="control_fixtures.png" class="media" title="control_fixtures.png"><img src="control_fixtures.png" class="mediacenter" title="Control Fixtures window" alt="Control Fixtures window" /></a>
+</p>
+
+
+<h2><a name="opening" id="opening">Opening the window</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> in the <strong>MENUS</strong> window, click <strong>[CTRL FIXT.]</strong>;</div>
+</li>
+<li class="level1"><div class="li"> or press <strong>[Ctrl]+[F]</strong> (opens / closes);</div>
+</li>
+<li class="level1"><div class="li"> opening can also be assigned to a MIDI command (<em>Call Control Fixtures window</em>).</div>
+</li>
+</ul>
+<p class="level2">
+The window moves like the others and can be <strong>resized</strong> by dragging the small triangle in the bottom-right corner. Its position is saved with the show.
+</p>
+
+
+<h2><a name="selecting" id="selecting">Selecting the fixtures</a></h2>
+<p class="level2">
+Select the fixtures' channels in the channel space, as you would to set an intensity (mouse, keyboard, thru…). The window header shows how many channels are selected; with no selection it reads <em>Select one or more channels</em>.
+</p>
+<p class="level2">
+The window only shows the parameters <strong>present in the selection</strong>. Several fixture models can be selected together: each parameter only acts on the fixtures that have it.
+</p>
+
+
+<h2><a name="wheels" id="wheels">The wheels</a></h2>
+<p class="level2">
+Each parameter has its <strong>wheel</strong> (a vertical roller): its name on top, its value below. Wheels are <strong>grouped by category</strong> (Intensity, Position, Color, Gobo, Beam, Framing, Control, Other), with a title above each group. The first one, <strong>Int</strong>, sets the intensity of the selected channels.
+</p>
+<p class="level2">
+To change a value:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>drag</strong> the wheel vertically (up = more);</div>
+</li>
+<li class="level1"><div class="li"> or use the <strong>mouse wheel</strong> while hovering it;</div>
+</li>
+<li class="level1"><div class="li"> with <strong>[Ctrl]</strong> held, the change is <strong>fine</strong> (the smallest possible step, useful for 16-bit parameters such as Pan and Tilt); without [Ctrl], the step is one DMX unit.</div>
+</li>
+</ul>
+<p class="level2">
+Changes are <strong>relative</strong>: the same amount is added to each selected fixture, so the differences between fixtures are kept (a fan of moving heads stays a fan when you move it).
+</p>
+<p class="level2">
+The displayed value:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> in <strong>%</strong> or <strong>DMX (0-255)</strong>, following the channel display mode;</div>
+</li>
+<li class="level1"><div class="li"> in a <strong>physical unit</strong> when the fixture's GDTF file provides one: degrees for Pan / Tilt, kelvins for a colour temperature, hertz for a strobe…;</div>
+</li>
+<li class="level1"><div class="li"> <strong>…</strong> when the selected fixtures do not all have the same value.</div>
+</li>
+</ul>
+<p class="level2">
+A name or mode that is too long is shortened; hovering it shows it in full. While a wheel is being turned, its value is shown in a tooltip.
+</p>
+
+
+<h2><a name="modes" id="modes">Parameters with modes (gobos, colour wheels, macros…)</a></h2>
+<p class="level2">
+Some parameters do not have a continuous range but a list of named <strong>modes</strong> (gobo 1, gobo 2, open, macro…). Two layouts:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>few modes</strong> (6 at most): the modes are shown as <strong>stacked buttons</strong> instead of the wheel; clicking a button goes straight to that mode, the active mode is orange;</div>
+</li>
+<li class="level1"><div class="li"> <strong>many modes</strong>, or a mixed parameter (a continuous part + modes, such as an iris or a shutter): the wheel stays, and a <strong>"name ▾" button</strong> below it opens the list of modes. Click a mode to go to it; the mouse wheel scrolls the list; clicking the button again closes it.</div>
+</li>
+</ul>
+
+
+<h2><a name="filters" id="filters">Showing or hiding categories</a></h2>
+<p class="level2">
+The column of buttons on the left lists the categories present in the selection. Clicking a category <strong>hides</strong> it (darker button); clicking again shows it. Handy with large fixtures that have dozens of parameters.
+</p>
+<p class="level2">
+When all the wheels do not fit in the window, a <strong>horizontal scrollbar</strong> appears at the bottom: drag it, or enlarge the window.
+</p>
+
+
+<h2><a name="home_freeze" id="home_freeze">home and F: default value and freeze</a></h2>
+<p class="level2">
+Below each wheel, two small buttons act on the selected fixtures:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>home</strong> puts the parameter back to its <strong>default value</strong> (the one in the fixture's GDTF file); for <em>Int</em>, the intensity goes back to 0;</div>
+</li>
+<li class="level1"><div class="li"> <strong>F</strong> <strong>freezes</strong> the parameter at its current output value (including a fade in progress). While frozen, neither memories, nor GO, nor the wheels move it; the other parameters keep following the cue list. The button is <strong>red</strong> when the parameter is frozen on all the selected fixtures, <strong>pale red</strong> when only on some of them. Clicking again unfreezes: the frozen value becomes the current value, with no jump.</div>
+</li>
+</ul>
+<p class="level2">
+On the <em>Int</em> wheel, the F button uses the usual channel <strong>Freeze</strong> (red F in the channel space). Freezes are saved with the show.
+</p>
+<p class="level2">
+While frozen, the wheel keeps showing and changing the current value: that value will apply when unfreezing.
+</p>
+
+
+<h2><a name="memories" id="memories">Parameters and memories</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> recording a memory also records the fixtures' parameters, as set in the window;</div>
+</li>
+<li class="level1"><div class="li"> on <strong>GO</strong>, parameters fade from their on-stage value to the next memory's value, over the transfer time;</div>
+</li>
+<li class="level1"><div class="li"> to change a parameter across the whole cue list (for example the zoom of a selection of moving heads), use <a href="wizard_eng.html#fixture_attributes" class="wikilink1">Wizard CH, fixture attributes</a>.</div>
+</li>
+</ul>
+
+
+</div>
+</body>
+</html>
