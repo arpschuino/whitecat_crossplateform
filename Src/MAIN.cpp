@@ -547,6 +547,8 @@ void my_callback(int flags) {
         midi_changesignal_scroll_dragging = 0;
         save_import_scroll_dragging = 0;
         save_binary_scroll_dragging = 0;
+        wizard_in_scroll_dragging = 0;
+        wizard_out_scroll_dragging = 0;
         for (int i = 0; i < 4; i++) audio_seekbar_dragging[i] = 0;
         for (int i = 0; i < 4; i++) audio_pan_dragging[i] = 0;
         for (int i = 0; i < 4; i++) audio_pitch_dragging[i] = 0;

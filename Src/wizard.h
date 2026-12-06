@@ -24,6 +24,8 @@ extern int position_ligne_wizard_in;
 extern bool wizard_buffer_out[514];
 extern char show_buff_wizOUT[37][73];
 extern int position_ligne_wizard_out;
+extern bool wizard_in_scroll_dragging;    // [ascenseur] listes Selected / To Channels
+extern bool wizard_out_scroll_dragging;
 extern char wizard_attr_key[24];   // [devices] attribut cible de Set/Add/Reduce ("" = Intensity = circuits)
 
 ////////////WIZARD MEM//////////////////////////

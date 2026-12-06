@@ -48,6 +48,10 @@ WWWWWWWW           C  WWWWWWWW   |
 int wizard_detect_unused_channels(int wizard_from_mem, int wizard_to_mem)
 {
 bool used_channel[514];
+memset(used_channel, 0, sizeof(used_channel));   // [fix] etait non initialise -> selection aleatoire
+if(wizard_amplitude_is_global==1)                // [fix] "On ALL the memories" : toute la conduite (etait ignore)
+{ wizard_from_mem=0; wizard_to_mem=9999; }
+if(wizard_from_mem<0){wizard_from_mem=0;} if(wizard_to_mem>9999){wizard_to_mem=9999;}
 for(int look=wizard_from_mem;look<=wizard_to_mem;look++)
 {
 if(MemoiresExistantes[look]==1)

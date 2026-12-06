@@ -1,27 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>wizard_eng</title>
-<meta name="generator" content="DokuWiki"/>
-<meta name="robots" content="index,follow"/>
-<meta name="date" content="2012-02-06T20:52:19+0100"/>
-<meta name="keywords" content="wizard_eng"/>
-<link rel="search" type="application/opensearchdescription+xml" href="lib/exe/opensearch.html" title="White Cat lighting board"/>
-<link rel="start" href="wizard_eng.html"/>
-<link rel="contents" href="wizard_eng.html" title="Plan du site"/>
-<link rel="alternate" type="application/rss+xml" title="Derniers changements" />
-<link rel="alternate" type="application/rss+xml" title="Namespace actuel" />
-<link rel="alternate" type="text/html" title="HTML brut" href="wizard_eng.html"/>
-<link rel="alternate" type="text/plain" title="Wiki balise" href="wizard_eng.html"/>
-<link rel="canonical" href="http://www.le-chat-noir-numerique.fr/whitecat/dokuwiki/doku.php?id=wizard_eng"/>
-<link rel="stylesheet" type="text/css" href="lib/exe/css.php.t.dokuwiki.css"/>
-<script type="text/javascript">/*<![CDATA[*/var NS='';var JSINFO = {"id":"wizard_eng","namespace":""};
-/*!]]>*/</script>
-<script type="text/javascript" charset="utf-8" src="lib/exe/js.php.t.dokuwiki.js"></script>
+  <title>Wizard, batch memory editor — WhiteCat</title>
+  <meta name="date" content="2026-12-06"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
+
+<div class="lang-switch"><a href="wizard.html">🇫🇷 Français</a></div>
 <!-- TOC START -->
 <div id="dw__toc">
 <h3 class="toggle">Table des matières</h3>
@@ -38,6 +26,7 @@
 </ul>
 </li>
 <li class="level3"><div class="li"><a href="#important">Important</a></div></li>
+<li class="level3"><div class="li"><a href="#undo">Undoing the last action</a></div></li>
 </ul>
 </li>
 <li class="level2"><div class="li"><a href="#wizard_mem">WIZARD MEM</a></div>
@@ -49,6 +38,8 @@
 <ul class="toc">
 <li class="clear">
 <ul class="toc">
+<li class="level4"><div class="li"><a href="#fixture_attributes">Working on a fixture attribute</a></div></li>
+<li class="level4"><div class="li"><a href="#detecting_unused_channels">Detecting channels not used by the memories</a></div></li>
 <li class="level4"><div class="li"><a href="#specific_usage_examples_for_replace_swap">Specific usage examples for  [Replace]/[Swap]</a></div></li>
 </ul></li>
 </ul></li>
@@ -67,7 +58,7 @@ Click [Wizard]
 </p>
 
 <p class="level3">
-<img src="click_wizard.jpeg" class="media" title="click_wizard.jpg" alt="click_wizard.jpg" />
+<img src="click_wizard.png" class="media" title="click_wizard.png" alt="click_wizard.png" />
 </p>
 
 <p class="level3">
@@ -94,11 +85,13 @@ Wizard enables you to work on a series of memories with a simple click.
 Wizard CH:
 </p>
 <ul class="level4">
-<li class="level1"><div class="li"> Sometimes when touring, you may have your front light at 5m instead of 10m. so you need to decrease all the front light&#039;s channels by 20%.  The Wizard enables you to do this on a whole block of selected memories, or globally on the whole show, without having to modify and over-record each memory manually.</div>
+<li class="level1"><div class="li"> On tour, you need to decrease all the front light channels by 20 % across the whole show. The Wizard does it on the whole show or on a block of memories, without having to modify and re-record each memory manually.</div>
 </li>
 <li class="level1"><div class="li"> You may want to add a channel for backstage lighting, at 60%, without bothering to use [Freeze].</div>
 </li>
-<li class="level1"><div class="li"> When you created the cues, you had a beautifully sorted list of spotlights with its exquisite numerical logic, which has now become a nightmare: back light channels numbers are now mixed with side lights and front lights, because you have added/retrieved a lot of channels. [Swap] and [Replace] will help you to exchange and re-organize your channels numbers in your memories.</div>
+<li class="level1"><div class="li"> During creation, channel numbers often end up in disorder: <strong>Swap</strong> and <strong>Replace</strong> exchange them in the memories to get back a logical order.</div>
+</li>
+<li class="level1"><div class="li"> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> with moving fixtures: set the zoom (or a colour, a position…) of a selection of moving heads once for the whole show, or fix it afterwards (see <a href="#fixture_attributes" class="wikilink1">Working on a fixture attribute</a>).</div>
 </li>
 </ul>
 
@@ -142,7 +135,9 @@ Changes done on the show are done in RAM.
 In case of error, if you didn&#039;t record after changes:
 </p>
 <ul class="level3">
-<li class="level1"><div class="li"> click *Reload from disk*, it will recall the show from the HDD. </div>
+<li class="level1"><div class="li"> click <strong>[Undo]</strong> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> to cancel the last Wizard action (see <a href="#undo" class="wikilink1">Undoing the last action</a>);</div>
+</li>
+<li class="level1"><div class="li"> click <strong>[Reload mems]</strong> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> (formerly <em>Reload from disk</em>): it reloads <strong>all memories</strong> from the last save, so every memory change made since (Wizard, recordings, times…) is lost;</div>
 </li>
 <li class="level1"><div class="li"> or, if you are in a panic, just quit White Cat without saving <strong>[SHIFT-F12]</strong>, then re-open it.</div>
 </li>
@@ -158,10 +153,27 @@ Wizard actions are done in RAM, and when you quit White Cat, they will be record
 See <a href="save_eng.html" class="wikilink1" title="Save_eng">Save</a> to understand the Saving structure in White Cat.
 </p>
 <!-- EDIT4 SECTION "Important" [1763-2489] -->
+<h3><a name="undo" id="undo"><span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> Undoing the last action</a></h3>
+
+<p class="level3">
+Before each <strong>[DO IT !]</strong>, White Cat keeps aside the memories as they are. The <strong>[Undo]</strong> button, between <strong>[Reload mems]</strong> and <strong>[DO IT !]</strong>, puts back <strong>only the memories changed by the Wizard</strong>:
+</p>
+<ul class="level3">
+<li class="level1"><div class="li"> a memory changed by the Wizard and edited again by you afterwards (recording, times…) is <strong>kept</strong> as you left it; the final message tells how many were kept;</div>
+</li>
+<li class="level1"><div class="li"> memories the Wizard did not touch are never affected;</div>
+</li>
+<li class="level1"><div class="li"> one undo level only: after an Undo the button is greyed out. It is also greyed out when a show is opened.</div>
+</li>
+</ul>
+
+<p class="level3">
+Special case: after an <em>Insert</em> or a <em>Move</em>, many memories get a new number. If you edit one of them before undoing, it stays at its new number, which may create a duplicate.
+</p>
 <h2 class="sectionedit5"><a name="wizard_mem" id="wizard_mem">WIZARD MEM</a></h2>
 
 <p class="level2">
-<img src="wizard_mem.jpeg" class="media" title="wizard_mem.jpg" alt="wizard_mem.jpg" />
+<img src="wizard_mem.png" class="media" title="wizard_mem.png" alt="Wizard MEM window" />
 </p>
 <div class="table sectionedit6"><table class="inline">
 	<tr class="row0">
@@ -189,6 +201,9 @@ See <a href="save_eng.html" class="wikilink1" title="Save_eng">Save</a> to under
 		<td class="col0 leftalign"> Reset to default Time            </td><td class="col1 leftalign"> (set by default the time indicated in [CFG_MENU] &gt; General                    </td>
 	</tr>
 </table></div>
+<p class="level2">
+<span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> <em>Rebuild</em>, <em>Insert</em> and <em>Move</em> also move the moving-fixture attributes (zoom, colour, position…) together with their memory.
+</p>
 <!-- EDIT6 TABLE [2535-3296] --><!-- EDIT5 SECTION "WIZARD MEM" [2490-3297] -->
 <h3 class="sectionedit7"><a name="important1" id="important1">Important</a></h3>
 
@@ -199,7 +214,7 @@ Deleting a memory in White Cat removes it from the CueList. If no other operatio
 <h2 class="sectionedit8"><a name="wizard_ch" id="wizard_ch">WIZARD CH</a></h2>
 
 <p class="level2">
-<img src="wizard_ch.jpeg" class="media" title="wizard_ch.jpg" alt="wizard_ch.jpg" />
+<img src="wizard_ch.png" class="media" title="wizard_ch.png" alt="Wizard CH window" />
 </p>
 
 <p class="level2">
@@ -226,7 +241,7 @@ To load channels to modify:
 ! [ + ] and [ - ] in this window enable you to navigate in the selection rows if you have many channels selected.
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> <strong>select operator: Set At/Added from/Reduced from</strong></div>
+<li class="level1"><div class="li"> <strong>select operator: Set At/Add from/Reduce from</strong></div>
 </li>
 </ul>
 <ul class="level2">
@@ -253,10 +268,10 @@ To load channels to modify:
 		<td class="col0 leftalign"> Set At            </td><td class="col1 leftalign"> Set selected channels at the specified value       </td>
 	</tr>
 	<tr class="row2">
-		<td class="col0 leftalign"> Added from           </td><td class="col1 leftalign"> Add to selected channels (if they are &gt; to 0) the specified value       </td>
+		<td class="col0 leftalign"> Add from           </td><td class="col1 leftalign"> Add to selected channels (if they are &gt; to 0) the specified value       </td>
 	</tr>
 	<tr class="row3">
-		<td class="col0 leftalign"> Reduced from           </td><td class="col1 leftalign"> Reduce from the selected channels (if they are &gt; to 0) the specified value         </td>
+		<td class="col0 leftalign"> Reduce from           </td><td class="col1 leftalign"> Reduce from the selected channels (if they are &gt; to 0) the specified value         </td>
 	</tr>
 	<tr class="row4">
 		<td class="col0 leftalign"> Replace           </td><td class="col1 leftalign"> Enables you to give to target channels the values of the selected channel. Selected channels will be set to 0.        </td>
@@ -266,6 +281,50 @@ To load channels to modify:
 	</tr>
 </table></div>
 <!-- EDIT9 TABLE [4427-5034] --><!-- EDIT8 SECTION "WIZARD CH" [3566-5035] -->
+<h4><a name="fixture_attributes" id="fixture_attributes"><span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> Working on a fixture attribute (zoom, colour…)</a></h4>
+
+<p class="level4">
+A moving fixture (see <a href="espace_circuits_patch_devices_eng.html" class="wikilink1">Patching moving fixtures (devices)</a>) uses a single channel, which carries its intensity. To change its other parameters across the whole cue list, pick the attribute on the <strong>Attribute</strong> line at the bottom of the window (shown with Set At / Add from / Reduce from):
+</p>
+<ol class="level4">
+<li class="level1"><div class="li"> load the fixtures' channels as usual (Dock or [F1], then click the channels box);</div>
+</li>
+<li class="level1"><div class="li"> choose the attribute by clicking its box (next attribute) or with the mouse wheel (both ways): <strong>Intensity</strong> (default, usual behaviour), then the attributes of the loaded fixtures, with the same names as in the Control Fixtures window;</div>
+</li>
+<li class="level1"><div class="li"> choose the operation and the value (in %, or 0 to 255 in DMX display), then <strong>[DO IT !]</strong>.</div>
+</li>
+</ol>
+<ul class="level4">
+<li class="level1"><div class="li"> the line below the attribute tells how many loaded channels have this attribute; the others are skipped;</div>
+</li>
+<li class="level1"><div class="li"> <em>Add from</em> and <em>Reduce from</em> also apply to an attribute at 0 (a zoom at 0 is a real value, not a channel switched off);</div>
+</li>
+<li class="level1"><div class="li"> <em>Replace</em> and <em>Swap</em> only work on intensity.</div>
+</li>
+</ul>
+
+<p class="level4">
+Example: set the zoom of a selection of moving heads to 50 % across the whole show → load their channels, attribute <strong>Zoom</strong>, <strong>Set At</strong> 50, <strong>On ALL the memories</strong>, <strong>[DO IT !]</strong>.
+</p>
+
+<h4><a name="detecting_unused_channels" id="detecting_unused_channels">Detecting channels not used by the memories</a></h4>
+
+<p class="level4">
+When cleaning up a cue list or during creation, Wizard CH can show which channels are not recorded in any memory.
+</p>
+
+<p class="level4">
+Click <strong>Select unused Channels</strong> (top right of the Wizard CH window).
+</p>
+
+<p class="level4">
+All unused channels are selected in the channel space. The search covers the memory range chosen on the right (<strong>On ALL the memories</strong> or <strong>From memory</strong> / <strong>To memory</strong>).
+</p>
+
+<p class="level4">
+<img src="wizard_ch_unused.png" class="media" alt="Select unused Channels" />
+</p>
+
 <h4 class="sectionedit10"><a name="specific_usage_examples_for_replace_swap" id="specific_usage_examples_for_replace_swap">Specific usage examples for  [Replace]/[Swap]</a></h4>
 
 <h5><a name="replace_example" id="replace_example">Replace example:</a></h5>

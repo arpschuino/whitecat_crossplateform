@@ -2,6 +2,15 @@
 #include "wizard.h"
 #include "wizard_operations.h"
 #include "fixturectl_visu.h"   // [devices] attributs des fixtures (Wizard CH)
+#include "wc_scrollbar.h"      // ascenseur commun (listes Selected / To Channels)
+
+// Nombre de lignes remplies d'une liste de circuits du Wizard (show_buff_wizIN / OUT, 36 lignes max).
+static int wizard_list_lines(char buf[37][73])
+{
+    int n=0;
+    for(int ly=0;ly<36;ly++){ if(buf[ly][0]!='\0'){ n=ly+1; } }
+    return n;
+}
 
 //////////////WIZARD /////////////////////////
 int Xwizard = 100;
@@ -26,6 +35,10 @@ int position_ligne_wizard_in = 0;
 bool wizard_buffer_out[514];
 char show_buff_wizOUT[37][73];
 int position_ligne_wizard_out = 0;
+bool wizard_in_scroll_dragging = 0;    // [ascenseur] glisser du pouce (remis a 0 au relachement, MAIN.cpp)
+bool wizard_out_scroll_dragging = 0;
+static int wizard_in_scroll_start_y = 0, wizard_in_scroll_start_pos = 0;
+static int wizard_out_scroll_start_y = 0, wizard_out_scroll_start_pos = 0;
 char wizard_attr_key[24] = {0};   // [devices] "" = Intensity
 ////////////WIZARD MEM//////////////////////////
 int wizard_action_mem = 0;
@@ -93,46 +106,26 @@ WWWWWWWW           C  WWWWWWWW   |
 
 int clear_wizard_store_ch_in()
 {
-//la grande ligne non splitée
-for (int p=0;p<2160;p++)
-{tmp_wizbuffer[p]=' ';}
-
-for (int ly=0;ly<36;ly++)
-{
-show_buff_wizIN[ly][72]=' ';
-strcpy(show_buff_wizIN[ly],"");
-for (int by=0;by<73;by++)
-{
-show_buff_wizIN[ly][by]=' ';
-}
-
-}
+// [fix] tout a zero (avant : espaces SANS fin de chaine -> lignes lues hors tableau,
+// et l ascenseur comptait 36 lignes "remplies")
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));
+memset(show_buff_wizIN, 0, sizeof(show_buff_wizIN));
 for (int w=1;w<513;w++)
 {
 wizard_buffer_in[w]=0;
 }
 number_inchannels=0;
-position_ligne_wizard_out=1;
+position_ligne_wizard_in=0;   // [fix] etait position_ligne_wizard_out=1
 index_main_clear=0;
 return(0);
 }
 
 int clear_wizard_store_ch_out()
 {
-//la grande ligne non splitée
-for (int p=0;p<2160;p++)
-{tmp_wizbuffer[p]=' ';}
-
-for (int ly=0;ly<36;ly++)
-{
-show_buff_wizOUT[ly][72]=' ';
-strcpy(show_buff_wizOUT[ly],"");
-for (int by=0;by<73;by++)
-{
-show_buff_wizOUT[ly][by]=' ';
-}
-
-}
+// [fix] tout a zero (avant : espaces SANS fin de chaine -> lignes lues hors tableau,
+// et l ascenseur comptait 36 lignes "remplies")
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));
+memset(show_buff_wizOUT, 0, sizeof(show_buff_wizOUT));
 for (int w=1;w<513;w++)
 {
 wizard_buffer_out[w]=0;
@@ -147,7 +140,7 @@ int wizard_store_channel_in()
 number_inchannels=0;
 clear_wizard_store_ch_in();
 
-strcpy( tmp_wizbuffer,"");
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));   // [fix] vider TOUT le tampon (restes d une selection plus longue)
 
 
 for (int w=1;w<513;w++)
@@ -166,14 +159,17 @@ number_inchannels++;
 }
 }
 
+{ // [fix] decoupe en lignes de 71 car. SANS lire au-dela du texte (tmp_wizbuffer = 2160 car. < 36x71 :
+  // les dernieres lignes lisaient hors tampon -> rectangles parasites en bas de liste)
+int _len=(int)strlen(tmp_wizbuffer);
 for (int ly=0;ly<36;ly++)
 {
-strcpy(show_buff_wizIN[ly],"");
-for (int by=0;by<71;by++)
+memset(show_buff_wizIN[ly], 0, sizeof(show_buff_wizIN[ly]));
+for (int by=0;by<71 && (ly*71)+by<_len;by++)
 {
 show_buff_wizIN[ly][by]=tmp_wizbuffer[(ly*71)+by];
 }
-show_buff_wizIN[ly][72]='\0';
+}
 }
 
 for (int ci=1;ci<514;ci++)
@@ -194,7 +190,7 @@ for (int w=1;w<513;w++)
 {
 wizard_buffer_out[w]=Selected_Channel[w];
 }
-strcpy( tmp_wizbuffer,"");
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));   // [fix] vider TOUT le tampon (restes d une selection plus longue)
 char tmpw[6];
 for (int w=1;w<513;w++)
 {
@@ -206,14 +202,17 @@ number_outchannels++;
 }
 }
 
+{ // [fix] decoupe en lignes de 71 car. SANS lire au-dela du texte (tmp_wizbuffer = 2160 car. < 36x71 :
+  // les dernieres lignes lisaient hors tampon -> rectangles parasites en bas de liste)
+int _len=(int)strlen(tmp_wizbuffer);
 for (int ly=0;ly<36;ly++)
 {
-strcpy(show_buff_wizOUT[ly],"");
-for (int by=0;by<71;by++)
+memset(show_buff_wizOUT[ly], 0, sizeof(show_buff_wizOUT[ly]));
+for (int by=0;by<71 && (ly*71)+by<_len;by++)
 {
 show_buff_wizOUT[ly][by]=tmp_wizbuffer[(ly*71)+by];
 }
-show_buff_wizOUT[ly][72]='\0';
+}
 }
 
 for (int ci=1;ci<513;ci++)
@@ -374,38 +373,6 @@ else
 Rect wiz_ch2(Vec2D(xb+10,(yb+270)), Vec2D( 460,100));
 wiz_ch2.SetRoundness(15);
 wiz_ch2.Draw(CouleurFond.WithAlpha(0.5));
-//num ligne
-petitpetitchiffrerouge.Print(ol::ToString(position_ligne_wizard_out+1),(xb+450), (yb+320));
-//////////////////UP DOWN LINE  BOX/////////////////////
-Circle LineUp(Vec2D(xb+450,yb+290),12);
-LineUp.Draw(CouleurFond);
-Circle LineDown(Vec2D(xb+450,yb+350),12);
-LineDown.Draw(CouleurFond);
-if(window_focus_id==W_WIZARD && mouse_x>xb+438 && mouse_x<xb+462)
-{
-if(mouse_y>yb+278 && mouse_y<yb+302)
-{
-LineUp.Draw(CouleurSurvol);
-if(mouse_button==1)
-{
-LineUp.Draw(CouleurFader);
-if(position_ligne_wizard_out>0){position_ligne_wizard_out--;}
-}
-}
-else if(mouse_y>yb+338 && mouse_y<yb+362)
-{
-LineDown.Draw(CouleurSurvol);
-if(mouse_button==1)
-{
-LineDown.Draw(CouleurFader);
-if(position_ligne_wizard_out<36){position_ligne_wizard_out++;}
-}
-}
-}
-petitchiffre.Print("-",xb+447,yb+293);
-petitchiffre.Print("+",xb+446,yb+353);
-LineUp.DrawOutline(CouleurLigne);
-LineDown.DrawOutline(CouleurLigne);
 ///////////////////////////////////////////////////////////////////////////////
 
 Rect wiz_mode(Vec2D(xb+105,yb+3), Vec2D( 130,30));
@@ -616,43 +583,28 @@ clear_wizard_store_ch_in();   index_main_clear=0;
 mouse_released=1;
 }
 }
-//////////////////UP DOWN LINE SEL CHAN /////////////////////
-Circle LineUpO(Vec2D(xb+450,yb+60),12);
-LineUpO.Draw(CouleurFond);
-Circle LineDownO(Vec2D(xb+450,yb+120),12);
-LineDownO.Draw(CouleurFond);
-//num ligne
-petitpetitchiffrerouge.Print(ol::ToString(position_ligne_wizard_in+1),(xb+450), (yb+110));
-if(window_focus_id==W_WIZARD && mouse_x>xb+438 && mouse_x<xb+462)
+//////////////////ASCENSEUR SELECTED CHANNELS (remplace les ronds +/-)/////////////////////
 {
-if(mouse_y>yb+48 && mouse_y<yb+72)
-{
-LineUpO.Draw(CouleurSurvol);
-if(mouse_button==1)
-{
-LineUpO.Draw(CouleurFader);
-if(position_ligne_wizard_in>0){position_ligne_wizard_in--;}
+static int wiz_in_last_z = 0;
+int tot=wizard_list_lines(show_buff_wizIN);
+wc_scrollbar_wheel(W_WIZARD, xb+10, yb+40, 460, 100, &position_ligne_wizard_in, tot, 5, &wiz_in_last_z);
+wc_scrollbar_logic(W_WIZARD, xb+452, yb+48, 86, &position_ligne_wizard_in, tot, 5,
+                   &wizard_in_scroll_dragging, &wizard_in_scroll_start_y, &wizard_in_scroll_start_pos);
+wc_scrollbar_draw(xb+452, yb+48, 86, position_ligne_wizard_in, tot, 5, wizard_in_scroll_dragging);
 }
-}
-else if(mouse_y>yb+108 && mouse_y<yb+132)
-{
-LineDownO.Draw(CouleurSurvol);
-if(mouse_button==1)
-{
-LineDownO.Draw(CouleurFader);
-if(position_ligne_wizard_in<36){position_ligne_wizard_in++;}
-}
-}
-}
-petitchiffre.Print("-",xb+447,yb+63);
-petitchiffre.Print("+",xb+446,yb+123);
-LineUpO.DrawOutline(CouleurLigne);
-LineDownO.DrawOutline(CouleurLigne);
 
 //EXHCAHNGE BOX////////////////////////////////////////////////////////////////
 if(wizard_action==3 || wizard_action==4)
 {
 
+{ //////////////////ASCENSEUR TO CHANNELS/////////////////////
+static int wiz_out_last_z = 0;
+int tot=wizard_list_lines(show_buff_wizOUT);
+wc_scrollbar_wheel(W_WIZARD, xb+10, yb+270, 460, 100, &position_ligne_wizard_out, tot, 5, &wiz_out_last_z);
+wc_scrollbar_logic(W_WIZARD, xb+452, yb+278, 86, &position_ligne_wizard_out, tot, 5,
+                   &wizard_out_scroll_dragging, &wizard_out_scroll_start_y, &wizard_out_scroll_start_pos);
+wc_scrollbar_draw(xb+452, yb+278, 86, position_ligne_wizard_out, tot, 5, wizard_out_scroll_dragging);
+}
 petitchiffre.Print("To Channels:   /",(xb+20), (yb+285));
 petitchiffre.Print(ol::ToString(number_outchannels),(xb+170), (yb+285));
 for(int ly=0;ly<5;ly++)
@@ -799,20 +751,15 @@ if(wizard_action<=2)
  int step=0;
 
  petitchiffre.Print("Attribute:",xb+20,yb+300);
- Circle aPrev(Vec2D(xb+125,yb+295),12);
- Circle aNext(Vec2D(xb+305,yb+295),12);
- aPrev.Draw(CouleurFond); aNext.Draw(CouleurFond);
- Rect aName(Vec2D(xb+145,yb+283), Vec2D(140,24));
+ // clic sur la case = attribut suivant (boucle), molette = dans les deux sens (comme Type/Action des bangers)
+ Rect aName(Vec2D(xb+105,yb+283), Vec2D(160,24));
  aName.SetRoundness(7.5);
- aName.Draw(wizard_attr_key[0] ? CouleurFader.WithAlpha(0.6) : CouleurFond.WithAlpha(0.5));
- aName.DrawOutline(CouleurLigne);
- if(window_focus_id==W_WIZARD && mouse_y>yb+283 && mouse_y<yb+307)
- {
-  if(mouse_x>xb+113 && mouse_x<xb+137)
-  { aPrev.Draw(CouleurSurvol); if(mouse_button==1 && mouse_released==0){ step=-1; mouse_released=1; } }
-  else if(mouse_x>xb+293 && mouse_x<xb+317)
-  { aNext.Draw(CouleurSurvol); if(mouse_button==1 && mouse_released==0){ step=1; mouse_released=1; } }
- }
+ aName.Draw(CouleurFond.WithAlpha(0.5));
+ if(wizard_attr_key[0]){ aName.SetLineWidth(2); aName.DrawOutline(CouleurFader); }   // attribut d'appareil : contour orange (repere discret)
+ else { aName.DrawOutline(CouleurLigne); }
+ if(window_focus_id==W_WIZARD && mouse_x>xb+105 && mouse_x<xb+265 && mouse_y>yb+283 && mouse_y<yb+307
+    && mouse_button==1 && mouse_released==0)
+ { step=1; mouse_released=1; }
  // molette sur la zone : fait defiler les attributs (et ne pilote pas les circuits selectionnes)
  if(window_focus_id==W_WIZARD && mouse_x>xb+10 && mouse_x<xb+430 && mouse_y>yb+270 && mouse_y<yb+370)
  {
@@ -829,10 +776,7 @@ if(wizard_action<=2)
   else { snprintf(wizard_attr_key,sizeof(wizard_attr_key),"%s",wkeys[cur].c_str()); }
   wc_request_refresh();
  }
- aPrev.DrawOutline(CouleurLigne); aNext.DrawOutline(CouleurLigne);
- petitchiffre.Print("<",xb+121,yb+300);
- petitchiffre.Print(">",xb+302,yb+300);
- petitchiffre.Print(wizard_attr_key[0] ? wizard_attr_key : "Intensity",xb+155,yb+300);
+ petitchiffre.Print(wizard_attr_key[0] ? wizard_attr_key : "Intensity",xb+115,yb+300);
 
  char ainfo[72];
  if(wizard_attr_key[0]==0)

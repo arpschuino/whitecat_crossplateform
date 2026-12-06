@@ -158,101 +158,16 @@ void scan_importfolder(const char* subdir)
 }
 
 //////////////////ASCENSEUR FENETRE SAVE (remplace ronds +/-)/////////////////////
-// Rendu d'un ascenseur vertical : fond + flèche haut + flèche bas + thumb.
+// Ascenseur commun : wc_scrollbar.h (extrait d'ici, partage avec le Wizard et les autres fenetres).
+#include "wc_scrollbar.h"
 static void save_scrollbar_draw(int bx, int by, int bar_h, int line_pos, int total, int visible, bool dragging)
-{
-    if (total <= visible) return; // rien à défiler → pas d'ascenseur
-    const int bar_w = 14;
-    int max_scroll = total - visible; if (max_scroll < 0) max_scroll = 0;
-    Rect Bar(Vec2D(bx, by), Vec2D(bar_w, bar_h));
-    Bar.SetRoundness(3);
-    Bar.Draw(Rgba(0, 0, 0));
-    // flèche haut
-    Rect ArrowUp(Vec2D(bx + 1, by), Vec2D(bar_w - 2, bar_w));
-    ArrowUp.SetRoundness(2);
-    ArrowUp.Draw(line_pos > 0 ? CouleurGrisAnthracite : CouleurFond);
-    petitpetitchiffre.Print("^", bx + 4, by + 10);
-    // flèche bas
-    Rect ArrowDown(Vec2D(bx + 1, by + bar_h - bar_w), Vec2D(bar_w - 2, bar_w));
-    ArrowDown.SetRoundness(2);
-    ArrowDown.Draw(line_pos < max_scroll ? CouleurGrisAnthracite : CouleurFond);
-    petitpetitchiffre.Print("v", bx + 4, by + bar_h - bar_w + 10);
-    // thumb
-    int track_h = bar_h - 2 * bar_w;
-    int thumb_h = (total > 0) ? (track_h * visible / total) : track_h;
-    if (thumb_h < 10) thumb_h = 10;
-    if (thumb_h > track_h) thumb_h = track_h;
-    int thumb_y = by + bar_w + (max_scroll > 0 ? line_pos * (track_h - thumb_h) / max_scroll : 0);
-    if (thumb_y < by + bar_w) thumb_y = by + bar_w;
-    if (thumb_y + thumb_h > by + bar_h - bar_w) thumb_y = by + bar_h - bar_w - thumb_h;
-    Rect Thumb(Vec2D(bx + 2, thumb_y), Vec2D(bar_w - 4, thumb_h));
-    Thumb.SetRoundness(3);
-    Thumb.Draw(dragging ? CouleurGrisAnthracite : CouleurGrisAnthracite.WithAlpha(0.7));
-}
-
-// Logique clic/drag d'un ascenseur. line_pos/dragging/start_* passés par pointeur.
+{ wc_scrollbar_draw(bx, by, bar_h, line_pos, total, visible, dragging); }
 static void save_scrollbar_logic(int bx, int by, int bar_h, int* line_pos, int total, int visible,
                                  bool* dragging, int* drag_start_y, int* drag_start_scroll)
-{
-    if (total <= visible) { *line_pos = 0; return; } // rien à défiler
-    const int bar_w = 14;
-    int max_scroll = total - visible; if (max_scroll < 0) max_scroll = 0;
-    int track_h = bar_h - 2 * bar_w;
-    int thumb_h = (total > 0) ? (track_h * visible / total) : track_h;
-    if (thumb_h < 10) thumb_h = 10;
-    if (thumb_h > track_h) thumb_h = track_h;
-
-    if (*dragging) {
-        int delta = mouse_y - *drag_start_y;
-        int travel = track_h - thumb_h;
-        if (travel > 0) {
-            int new_scroll = *drag_start_scroll + delta * max_scroll / travel;
-            if (new_scroll < 0) new_scroll = 0;
-            if (new_scroll > max_scroll) new_scroll = max_scroll;
-            *line_pos = new_scroll;
-        }
-    } else if (window_focus_id == W_SAVE && mouse_button == 1 && mouse_released == 0) {
-        int thumb_y = by + bar_w + (max_scroll > 0 ? *line_pos * (track_h - thumb_h) / max_scroll : 0);
-        if (thumb_y < by + bar_w) thumb_y = by + bar_w;
-        if (thumb_y + thumb_h > by + bar_h - bar_w) thumb_y = by + bar_h - bar_w - thumb_h;
-        // flèche haut
-        if (mouse_x > bx && mouse_x < bx + bar_w && mouse_y > by && mouse_y < by + bar_w) {
-            if (*line_pos > 0) (*line_pos)--;
-            mouse_released = 1;
-        }
-        // flèche bas
-        else if (mouse_x > bx && mouse_x < bx + bar_w && mouse_y > by + bar_h - bar_w && mouse_y < by + bar_h) {
-            if (*line_pos < max_scroll) (*line_pos)++;
-            mouse_released = 1;
-        }
-        // début drag thumb
-        else if (mouse_x > bx && mouse_x < bx + bar_w && mouse_y > thumb_y && mouse_y < thumb_y + thumb_h) {
-            *dragging = 1;
-            *drag_start_y = mouse_y;
-            *drag_start_scroll = *line_pos;
-        }
-    }
-}
-
-// Molette souris sur la zone liste : fait défiler line_pos. last_z = position molette précédente.
+{ wc_scrollbar_logic(W_SAVE, bx, by, bar_h, line_pos, total, visible, dragging, drag_start_y, drag_start_scroll); }
 static void save_scrollbar_wheel(int area_x, int area_y, int area_w, int area_h,
                                  int* line_pos, int total, int visible, int* last_z)
-{
-    int max_scroll = total - visible; if (max_scroll < 0) max_scroll = 0;
-    if (window_focus_id == W_SAVE &&
-        mouse_x >= area_x && mouse_x <= area_x + area_w &&
-        mouse_y >= area_y && mouse_y <= area_y + area_h)
-    {
-        wheel_used_by_window = 1; // [molette] la liste prend la molette, pas les circuits
-        int wdelta = mouse_z - *last_z;
-        if (wdelta != 0) {
-            *line_pos -= wdelta;
-            if (*line_pos < 0) *line_pos = 0;
-            if (*line_pos > max_scroll) *line_pos = max_scroll;
-        }
-    }
-    *last_z = mouse_z;
-}
+{ wc_scrollbar_wheel(W_SAVE, area_x, area_y, area_w, area_h, line_pos, total, visible, last_z); }
 static int save_import_last_scroll_z = 0;
 static int save_binary_last_scroll_z = 0;
 

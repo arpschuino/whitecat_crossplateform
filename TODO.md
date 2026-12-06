@@ -37,6 +37,7 @@ Tout est poussé sur GitHub (`arpschuino`) — canal fiable entre postes. **Ne p
   robocopy whitecatbuild\build\white_cat_for_mingw\doc doc /MIR
   ```
   **Branche 0.9.2** : ne PAS faire ce miroir tel quel. Reprendre le contenu sans les pages devices (`espace_circuits_patch_devices*.html`), leurs captures (`GDTF_share_window.png`, `patch_a_device_windows.png`, `patch_window_device.png`, `unpatch_device.png`) et les liens qui y mènent (`espace_circuits*.html`, `espace_circuits_patch*.html`) ; damper : pas de « 16 bits » (cf. commit `e725a50`). Pour une release 0.9.2, livrer la doc depuis `doc/` de la branche 0.9.2, pas depuis la copie d'exécution.
+  **Repère 0.10** (règle du 28/11) : dans une page commune aux deux versions, tout ajout propre à la 0.10 commence par le badge `<span class="wc-v010" …>0.10</span>` (style en ligne, cf. `wizard.html`) ; une page entièrement 0.10 a un bandeau « Nouveau en version 0.10 ». Simple repère pour le lecteur — au moment d'aligner la doc 0.9.2, chercher `wc-v010` liste ce qu'il ne faut pas reprendre.
 
 ---
 
