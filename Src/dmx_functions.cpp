@@ -1073,8 +1073,16 @@ int calculs_etats_faders_et_contenus() {
                     }
                     else
                     {
-                        bufferSaisie[(FaderDirectChan[f][d])] =
-                            wc::dmx8_to_lvl((unsigned char)(255 - curve_report[(FaderCurves[f])][(Fader[f])])); // [2c-2B] 8 bit -> 16 bit ; buffer saisi
+                        { // [fix] Fader[f] est en 16 bit (0-65535) : l'utiliser comme index de curve_report[16][256]
+                          // lisait hors tableau (niveau aleatoire). Meme courbe interpolee que les autres docks.
+                          int _dcv = FaderCurves[f]; if (_dcv < 0 || _dcv > 15) _dcv = 0;
+                          int _di  = Fader[f] >> 8, _df = Fader[f] & 0xFF;
+                          int _d0  = 255 - curve_report[_dcv][_di];
+                          int _d1  = 255 - curve_report[_dcv][_di < 255 ? _di + 1 : 255];
+                          int _dv  = _d0 * 257 + ((_d1 - _d0) * 257 * _df) / 256;
+                          if (_dv < 0) _dv = 0; if (_dv > 65535) _dv = 65535;
+                          bufferSaisie[(FaderDirectChan[f][d])] = (unsigned short)_dv;   // buffer saisi, 16 bit
+                        }
                         index_fader_is_manipulated[f] = 0;
                     }
                     break;
