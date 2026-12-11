@@ -1158,15 +1158,12 @@ int generate_channel_view_list_from_patched_circuits()
         {
             if(Patch[i]==ch)
             {
-                for(int v=0; v<nbre_de_vues_circuits && nopatchit==0; v++)
-                {
-                    for(int u=0; u<513; u++)
+                for(int u=0; u<513; u++)   // [patched] dedoublon contre la vue Patched (vue 0) SEULE :
+                {                          // la vue Patched liste TOUS les circuits patches, meme ceux ranges dans une autre vue
+                    if(Channel_View_ROUTING[0][u]==ch)
                     {
-                        if(Channel_View_ROUTING[v][u]==ch)
-                        {
-                            nopatchit=1;
-                            break;
-                        }
+                        nopatchit=1;
+                        break;
                     }
                 }
                 if(nopatchit==0)
@@ -2198,7 +2195,7 @@ int minifader_lockselection_record(int mf_preset_is)
 
 int refresh_stage()
 {
-    for (int l=1; l<512; l++)
+    for (int l=1; l<513; l++)
     {
         bufferSaisie[l]=Memoires[position_onstage][l];
     }

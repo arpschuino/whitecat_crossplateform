@@ -2,6 +2,15 @@
 
 ## Version 0.9.2 (en cours — Jacques Bouault)
 
+### Wizard et Channel Views — retours d'Eric (décembre)
+
+- **Fix : la vue « Patched » restait vide après un patch.** Elle excluait tout circuit déjà présent dans une autre Channel View : avec des vues couvrant tous les circuits, elle se vidait. Elle liste désormais **tous** les circuits patchés, comme l'indique la doc (même correctif qu'en 0.10).
+- **Fix : Wizard CH Replace faisait apparaître des valeurs inconnues** (visibles dans une mémoire vide comme la 0). La redistribution lisait une case de travail jamais initialisée : valeur aléatoire dans le premier circuit de remplacement, et décalage d'un cran des suivants, dans toutes les mémoires de la plage.
+- **Wizard : Reload from disk** revient désormais au dossier de WhiteCat après le rechargement (comme au démarrage), au lieu de rester dans le dossier du spectacle — piste probable d'une fermeture de WhiteCat signalée sous Windows, non reproduite.
+- **Fix : Wizard CH « Select unused Channels ».** Le tableau des circuits utilisés n'était pas initialisé (sélection en partie aléatoire) et l'option *On ALL the memories* était ignorée.
+- **Fix : Wizard CH et circuit 512.** Set / Add / Reduce s'arrêtaient au circuit 511, et le rechargement de la scène après le Wizard aussi.
+- **Fix : listes de circuits du Wizard.** En descendant la liste, les dernières lignes lisaient au-delà du texte (caractères parasites) ; une petite sélection après une grande pouvait garder des restes de l'ancienne ; Clear remplissait les lignes d'espaces sans fin de chaîne, et le Clear de « Selected Channels » remettait à zéro la position de l'autre liste.
+
 ### MIDI — Sortie (OUT)
 
 - **Fix : sélection du périphérique MIDI OUT impossible** dès qu'un périphérique MIDI IN était présent. Dans la fenêtre de configuration MIDI, le clic posait son indicateur à `do_connect_out[j + compt_midi_in]` (et lisait l'état au même décalage), alors que l'ouverture du port lit `do_connect_out[j]`. Vestige de l'époque MidiShare (liste IN+OUT commune) ; RtMidi indexe IN et OUT séparément. Le décalage `+compt_midi_in` est retiré.

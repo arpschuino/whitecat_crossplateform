@@ -46,6 +46,10 @@ WWWWWWWW           C  WWWWWWWW   |
 int wizard_detect_unused_channels(int wizard_from_mem, int wizard_to_mem)
 {
 bool used_channel[514];
+memset(used_channel, 0, sizeof(used_channel));   // [fix] etait non initialise -> selection aleatoire
+if(wizard_amplitude_is_global==1)                // [fix] "On ALL the memories" : toute la conduite (etait ignore)
+{ wizard_from_mem=0; wizard_to_mem=9999; }
+if(wizard_from_mem<0){wizard_from_mem=0;} if(wizard_to_mem>9999){wizard_to_mem=9999;}
 for(int look=wizard_from_mem;look<=wizard_to_mem;look++)
 {
 if(MemoiresExistantes[look]==1)
@@ -512,7 +516,7 @@ for(int m=wizard_from_mem;m<=wizard_to_mem;m++)
 {
 if(MemoiresExistantes[m]==1)
 {
-for(int co=1;co<512;co++)
+for(int co=1;co<513;co++)
 {
 if(wizard_buffer_in[co]==1)
 {
@@ -542,7 +546,7 @@ for(int m=wizard_from_mem;m<=wizard_to_mem;m++)
 {
 if(MemoiresExistantes[m]==1)
 {
-for(int co=1;co<512;co++)
+for(int co=1;co<513;co++)
 {
 if(wizard_buffer_in[co]==1)
 {
@@ -576,7 +580,7 @@ for(int m=wizard_from_mem;m<=wizard_to_mem;m++)
 {
 if(MemoiresExistantes[m]==1)
 {
-for(int co=1;co<512;co++)
+for(int co=1;co<513;co++)
 {
 if(wizard_buffer_in[co]==1)
 {
@@ -608,6 +612,8 @@ break;
 case 3://Exchange Replace
 unsigned char tmp_buff_wiz[514];
 bool please_replace[514];
+memset(tmp_buff_wiz, 0, sizeof(tmp_buff_wiz));   // [fix] la redistribution lit des la case 0, jamais initialisee :
+memset(please_replace, 0, sizeof(please_replace)); //       valeur aleatoire dans le 1er circuit de remplacement + decalage des suivants
 
 for(int m=wizard_from_mem;m<=wizard_to_mem;m++)
 {

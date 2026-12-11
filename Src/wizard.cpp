@@ -88,46 +88,24 @@ WWWWWWWW           C  WWWWWWWW   |
 
 int clear_wizard_store_ch_in()
 {
-//la grande ligne non splitée
-for (int p=0;p<2160;p++)
-{tmp_wizbuffer[p]=' ';}
-
-for (int ly=0;ly<36;ly++)
-{
-show_buff_wizIN[ly][72]=' ';
-strcpy(show_buff_wizIN[ly],"");
-for (int by=0;by<73;by++)
-{
-show_buff_wizIN[ly][by]=' ';
-}
-
-}
+// [fix] tout a zero (avant : espaces SANS fin de chaine -> lignes lues hors tableau)
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));
+memset(show_buff_wizIN, 0, sizeof(show_buff_wizIN));
 for (int w=1;w<513;w++)
 {
 wizard_buffer_in[w]=0;
 }
 number_inchannels=0;
-position_ligne_wizard_out=1;
+position_ligne_wizard_in=0;   // [fix] etait position_ligne_wizard_out=1
 index_main_clear=0;
 return(0);
 }
 
 int clear_wizard_store_ch_out()
 {
-//la grande ligne non splitée
-for (int p=0;p<2160;p++)
-{tmp_wizbuffer[p]=' ';}
-
-for (int ly=0;ly<36;ly++)
-{
-show_buff_wizOUT[ly][72]=' ';
-strcpy(show_buff_wizOUT[ly],"");
-for (int by=0;by<73;by++)
-{
-show_buff_wizOUT[ly][by]=' ';
-}
-
-}
+// [fix] tout a zero (avant : espaces SANS fin de chaine -> lignes lues hors tableau)
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));
+memset(show_buff_wizOUT, 0, sizeof(show_buff_wizOUT));
 for (int w=1;w<513;w++)
 {
 wizard_buffer_out[w]=0;
@@ -142,7 +120,7 @@ int wizard_store_channel_in()
 number_inchannels=0;
 clear_wizard_store_ch_in();
 
-strcpy( tmp_wizbuffer,"");
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));   // [fix] vider TOUT le tampon (restes d une selection plus longue)
 
 
 for (int w=1;w<513;w++)
@@ -161,14 +139,17 @@ number_inchannels++;
 }
 }
 
+{ // [fix] decoupe en lignes de 71 car. SANS lire au-dela du texte (tmp_wizbuffer = 2160 car. < 36x71 :
+  // les dernieres lignes lisaient hors tampon -> caracteres parasites en bas de liste)
+int _len=(int)strlen(tmp_wizbuffer);
 for (int ly=0;ly<36;ly++)
 {
-strcpy(show_buff_wizIN[ly],"");
-for (int by=0;by<71;by++)
+memset(show_buff_wizIN[ly], 0, sizeof(show_buff_wizIN[ly]));
+for (int by=0;by<71 && (ly*71)+by<_len;by++)
 {
 show_buff_wizIN[ly][by]=tmp_wizbuffer[(ly*71)+by];
 }
-show_buff_wizIN[ly][72]='\0';
+}
 }
 
 for (int ci=1;ci<514;ci++)
@@ -189,7 +170,7 @@ for (int w=1;w<513;w++)
 {
 wizard_buffer_out[w]=Selected_Channel[w];
 }
-strcpy( tmp_wizbuffer,"");
+memset(tmp_wizbuffer, 0, sizeof(tmp_wizbuffer));   // [fix] vider TOUT le tampon (restes d une selection plus longue)
 char tmpw[6];
 for (int w=1;w<513;w++)
 {
@@ -201,14 +182,17 @@ number_outchannels++;
 }
 }
 
+{ // [fix] decoupe en lignes de 71 car. SANS lire au-dela du texte (tmp_wizbuffer = 2160 car. < 36x71 :
+  // les dernieres lignes lisaient hors tampon -> caracteres parasites en bas de liste)
+int _len=(int)strlen(tmp_wizbuffer);
 for (int ly=0;ly<36;ly++)
 {
-strcpy(show_buff_wizOUT[ly],"");
-for (int by=0;by<71;by++)
+memset(show_buff_wizOUT[ly], 0, sizeof(show_buff_wizOUT[ly]));
+for (int by=0;by<71 && (ly*71)+by<_len;by++)
 {
 show_buff_wizOUT[ly][by]=tmp_wizbuffer[(ly*71)+by];
 }
-show_buff_wizOUT[ly][72]='\0';
+}
 }
 
 for (int ci=1;ci<513;ci++)
