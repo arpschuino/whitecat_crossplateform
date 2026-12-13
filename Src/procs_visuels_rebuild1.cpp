@@ -293,8 +293,7 @@ if(mouse_button==1 && window_focus_id==idwindowis && mouse_y>hauteur_ChannelMenu
  xtime_window=mouse_x-(40+15);
  ytime_window=mouse_y-25;
  //rafraichissement du curseur
-   vtimex = (cos(angle_timesnap)*100);
-   vtimey = (sin(angle_timesnap)*100);
+   wc_time_wheel_point(angle_timesnap, &vtimex, &vtimey); // [cadran Time]
    position_curseur_time_x= xtime_window+vtimex+150;
    position_curseur_time_y= ytime_window+vtimey+150;
  im_moving_a_window=1;

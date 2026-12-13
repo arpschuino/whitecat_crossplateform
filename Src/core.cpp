@@ -41,6 +41,7 @@ WWWWWWWW           C  WWWWWWWW   |
 *
  **/
 #include "wc_tus.h"
+#include "time_core.h"
 #include "midi_backend.h"
 #include "grider_calcul.h"
 #include "patch_splines.h"
@@ -2714,8 +2715,7 @@ int recall_windows()
 
 int refresh_time_cursor()
 {
-    vtimex = cos(time_angle)*100;//timerayon
-    vtimey = sin(time_angle)*100;
+    wc_time_wheel_point(time_angle, &vtimex, &vtimey); // [cadran Time] timerayon 100
     position_curseur_time_x= xtime_window+150+vtimex;
     position_curseur_time_y=ytime_window+150+vtimey ;
     return(0);
