@@ -48,6 +48,7 @@ extern int previous_ch_selected;
 extern bool index_blind;
 extern char string_last_over_dock[36];
 extern char string_secondary_feeback[64];
+extern char channel_hover_info[64];   // [devices] info au survol d'un circuit device (consommee par RetourInfos)
 extern bool index_ch_thruth;
 extern int default_step_level;
 extern int wheel_accel_level; // [molette] 0 off, 1 low, 2 normal, 3 high

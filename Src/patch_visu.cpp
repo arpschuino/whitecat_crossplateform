@@ -315,7 +315,7 @@ petitchiffre.Print("Default",XChan+350,YChan+422);
 petitchiffre.Print("Curve",XChan+350,YChan+452);
 petitchiffre.Print("Check Dimmers",XChan+350,YChan+482);
 petitchiffre.Print("Link LightPlot",XChan+350,YChan+512);
-petitchiffre.Print("Show 1st Dimmer",XChan+350,YChan+542);
+petitchiffre.Print("Show 1st Output",XChan+350,YChan+542);
 petitchiffre.Print("Patch device",XChan+350,YChan+572);   // [devices] ouvre la fenetre Patch a device
 
 

@@ -593,7 +593,7 @@ for (int c=1; c<=maxchan_per_ligne;c++)
 ypos_ch=ychan+(l*70);
 num_circ=Channel_View_ROUTING[prst_v][c+(l*12)-1];
 //Selection circuit
-if (index_over_A_window==0 && index_over_faderspace==0 && mouse_x>   ((xchan-10) + (45*c)) && mouse_x< ((xchan+30) + (45*c))
+if (index_over_A_window==0 && index_over_faderspace==0 && mouse_x>=  ((xchan-5) + (45*c)) && mouse_x< ((xchan+40) + (45*c))   /* [devices] zone de clic = la case dessinee (etait decalee de 5px a gauche) */
 && mouse_y> ypos_ch && mouse_y< ypos_ch+65
 &&  num_circ!=0 && num_circ<513)
 {
@@ -729,7 +729,7 @@ for (int c=1; c<maxchan_per_ligne;c++)
 {
 
 //Selection circuit
-if ( mouse_x>   ((xchan-10) + (45*c)) && mouse_x< ((xchan+30) + (45*c))
+if ( mouse_x>=  ((xchan-5) + (45*c)) && mouse_x< ((xchan+40) + (45*c))   /* [devices] zone de clic = la case dessinee (etait decalee de 5px a gauche) */
 && mouse_y> (((ychan*l)+ 40) - (int)((float)(scroll)* Ch_Scroll_Factor) )
 && mouse_y< (((ychan*l)+ 100 - (int)((float)(scroll)* Ch_Scroll_Factor)) )
 && index_over_A_window==0 && index_over_faderspace==0

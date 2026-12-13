@@ -58,7 +58,11 @@ int RetourInfos(int x_info, int y_info) {
     Rect VisuChroma(Vec2D(x_info + 325, y_info + 15), Vec2D(30, 20));
     VisuChroma.Draw(CouleurPreviewChroma);
     petitpetitchiffre.Print(string_dock_col_sel, x_info + 293, y_info + 30);
-    petitchiffre.Print(string_secondary_feeback, x_info, y_info + 45);
+    if (channel_hover_info[0]) {   // [devices] survol d'un circuit device : "Ch N : appareil"
+        petitchiffre.Print(channel_hover_info, x_info, y_info + 45);
+        channel_hover_info[0] = 0;
+    } else
+        petitchiffre.Print(string_secondary_feeback, x_info, y_info + 45);
     petitchiffrerouge.Print(string_display_dmx_params, x_info, y_info + 60);
     petitchiffre.Print(">>MIDI IN:", x_info, y_info + 75);
     petitchiffre.Print(my_midi_string, x_info + 70, y_info + 75);

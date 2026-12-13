@@ -46,6 +46,7 @@ int previous_ch_selected = 0;
 bool index_blind = 0;
 char string_last_over_dock[36];
 char string_secondary_feeback[64];
+char channel_hover_info[64] = "";   // [devices] "Ch N : appareil" au survol d'un circuit device
 bool index_ch_thruth = 0;
 int default_step_level = 1;
 int wheel_accel_level = 2; // [molette] acceleration molette -> niveaux circuits : 0 off, 1 low, 2 normal (historique), 3 high

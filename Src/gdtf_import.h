@@ -29,4 +29,7 @@ int list_modes(const char* xmlpath, std::vector<ModeInfo>& modes, std::string& f
 int build_fixture(const char* xmlpath, int mode_index, int base, int circuit,
                   wc::Fixture& fx, std::string& mode_name, int& footprint);
 
+// [devices] Lecture legere des noms du FixtureType (sans parser tout le XML). true si Name trouve.
+bool read_type_names(const char* xmlpath, std::string& manufacturer, std::string& name, std::string& shortname);
+
 } // namespace wcgdtf

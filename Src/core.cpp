@@ -804,6 +804,14 @@ int generate_channel_preview_patch_list()//affichage du premier grada
 
     for (int ch=1; ch<513; ch++)
     {
+        // [devices] circuit d'un device : seulement son adresse de depart (1er output), pas ses N canaux
+        if(circuit_device_fx[ch]>=0 && circuit_device_fx[ch]<(int)wc_patch.size())
+        {
+            const wc::Fixture& fx=wc_patch[circuit_device_fx[ch]];
+            int base=0;
+            for(size_t c=0;c<fx.channels.size();c++){ int o=(int)fx.channels[c].coarse_addr; if(o>0 && o<513 && (base==0 || o<base)) base=o; }
+            if(base>0){ show_first_dim_array[ch][0]=base; continue; }
+        }
         int index=0;
         for(int d=1; d<513; d++)
         {

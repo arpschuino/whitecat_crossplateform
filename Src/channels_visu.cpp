@@ -43,6 +43,7 @@ WWWWWWWW           C  WWWWWWWW   |
 
 #include "wc_tus.h"
 #include "gui_boutons_rebuild1.h"
+static void wc_draw_device_mark(int x0, int y0, int circ);   // [devices] repere device (defini plus bas)
 
 int ChannelScroller( int ScrollX, int ScrollY)
 {
@@ -130,7 +131,7 @@ int ClassicalChannelSpace( int xchan, int ychan,  int scroll)//les 512 circuits
     int maxchan_per_ligne=13;
 
 
-    Rect ChannelRect(Vec2D(xchan,ypos_l),Vec2D(40,65));
+    Rect ChannelRect(Vec2D(xchan,ypos_l),Vec2D(44,65));   // [devices] 40->44 : ecart entre cases 5px -> 1px (place pour le nom court)
     ChannelRect.SetRoundness(10);
     ChannelRect.SetLineWidth(epaisseur_ligne_fader);
     Rect LevelOverdock(Vec2D(xchan,ypos_l),Vec2D(20,13));
@@ -394,6 +395,7 @@ int ClassicalChannelSpace( int xchan, int ychan,  int scroll)//les 512 circuits
                         CircleTouchedbyFx.DrawOutline(CouleurLigne);
                     }
 
+wc_draw_device_mark((xchan-5)+(xposch), (ypos_l)+36-ypos_ch, num_circ);   // [devices]
 //Affiche Selected
                     if (Selected_Channel[num_circ]==1)
                     {
@@ -441,6 +443,74 @@ int ClassicalChannelSpace( int xchan, int ychan,  int scroll)//les 512 circuits
 }
 
 
+
+// [devices] Repere "device" : nom court (ShortName GDTF) en bas de la case du circuit, et au survol
+// l'info "Ch N : appareil - mode" (affichee par RetourInfos a la place du retour secondaire).
+static void wc_draw_device_mark(int x0, int y0, int circ)
+{
+    if(circ<1 || circ>512 || circuit_device_fx[circ]<0) return;
+    int f=circuit_device_fx[circ];
+    // ShortName GDTF en bas de la case (Prototype 9). Les valeurs techniques ont la priorite : nom grise sous un
+    // niveau blind, masque en Inspekt dock/track.
+    if(f<(int)wc_patch.size())
+    {
+        bool dim  = (index_blind==1 && bufferBlind[circ]>0);
+        bool busy = (index_inspekt==1 && (show_who_is_in_FADER_DOCK[circ]==1 || (i_m_over_a_track==1 && over_track_show_channel[circ]>0)));
+        // (Show 1st Output : un device n'affiche que son adresse de depart, en haut a gauche -> le bas reste libre)
+        if(!busy)
+        {
+            TextRenderer& tr = petitpetitchiffregris;   // Prototype 9
+            std::string nm=wc_patch[f].short_name.empty()?wc_patch[f].name:wc_patch[f].short_name;
+            // Ecartement ADAPTATIF, lettre par lettre : ecart normal si le nom tient, sinon resserre de 0,5 px
+            // puis 1 px entre deux lettres ; s'il ne tient toujours pas : resserre de 1 px et tronque.
+            const float maxw=42.0f;
+            std::vector<int> aw;
+            for(size_t i=0;i<nm.size();i++){ char one[2]={nm[i],0}; aw.push_back(nm[i]==' ' ? 3 : tr.TextWidth(one)); }
+            float sq=1.0f; size_t n=nm.size();
+            const float levels[3]={0.0f,0.5f,1.0f};
+            bool fits=false;
+            for(int lv=0; lv<3 && !fits; lv++){
+                float w=0; for(size_t i=0;i<nm.size();i++) w+=aw[i]-(i+1<nm.size()?levels[lv]:0.0f);
+                if(w<=maxw){ sq=levels[lv]; fits=true; }
+            }
+            if(!fits){   // tronque au resserrement maximal
+                float w=0; n=0;
+                while(n<nm.size() && w+aw[n]<=maxw){ w+=aw[n]-sq; n++; }
+            }
+            while(n>0 && nm[n-1]==' ') n--;
+            float w=0; for(size_t i=0;i<n;i++) w+=aw[i]-(i+1<n?sq:0.0f);
+            float xf=(float)(x0+22)-w/2.0f;
+            if(dim) tr.SetColor(CouleurLigne.WithAlpha(0.4f));
+            for(size_t i=0;i<n;i++){
+                if(nm[i]!=' '){ char one[2]={nm[i],0}; tr.Print(one, (int)(xf+0.5f), y0+62); }
+                xf+=aw[i]-sq;
+            }
+            if(dim) tr.SetColor(CouleurLigne.WithAlpha(0.7f));
+        }
+    }
+    if(window_focus_id==0 && index_over_channelspace==1 && mouse_x>=x0 && mouse_x<x0+45 && mouse_y>=y0 && mouse_y<y0+65)
+    {
+        if(f<(int)wc_patch.size())
+        {
+            // "Ch N : <ShortName> - <mode>", raccourci a la largeur de la zone d'info (sinon deborde)
+            const wc::Fixture& fx=wc_patch[f];
+            std::string mode, nm=fx.short_name;
+            size_t p=fx.name.rfind(" (");
+            if(p!=std::string::npos && fx.name.size()>p+3) mode=fx.name.substr(p+2, fx.name.size()-p-3);
+            if(nm.empty()) nm=(p!=std::string::npos)?fx.name.substr(0,p):fx.name;
+            char ln[160];
+            if(mode.empty()) snprintf(ln,sizeof(ln),"Ch %d : %s",circ,nm.c_str());
+            else snprintf(ln,sizeof(ln),"Ch %d : %s - %s",circ,nm.c_str(),mode.c_str());
+            std::string t(ln);
+            const int maxw=340;
+            if(petitchiffre.TextWidth(t.c_str())>maxw){
+                while(!t.empty() && petitchiffre.TextWidth((t+"...").c_str())>maxw) t.resize(t.size()-1);
+                t+="...";
+            }
+            snprintf(channel_hover_info,sizeof(channel_hover_info),"%s",t.c_str());
+        }
+    }
+}
 
 int Draw_Channel_Preset_Title(int xchan, int ychan, int prst_v)
 {
@@ -586,7 +656,7 @@ int Draw_Channel_Preset_View(int xchan, int ychan,  int prst_v)
 
 
 
-    Rect ChannelRect(Vec2D(xchan, ypos_ch),Vec2D(40,65));
+    Rect ChannelRect(Vec2D(xchan, ypos_ch),Vec2D(44,65));   // [devices] 40->44 : ecart entre cases 5px -> 1px
     ChannelRect.SetRoundness(10);
     ChannelRect.SetLineWidth(epaisseur_ligne_fader);
     Rect LevelOverdock(Vec2D(xchan, ypos_ch),Vec2D(35,13));
@@ -845,6 +915,7 @@ int Draw_Channel_Preset_View(int xchan, int ychan,  int prst_v)
                         CircleTouchedbyFx.DrawOutline(CouleurLigne);
                     }
 
+wc_draw_device_mark((xchan-5)+(xposch), y0, num_circ);   // [devices]
 //Affiche Selected
                     if (Selected_Channel[num_circ]==1)
                     {

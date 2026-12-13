@@ -107,14 +107,17 @@ static const char* channel_attribute(const wcxml::Node& dmxch)
 }
 
 // Descend GDTF > FixtureType > DMXModes ; renvoie NULL si structure absente.
+static std::string g_last_shortname;   // [devices] ShortName du dernier FixtureType lu (find_dmxmodes)
 static const wcxml::Node* find_dmxmodes(const wcxml::Node& root, std::string& fixture_name, std::string& manufacturer)
 {
+    g_last_shortname.clear();
     const wcxml::Node* gdtf = root.child("GDTF");
     if(!gdtf) return 0;
     const wcxml::Node* ft = gdtf->child("FixtureType");
     if(!ft) return 0;
     const char* nm = ft->attr("Name");         if(nm) fixture_name = nm;
     const char* mf = ft->attr("Manufacturer");  if(mf) manufacturer = mf;
+    const char* sn = ft->attr("ShortName");     if(sn) g_last_shortname = sn;
     return ft->child("DMXModes");
 }
 
@@ -209,6 +212,7 @@ int build_fixture(const char* xmlpath, int mode_index, int base, int circuit,
     std::string fixture_name, manufacturer;
     const wcxml::Node* dmodes = find_dmxmodes(root, fixture_name, manufacturer);
     if(!dmodes) return 2;
+    fx.short_name = g_last_shortname.empty() ? fixture_name : g_last_shortname;   // [devices] avant l'ajout du fabricant
     if(!manufacturer.empty()) fixture_name = manufacturer + " " + fixture_name;
 
     // localiser le mode_index-ieme DMXMode
@@ -354,4 +358,26 @@ int build_fixture(const char* xmlpath, int mode_index, int base, int circuit,
     return fx.channels.empty() ? 2 : 0;
 }
 
+} // namespace wcgdtf
+
+namespace wcgdtf {
+// [devices] Lecture LEGERE (sans parser le XML) des attributs du FixtureType : Manufacturer, Name, ShortName.
+// Sert a retrouver le ShortName des devices patches avant qu'il soit enregistre (patch v<9).
+static std::string tag_attr(const std::string& tag, const char* key)
+{
+    std::string k=std::string(" ")+key+"=\"";
+    size_t p=tag.find(k); if(p==std::string::npos) return "";
+    p+=k.size(); size_t e=tag.find('"',p); if(e==std::string::npos) return "";
+    return tag.substr(p,e-p);
+}
+bool read_type_names(const char* xmlpath, std::string& manufacturer, std::string& name, std::string& shortname)
+{
+    std::string buf;
+    if(!read_file(xmlpath, buf)) return false;
+    size_t p=buf.find("<FixtureType"); if(p==std::string::npos) return false;
+    size_t e=buf.find('>',p); if(e==std::string::npos) return false;
+    std::string tag=buf.substr(p,e-p);
+    manufacturer=tag_attr(tag,"Manufacturer"); name=tag_attr(tag,"Name"); shortname=tag_attr(tag,"ShortName");
+    return !name.empty();
+}
 } // namespace wcgdtf

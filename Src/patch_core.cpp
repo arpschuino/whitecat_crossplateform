@@ -129,6 +129,7 @@ int devval_repair_unset_fixtures()
 // legacy que le rendu balaie (cohabitation). Voir wc_fixture.h.
 // ============================================================================
 
+static inline bool fixture_is_device(const wc::Fixture& fx);
 // Regenere les tableaux plats depuis wc_patch.
 int rebuild_patch_from_fixtures()
 {
@@ -141,6 +142,13 @@ int rebuild_patch_from_fixtures()
         dimmer_type[o]=0;
         output_attribute[o]=wc::ATTR_DIMMER;   // [devices] defaut = gradateur (rendu legacy inverse+courbe)
         output_devdefault[o]=0;                // [devices] valeur home, remplie depuis ch.home ci-dessous
+        circuit_device_fx[o]=-1;
+    }
+    for(size_t f=0; f<wc_patch.size(); f++)   // [devices] repere des circuits devices (espace circuits)
+    {
+        if(wc_patch[f].channels.empty() || !fixture_is_device(wc_patch[f])) continue;
+        int circ=(int)wc_patch[f].channels[0].circuit;
+        if(circ>0 && circ<514) circuit_device_fx[circ]=(short)f;
     }
     for(size_t f=0; f<wc_patch.size(); f++)
     {
@@ -401,18 +409,72 @@ int create_device_from_gdtf_at(const char* xmlpath, int mode_index, int base, in
 //   pour chaque fixture : <nb channels> puis 1 ligne / channel :
 //     <attr> <combine> <resolution> <curve> <univers> <coarse> <fine> <circuit>
 // ---------------------------------------------------------------------------
+// [devices] Patch d'avant la v9 : retrouve le ShortName de chaque device en cherchant son FixtureType
+// (Manufacturer + Name = debut de fx.name) dans fixtures/ (et fixtures/cache/). A defaut : nom sans le mode.
+static void scan_gdtf_names(const char* dir, std::vector<std::string>& keys, std::vector<std::string>& shorts)
+{
+#ifdef _WIN32
+    char search[760]; snprintf(search, sizeof(search), "%s\\*", dir);
+    WIN32_FIND_DATA f; HANDLE h=FindFirstFile(search,&f);
+    if(h==INVALID_HANDLE_VALUE) return;
+    do {
+        if(f.cFileName[0]=='.') continue;
+        char path[900]; snprintf(path,sizeof(path),"%s\\%s",dir,f.cFileName);
+        if(f.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY){ scan_gdtf_names(path,keys,shorts); continue; }
+        size_t L=strlen(f.cFileName); if(L<4 || strcmp(f.cFileName+L-4,".xml")!=0) continue;
+        std::string m,n,sn; if(wcgdtf::read_type_names(path,m,n,sn)){ keys.push_back(m.empty()?n:m+" "+n); shorts.push_back(sn.empty()?n:sn); }
+    } while(FindNextFile(h,&f));
+    FindClose(h);
+#else
+    DIR* d=opendir(dir);
+    if(!d) return;
+    struct dirent* e;
+    while((e=readdir(d))!=NULL){
+        if(e->d_name[0]=='.') continue;
+        char path[900]; snprintf(path,sizeof(path),"%s/%s",dir,e->d_name);
+        if(e->d_type==DT_DIR){ scan_gdtf_names(path,keys,shorts); continue; }
+        size_t L=strlen(e->d_name); if(L<4 || strcmp(e->d_name+L-4,".xml")!=0) continue;
+        std::string m,n,sn; if(wcgdtf::read_type_names(path,m,n,sn)){ keys.push_back(m.empty()?n:m+" "+n); shorts.push_back(sn.empty()?n:sn); }
+    }
+    closedir(d);
+#endif
+}
+void devices_fill_missing_short_names()
+{
+    bool need=false;
+    for(size_t f=0; f<wc_patch.size(); f++) if(wc_patch[f].short_name.empty() && fixture_is_device(wc_patch[f])) { need=true; break; }
+    if(!need) return;
+    std::vector<std::string> keys, shorts;
+    char dir[600]; snprintf(dir,sizeof(dir),"%s" WC_DIRSEP "fixtures", mondirectory);
+    scan_gdtf_names(dir, keys, shorts);
+    for(size_t f=0; f<wc_patch.size(); f++)
+    {
+        wc::Fixture& fx=wc_patch[f];
+        if(!fx.short_name.empty() || !fixture_is_device(fx)) continue;
+        for(size_t k=0;k<keys.size();k++){
+            const std::string& key=keys[k];
+            if(fx.name.compare(0,key.size(),key)==0 && (fx.name.size()==key.size() || fx.name[key.size()]==' ')){ fx.short_name=shorts[k]; break; }
+        }
+        if(fx.short_name.empty()){   // repli : nom sans le mode "(...)"
+            size_t p=fx.name.rfind(" (");
+            fx.short_name = (p!=std::string::npos) ? fx.name.substr(0,p) : fx.name;
+        }
+    }
+}
+
 int save_patch_fixtures_text(const char* file)
 {
     synthesize_fixtures_from_legacy();   // capture l'etat patch courant (tableaux legacy -> modele)
     FILE* fp = fopen(file, "wt");
     if(!fp) return 1;
-    fprintf(fp, "WCPATCH 8\n");   // v8 : tranches prop/step ; v7 : plage physique ; v6 : phys_hint ; v5 : slots ; v4 : nom attribut ; v3 : nom fixture ; v2 : home
+    fprintf(fp, "WCPATCH 9\n");   // v9 : ShortName ; v8 : tranches prop/step ; v7 : plage physique ; v6 : phys_hint ; v5 : slots ; v4 : nom attribut ; v3 : nom fixture ; v2 : home
     fprintf(fp, "%u\n", (unsigned)wc_patch.size());
     for(size_t f=0; f<wc_patch.size(); f++)
     {
         const wc::Fixture& fx = wc_patch[f];
         // nom (bandeau device) : longueur puis texte -> gere espaces et nom vide sans ambiguite de parsing
         fprintf(fp, "%u %s\n", (unsigned)fx.name.size(), fx.name.c_str());
+        fprintf(fp, "%u %s\n", (unsigned)fx.short_name.size(), fx.short_name.c_str());   // v9 : ShortName GDTF
         fprintf(fp, "%u\n", (unsigned)fx.channels.size());
         for(size_t c=0; c<fx.channels.size(); c++)
         {
@@ -459,6 +521,13 @@ int load_patch_fixtures_text(const char* file)
             if(nlen<0) nlen=0; if(nlen>200) nlen=200;
             fgetc(fp);   // consomme l'unique espace separateur avant le texte du nom
             if(nlen>0){ std::string nm; nm.resize(nlen); if(fread(&nm[0],1,(size_t)nlen,fp)==(size_t)nlen) fx.name.swap(nm); }
+        }
+        if(ver>=9){   // v9 : ShortName GDTF (meme encodage que le nom)
+            int slen=0;
+            if(fscanf(fp, " %d", &slen)!=1){ fclose(fp); return 2; }
+            if(slen<0) slen=0; if(slen>200) slen=200;
+            fgetc(fp);
+            if(slen>0){ std::string sn; sn.resize(slen); if(fread(&sn[0],1,(size_t)slen,fp)==(size_t)slen) fx.short_name.swap(sn); }
         }
         unsigned nch=0;
         if(fscanf(fp, " %u", &nch)!=1) { fclose(fp); return 2; }
@@ -540,7 +609,9 @@ int load_patch_fixtures_text(const char* file)
         wc_patch.push_back(fx);
     }
     fclose(fp);
+    devices_fill_missing_short_names();   // [devices] patch v<9 : ShortName retrouve dans les GDTF en cache
     rebuild_patch_from_fixtures();   // modele -> tableaux legacy (que le rendu balaie)
+    generate_channel_view_list_from_patched_circuits();   // [fix] vue "Patched" : elle etait generee au chargement AVANT les devices -> leurs circuits manquaient
     // [devices] etat vivant initial des attributs = home (sinon rouleaux a 0 apres reload) ;
     // une cue rappelee ensuite (refresh_mem_onstage) l'ecrasera avec ses valeurs.
     for(int o=1;o<514;o++) output_devval[o]=output_devdefault[o];

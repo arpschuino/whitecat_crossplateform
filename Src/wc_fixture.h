@@ -20,6 +20,7 @@
 namespace wc {
 
 struct Fixture {
+    std::string          short_name; // [devices] ShortName GDTF (ex. "LEDBeam 350") : repere espace circuits, vue patch
     std::string          name;       // libellé optionnel
     std::vector<Channel> channels;   // 1 pour un dimmer ; N pour un multi-paramètres
 };
