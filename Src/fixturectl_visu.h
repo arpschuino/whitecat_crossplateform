@@ -28,3 +28,9 @@ void fxc_mark_turning(const char* key);
 int fxc_attr_keys_for_circuits(const bool* circ, std::string* out, int maxn);
 // [wizard] Output DMX (coarse) qui porte l'attribut <key> du device rattache a <circuit> ; 0 si aucun.
 int fxc_attr_output_for_circuit(int circuit, const char* key);
+
+// [color] Fenetre Color, cible DEVICES : applique une couleur RVB (0-255) aux attributs couleur des devices
+// selectionnes (RGB direct, CMY = 255 - RVB, autres ColorAdd_* a 0). Retourne le nombre de devices modifies.
+int fxc_apply_rgb_to_selected(int r, int g, int b);
+// [color] Nombre de devices selectionnes ayant un attribut couleur pilotable.
+int fxc_count_selected_color_devices();

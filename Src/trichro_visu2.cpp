@@ -44,13 +44,14 @@ WWWWWWWW           C  WWWWWWWW   |
 
 #include "wc_tus.h"
 #include "gui_boutons_rebuild1.h"
+#include "fixturectl_visu.h"   // [color] fxc_count_selected_color_devices
 #define PI 3.14116
 
 int Interface_Trichromie(int xchroma, int ychroma, int rayon, int largeurchroma)
 {
 
 //background window
-Rect TrichroBackground(Vec2D (xchroma-158, ychroma-206 ), Vec2D ( 315+(show_gel_list*gel_size_window),550));
+Rect TrichroBackground(Vec2D (xchroma-158, ychroma-206 ), Vec2D ( 315+(show_gel_list*gel_size_window),590)); // [color] +40 : ligne DOCKS / DEVICES
 TrichroBackground.SetRoundness(15);
 TrichroBackground.SetLineWidth(epaisseur_bordure_fenetre);
 TrichroBackground.Draw(CouleurFond);
@@ -243,6 +244,34 @@ Circle monCurseurTriangle( Vec2D(xchroma+picker_x,ychroma+picker_y), 6 );
 
 
 
+/////////////////[color] CIBLE : DOCKS / DEVICES////////////////////////////////
+{
+Rect TgtDocks( Vec2D(xchroma-150,(ychroma+340)),Vec2D(130,30));
+TgtDocks.SetRoundness(15);
+TgtDocks.SetLineWidth(epaisseur_ligne_fader);
+if(!trichro_target_devices){TgtDocks.Draw(CouleurFader);}
+else if(window_focus_id==W_TRICHROMY && mouse_x>xchroma-150 && mouse_x<xchroma-20 && mouse_y>ychroma+340 && mouse_y<ychroma+370){TgtDocks.Draw(CouleurSurvol);}
+TgtDocks.DrawOutline(CouleurLigne);
+petitchiffre.Print("DOCKS",xchroma-150+65-petitchiffre.TextWidth("DOCKS")/2, ychroma+359);
+Rect TgtDev( Vec2D(xchroma+20,(ychroma+340)),Vec2D(130,30));
+TgtDev.SetRoundness(15);
+TgtDev.SetLineWidth(epaisseur_ligne_fader);
+if(trichro_target_devices){TgtDev.Draw(CouleurFader);}
+else if(window_focus_id==W_TRICHROMY && mouse_x>xchroma+20 && mouse_x<xchroma+150 && mouse_y>ychroma+340 && mouse_y<ychroma+370){TgtDev.Draw(CouleurSurvol);}
+TgtDev.DrawOutline(CouleurLigne);
+petitchiffre.Print("DEVICES",xchroma+20+65-petitchiffre.TextWidth("DEVICES")/2, ychroma+359);
+}
+
+if(trichro_target_devices)   // [color] a la place du choix trichro/quadri : nombre de devices pilotes
+{
+char tgt[48];
+int nd=fxc_count_selected_color_devices();
+if(nd==0) snprintf(tgt,sizeof(tgt),"No color device selected");
+else snprintf(tgt,sizeof(tgt),"%d device%s selected",nd,nd>1?"s":"");
+petitchiffre.Print(tgt,xchroma+5-petitchiffre.TextWidth(tgt)/2, ychroma-172);
+}
+else
+{
 /////////////////TRICHRO / QUADRI CHOOSE//////////////////////////////////////
 Rect ChooseTriQuadri( Vec2D(xchroma-60,(ychroma-190)),Vec2D(130,30));
 ChooseTriQuadri.SetRoundness(15);
@@ -256,6 +285,8 @@ ChooseTriQuadri.DrawOutline(CouleurLigne);
 if(index_quadri==0){petitchiffre.Print("TRICHROMY",xchroma-30, ychroma-172);}
 else if(index_quadri==1){petitchiffre.Print("QUADRICHROMY",xchroma-45, ychroma-172);}
 
+}   // [color] fin choix trichro/quadri
+
 /////////////////////Gel LIST CALL///////////////////////////////////////////////////
 Rect Show_Gel( Vec2D(xchroma+90,(ychroma-185)),Vec2D(60,20));
 Show_Gel.SetRoundness(5);
@@ -265,6 +296,8 @@ Show_Gel.DrawOutline(CouleurLigne);
 petitchiffre.Print("GEL LIST",xchroma+95, ychroma-172);
 
 /////////////////////AFFECTATION ON / OFF AUX DOCKS FADERS///////////////////////////
+if(!trichro_target_devices)   // [color] gradateurs seulement
+{
 
 Rect AffectTriTo( Vec2D(xchroma+20,(ychroma+300)),Vec2D(130,30));
 AffectTriTo.SetRoundness(15);
@@ -282,6 +315,8 @@ PasteTriTo.DrawOutline(CouleurLigne);
 petitpetitchiffre.Print("PASTE ON THE FLY",xchroma-135, ychroma+319);
 
 
+
+}   // [color] fin affect / paste
 
 /////////////////////DOCKING DES COULEURS////////////////////////////////////////
 //emplacement des box pour actions de storage RVB sur 6 presets
@@ -303,16 +338,18 @@ BlueBox.SetLineWidth(epaisseur_ligne_fader);
 BlueBox.Draw(Rgba::BLUE);
 BlueBox.DrawOutline(CouleurLigne);
 
+if(!trichro_target_devices)   // [color] jaune (quadri) : gradateurs seulement
+{
 Rect YellowBox(Vec2D(xchroma+65,ychroma+165),Vec2D(50,20));
 YellowBox.SetRoundness(10);
 YellowBox.SetLineWidth(epaisseur_ligne_fader);
 if (index_quadri==1){YellowBox.Draw(Rgba::YELLOW);}
 YellowBox.DrawOutline(CouleurLigne);
-
+}
 petitchiffre.Print(ol::ToString(my_red),xchroma-115, ychroma+179);
 petitchiffre.Print(ol::ToString(my_green),xchroma-55, ychroma+179);
 petitchiffre.Print(ol::ToString(my_blue ),xchroma+10, ychroma+179);
-petitchiffrerouge.Print(ol::ToString(my_yellow ),xchroma+75, ychroma+179);
+if(!trichro_target_devices) petitchiffrerouge.Print(ol::ToString(my_yellow ),xchroma+75, ychroma+179);
 
 
 
@@ -332,6 +369,8 @@ Line (Vec2D( xchroma+97,ychroma+100),Vec2D(xchroma+125,ychroma+100)).Draw(Couleu
 Line (Vec2D(xchroma+125,ychroma+100),Vec2D(xchroma+125+8,ychroma+106)).Draw(CouleurLigne);
 
 
+if(!trichro_target_devices)   // [color] color presets : gradateurs seulement
+{
 petitchiffre.Print("COLOR PRESETS",xchroma-65, ychroma+205);
 
 //premiere rangee de dock colors
@@ -376,6 +415,8 @@ if(Midi_Faders_Affectation_Type!=0)
 }
 
 }
+
+}   // [color] fin color presets
 
 //GEL LIST
 if(show_gel_list==1)

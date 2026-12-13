@@ -582,7 +582,7 @@ case 3:
      sprintf(bangers_type_action,"List Window");
      break;
      case 9:
-     sprintf(bangers_type_action,"Trichromy");
+     sprintf(bangers_type_action,"Color");
      break;
      case 10:
      sprintf(bangers_type_action,"Video-tracking");
@@ -959,7 +959,7 @@ case 13://midi mute
      sprintf(bangers_type_action,"CueList");
      break;
      case 5:
-     sprintf(bangers_type_action,"Trichromy");
+     sprintf(bangers_type_action,"Color");
      break;
      case 6:
      sprintf(bangers_type_action,"VideoTracking");

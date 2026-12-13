@@ -43,6 +43,7 @@ WWWWWWWW           C  WWWWWWWW   |
 
 #include "wc_tus.h"
 #include "gui_boutons_rebuild1.h"
+#include "fixturectl_visu.h"   // [color] fxc_apply_rgb_to_selected
 
 #define PI 3.14116
 
@@ -105,6 +106,7 @@ int CounterClockWise ( double Pt0_X, double Pt0_Y, double Pt1_X, double Pt1_Y, d
 
 int do_colors()
 {
+if(trichro_target_devices) return(0);   // [color] cible DEVICES : les docks gradateurs ne bougent pas
 int lefaderacolorer=colorpreset_linked_to_dock[dock_color_selected][0];
 int ledockacolorer=colorpreset_linked_to_dock[dock_color_selected][1];
 
@@ -168,6 +170,7 @@ else
     my_blue=(int)((((float)rvb_of_gels[manufacturer][gel_position][2])/100)*gel_transimission[manufacturer][gel_position]);
 }
 do_colors();
+if(trichro_target_devices) fxc_apply_rgb_to_selected(my_red, my_green, my_blue);   // [color]
 sprintf(string_Last_Order,">>Gel list Called Position %d / ref %d",gel_position,refs_of_gels[manufacturer][gel_position]);
 return(0);
 }
@@ -301,6 +304,8 @@ if (index_quadri==1)
    my_yellow=(int)(255-(255*saturation));
 }
 do_colors();//ventilation des niveaux pickés ainsi que distrib dans faders et docks
+// [color] cible DEVICES : appliquer seulement sur une action reelle (souris, MIDI qui change) -- jamais a chaque image
+if(trichro_target_devices) fxc_apply_rgb_to_selected(my_red, my_green, my_blue);
 index_snap_color_wheel_levels=0;
 }
 return(0);
@@ -320,9 +325,19 @@ return(0);
 int do_logical_Interface_Trichromie(int xchroma, int ychroma, int rayon, int largeurchroma)
 {
 
+/////////////////[color] CIBLE : DOCKS / DEVICES////////////////////////////////
+if(mouse_y>ychroma+340 && mouse_y<ychroma+370)
+{
+if(mouse_x>xchroma-150 && mouse_x<xchroma-20 && trichro_target_devices)
+{ trichro_target_devices=0; sprintf(string_Last_Order,">>Color : output to DOCKS (dimmers)"); mouse_released=1; }
+else if(mouse_x>xchroma+20 && mouse_x<xchroma+150 && !trichro_target_devices)
+{ trichro_target_devices=1; index_paste_on_the_fly=0; index_affect_color_to_dock=0;
+  sprintf(string_Last_Order,">>Color : output to selected DEVICES"); mouse_released=1; }
+}
+
 /////////////////TRICHRO / QUADRI CHOOSE//////////////////////////////////////
 
-if(mouse_x>xchroma-60 && mouse_x<xchroma+80 && mouse_y>ychroma-190 && mouse_y<ychroma-160)
+if(!trichro_target_devices && mouse_x>xchroma-60 && mouse_x<xchroma+80 && mouse_y>ychroma-190 && mouse_y<ychroma-160)
 {
 
 if(index_quadri==0){index_quadri=1;dock_color_type[dock_color_selected]=1;}
@@ -340,7 +355,7 @@ mouse_released=1;
 
 /////////////////////AFFECTATION ON / OFF AUX DOCKS FADERS///////////////////////////
 
-if(mouse_x>xchroma+20 && mouse_x<xchroma+150 && mouse_y>ychroma+300 && mouse_y< ychroma+330)
+if(!trichro_target_devices && mouse_x>xchroma+20 && mouse_x<xchroma+150 && mouse_y>ychroma+300 && mouse_y< ychroma+330)
 {
 if(index_affect_color_to_dock==0)
 {
@@ -381,6 +396,8 @@ if( Midi_Faders_Affectation_Type!=0)//config midi
 
 
 /////////////////////DOCKING DES COULEURS////////////////////////////////////////
+if(!trichro_target_devices)   // [color] boites R V B J : gradateurs seulement
+{
 //emplacement des box pour actions de storage RVB sur 6 presets
 
 //affectation des circuits aux RVB Y
@@ -540,10 +557,13 @@ if(mouse_x> xchroma+140-10 && mouse_x< xchroma+140+10 && mouse_y>ychroma+110-10 
   mouse_released=1;
   }
 
+}   // [color] fin boites R V B J
 raccrochage_midi_logical_circulaire (xchroma-6, ychroma, 497, 125, 125);
 
 
 
+if(!trichro_target_devices)   // [color] color presets + paste on the fly : gradateurs seulement
+{
 //premiere rangee de dock colors
 
 for (int dock_color=0;dock_color<4;dock_color++)
@@ -594,6 +614,7 @@ mouse_released=1;
 }
 }
 
+}   // [color] fin color presets
 
 //GEL LIST
 if(show_gel_list==1)

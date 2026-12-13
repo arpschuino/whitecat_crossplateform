@@ -384,6 +384,57 @@ void fxc_apply_delta(const char* name, int delta)
     }
 }
 
+// [color] Couleur RVB (0-255) de la fenetre Color -> attributs couleur des devices selectionnes.
+// Additif (ColorAdd_R/G/B, ColorRGB_Red/Green/Blue) : direct ; soustractif (ColorSub_C/M/Y) : 255 - composante ;
+// autres emetteurs additifs (ColorAdd_W, _A, _RY...) : 0, pour ne pas delaver la teinte. Le reste (roue, CTO,
+// macros) n'est pas touche, ni l'intensite. Blind respecte (devval_edit_buffer) ; un attribut gele (Freeze)
+// garde sa valeur de gel. Retourne le nombre de devices modifies.
+int fxc_apply_rgb_to_selected(int r, int g, int b)
+{
+    int n=0;
+    unsigned short* buf=devval_edit_buffer();
+    for(size_t f=0; f<wc_patch.size(); f++){
+        if(wc_patch[f].channels.empty()) continue;
+        int circ=(int)wc_patch[f].channels[0].circuit;
+        if(!fxc_circuit_selected_device(circ)) continue;
+        bool any=false;
+        for(size_t c=0;c<wc_patch[f].channels.size();c++){
+            const wc::Channel& ch=wc_patch[f].channels[c];
+            if(ch.attribute==wc::ATTR_DIMMER) continue;
+            std::string k=fxc_chan_key(ch);
+            int v=-1;
+            if(k=="ColorAdd_R"||k=="ColorRGB_Red")        v=r;
+            else if(k=="ColorAdd_G"||k=="ColorRGB_Green") v=g;
+            else if(k=="ColorAdd_B"||k=="ColorRGB_Blue")  v=b;
+            else if(k=="ColorSub_C") v=255-r;
+            else if(k=="ColorSub_M") v=255-g;
+            else if(k=="ColorSub_Y") v=255-b;
+            else if(k.compare(0,9,"ColorAdd_")==0) v=0;
+            if(v<0) continue;
+            int o=(int)ch.coarse_addr;
+            if(o>0 && o<514){ buf[o]=wc::dmx8_to_lvl(v); any=true; }
+        }
+        if(any) n++;
+    }
+    return n;
+}
+
+// [color] Nombre de devices selectionnes portant au moins un attribut couleur pilotable par la fenetre Color.
+int fxc_count_selected_color_devices()
+{
+    int n=0;
+    for(size_t f=0; f<wc_patch.size(); f++){
+        if(wc_patch[f].channels.empty()) continue;
+        int circ=(int)wc_patch[f].channels[0].circuit;
+        if(!fxc_circuit_selected_device(circ)) continue;
+        for(size_t c=0;c<wc_patch[f].channels.size();c++){
+            std::string k=fxc_chan_key(wc_patch[f].channels[c]);
+            if(k.compare(0,9,"ColorAdd_")==0 || k.compare(0,9,"ColorSub_")==0 || k.compare(0,9,"ColorRGB_")==0){ n++; break; }
+        }
+    }
+    return n;
+}
+
 // Remet l'attribut <key> a sa valeur "home" (defaut GDTF) sur tous les devices selectionnes.
 // Int (Dimmer) : home = 0 (intensite eteinte).
 static void fxc_apply_home(const std::string& key)

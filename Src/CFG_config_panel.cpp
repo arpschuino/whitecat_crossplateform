@@ -319,7 +319,7 @@ int do_core_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_c
             petitchiffre.Print("Banger", x_cfg_sc + 200, y_cfg_sc + 75 + (l * 25));
             break;
         case 3:
-            petitchiffre.Print("Trichromy", x_cfg_sc + 200, y_cfg_sc + 75 + (l * 25));
+            petitchiffre.Print("Color", x_cfg_sc + 200, y_cfg_sc + 75 + (l * 25));
             break;
         case 4:
             petitchiffre.Print("VideoTracking", x_cfg_sc + 200, y_cfg_sc + 75 + (l * 25));

@@ -30,6 +30,7 @@ float angle_hue_par_colordock[8];
 int picker_trichro[8][4];                  // stockage des niveaux RVB YELLOW
 unsigned char dock_color_buffer_C[8][514]; // resultat dans buffers separés
 bool index_quadri = 0;                     // 0 mode trichro 1 mode quadri jaune
+bool trichro_target_devices = 0;           // [color] cible de la fenetre Color : 0 docks (gradateurs), 1 devices selectionnes
 bool dock_color_channels[8][4][514];       // trichro sur circuits
 float position_curseur_hue_x;
 float position_curseur_hue_y;

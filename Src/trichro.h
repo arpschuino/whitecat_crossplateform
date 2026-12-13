@@ -31,6 +31,7 @@ extern float angle_hue_par_colordock[8];
 extern int picker_trichro[8][4];
 extern unsigned char dock_color_buffer_C[8][514];
 extern bool index_quadri;
+extern bool trichro_target_devices; // [color] 0 docks (gradateurs), 1 devices selectionnes
 extern bool dock_color_channels[8][4][514];
 extern float position_curseur_hue_x;
 extern float position_curseur_hue_y;

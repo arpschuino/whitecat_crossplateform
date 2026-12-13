@@ -458,7 +458,7 @@ Rect theme_receive(Vec2D( x_cfg_sc+665,y_cfg_sc+105),Vec2D(55,15));
 theme_receive.SetRoundness(5);
 theme_receive.Draw(CouleurFond.WithAlpha(0.5));
 petitchiffre.Print("Receive" ,(x_cfg_sc+730),y_cfg_sc+105);
-petitchiffre.Print("Trichromy" ,(x_cfg_sc+730),y_cfg_sc+120);
+petitchiffre.Print("Color" ,(x_cfg_sc+730),y_cfg_sc+120);
 
 if(mouse_x> x_cfg_sc+665 && mouse_x< x_cfg_sc+720 && mouse_y>y_cfg_sc+105 && mouse_y<y_cfg_sc+120 && window_focus_id==920)
 {

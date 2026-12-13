@@ -200,7 +200,7 @@ static const MenuItem g_menu_items[22] = {
   // colonne 4
   {"BANGER","F11",753,2},{"N-Pad","P",1338,41},{"AUDIO PL.","Ctrl-A",756,33},{"ECHO","",1662,32},
   // colonne 5
-  {"CFG-Menu","Shift-F11",755,40},{"NAME","F5",747,34},{"Trichromy","F7",749,22},{"LIGHT PLOT","",1594,12},{"QUIT","Ctrl-F12",757,43},
+  {"CFG-Menu","Shift-F11",755,40},{"NAME","F5",747,34},{"Color","F7",749,22},{"LIGHT PLOT","",1594,12},{"QUIT","Ctrl-F12",757,43},
   {"CTRL FIXT.","",1341,26}
 };
 static const int g_menu_col_x[5] = {10,80,150,220,290};
