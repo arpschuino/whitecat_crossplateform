@@ -361,6 +361,13 @@ static void ticker_body() {
             }
         }
 
+        // [chrono] chrono de la fenetre Time en marche : minutes/secondes/centiemes changent en continu.
+        //   Sans refresh, le rendu fige en idle : les secondes sautent et les centiemes ne
+        //   defilent pas (fluide seulement si on bouge la souris). Meme patron que l'echo.
+        if (index_play_chrono == 1) {
+            wc_request_refresh();
+        }
+
         for (int pr = 0; pr < 6; pr++) {
             if (draw_point_is_traced[pr] == 1)
                 wc_request_refresh();

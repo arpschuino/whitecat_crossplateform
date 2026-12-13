@@ -44,6 +44,7 @@ WWWWWWWW           C  WWWWWWWW   |
 
 
 #include "wc_tus.h"
+#include "time_core.h"
 int Chrono_Reset();
 int set_chaser_tempo_unit(int the_chas);
 
@@ -81,13 +82,18 @@ if(mouse_x>xtime+150  && mouse_x< xtime+150+100 && mouse_y>ytime+150 && mouse_y<
 /////////////////////////////////////////////////////////////////////////////////////////
 if(index_play_chrono==0 )
 {
-for(time_angle = 0 ; time_angle <5.980005; time_angle+=0.01)//radians
+// [cadran Time] angle calcule depuis la position de la souris (0 en haut, sens horaire)
 {
-   vtimex = cos(time_angle)*timerayon;
-   vtimey = sin(time_angle)*timerayon;
-
-   if(mouse_x>xtime+vtimex+150-15  && mouse_x< xtime+vtimex+150+15 && mouse_y>ytime+vtimey+150-15 && mouse_y<ytime+vtimey+150+15 )
+   double dxm = mouse_x - (xtime + 150), dym = mouse_y - (ytime + 150);
+   double dist = sqrt(dxm * dxm + dym * dym);
+   if (dist > timerayon - 20 && dist < timerayon + 20)
    {
+   double s = atan2(dym, dxm) + WC_TIME_PI / 2.0;   // 0 en haut
+   while (s < 0) s += 2.0 * WC_TIME_PI;
+   while (s >= 2.0 * WC_TIME_PI) s -= 2.0 * WC_TIME_PI;
+   time_angle = s * WC_TIME_WHEEL_MAX / (2.0 * WC_TIME_PI);
+   if (time_angle > WC_TIME_WHEEL_MAX - 0.0001) time_angle = WC_TIME_WHEEL_MAX - 0.0001;
+   wc_time_wheel_point(time_angle, &vtimex, &vtimey);
 
    actual_tickers_chrono=0;//reset du chrono
    angle_timesnap=time_angle;//angle rotation roue time

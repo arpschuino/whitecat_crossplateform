@@ -22,6 +22,8 @@
 - **CFG > core : libellé « Tracks/Chasers » → « Tracks/Chaser »** (nombre de tracks par chaser).
 - **Fix : contours de grands cercles discontinus** (ex. cercle extérieur de la roue Time, en 4 morceaux). Le tracé des contours s'arrêtait quand son tampon de points était plein, laissant un trou à chaque diagonale au-delà d'environ 90 px de rayon ; le tampon est maintenant vidé au fur et à mesure.
 - **Time : le trait reliant la roue au rond MIDI out** dépassait à l'intérieur du rond ; il s'arrête sur son bord.
+- **Time : la roue est un vrai cadran d'horloge** — 0 en haut, 15 à droite, 30 en bas, sur un tour complet. Les repères (0, 5… 55 ; 00, 10… 90 en centièmes) sont placés par calcul et régulièrement répartis au lieu d'être positionnés à la main, le curseur est centré sur son trajet, et la valeur est calculée d'après la direction de la souris. Les valeurs internes, les shows et l'affectation MIDI ne changent pas.
+- **Fix : le chrono de la fenêtre Time paraissait faux** — les secondes ne se mettaient pas à jour chaque seconde et les centièmes ne défilaient pas. Le ticker intelligent ne détectait pas le chrono et laissait l'affichage au repos ; le comptage était juste. L'affichage reste actif tant que le chrono tourne.
 
 ### MIDI — Sortie (OUT)
 
