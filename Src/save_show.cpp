@@ -32,6 +32,7 @@ WWWWWWWW           C  WWWWWWWW   |
 #include "chasers_core.h"
 #include "plot_core.h"
 #include "banger_core.h"
+#include "CFG_config_panel.h"   // wc_clamp_core_selections
 #include <ctime>
 
 void ticker_midi_clock();
@@ -1513,6 +1514,7 @@ index_config_core=index_report_customs[65];
 show_gridplayer_in_seq=index_report_customs[66];
 index_auto_mute_cuelist_speed=index_report_customs[67];
 Midi_Force_Go=index_report_customs[68];
+wc_clamp_core_selections(); // [fix] index_report_customs peut etre perime (rechargement partiel) ou depasser les maxima CFG > core
 
 if(niveauGMaster<65535){midi_levels[615]=(wc::lvl_to_dmx8(niveauGMaster)/2);}
 else if(niveauGMaster==65535){midi_levels[615]=127;}

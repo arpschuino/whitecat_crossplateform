@@ -229,6 +229,7 @@ for(int le=0;le<3;le++)
 for(int cel=0;cel<8;cel++)
 {
 index_ec=cel+(le*8);
+if(index_ec>=core_user_define_nb_echo) continue;   // [fix] presets au-dela du maximum (CFG > core) : inactifs
 if( mouse_x> xe+180+(40*cel) && mouse_x<xe+180+(40*cel)+30 && mouse_y>ye+10+(le*25) && mouse_y<ye+10+(le*25)+20)
 {
 if( mouse_released==0 )
@@ -576,6 +577,7 @@ for(int le=0;le<3;le++)
 for(int cel=0;cel<8;cel++)
 {
 index_ec=cel+(le*8);
+if(index_ec>=core_user_define_nb_echo) continue;   // [fix] n'afficher que les presets actifs
 EchoPreset.MoveTo(Vec2D(xe+180+(cel*40),ye+10+(le*25)));
 if(echo_selected==index_ec){EchoPreset.Draw(CouleurFader);}
 EchoPreset.DrawOutline(CouleurLigne.WithAlpha(0.5));
