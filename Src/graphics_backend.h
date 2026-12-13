@@ -1803,7 +1803,11 @@ class Circle {
             SDL_Point pts[512];
             int n = 0;
             int x = 0, y = r, d = 1 - r;
-            while (x <= y && n + 8 <= 512) {
+            while (x <= y) {
+                if (n + 8 > 512) { // [fix] grand rayon : vider le tampon au lieu de couper l'arc (4 trous en diagonale)
+                    SDL_RenderDrawPoints(wc_sdl_renderer, pts, n);
+                    n = 0;
+                }
                 pts[n++] = {cx + x, cy + y};
                 pts[n++] = {cx - x, cy + y};
                 pts[n++] = {cx + x, cy - y};

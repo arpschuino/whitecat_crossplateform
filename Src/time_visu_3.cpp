@@ -361,7 +361,7 @@ TimeAffect.DrawOutline(CouleurLigne);
 ///midi out
 button_midi_out_visu( xtime+250, ytime+250,758);
 //liaison visuelle au fader du cercle midi out
-Line (Vec2D( xtime+231,ytime+231),Vec2D( xtime+245,ytime+245)).Draw(CouleurLigne);
+Line (Vec2D( xtime+231,ytime+231),Vec2D( xtime+243,ytime+243)).Draw(CouleurLigne); // [fix] s'arrete sur le bord du rond (245 entrait dedans)
 
 return(0);
 }

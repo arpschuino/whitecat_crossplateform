@@ -20,6 +20,8 @@
 - **Minifaders : numéro centré** dans sa colonne.
 - **Help : l'introduction indique « Béta 0.9.2 / Décembre 2026 »** (affichait encore 0.9.1).
 - **CFG > core : libellé « Tracks/Chasers » → « Tracks/Chaser »** (nombre de tracks par chaser).
+- **Fix : contours de grands cercles discontinus** (ex. cercle extérieur de la roue Time, en 4 morceaux). Le tracé des contours s'arrêtait quand son tampon de points était plein, laissant un trou à chaque diagonale au-delà d'environ 90 px de rayon ; le tampon est maintenant vidé au fur et à mesure.
+- **Time : le trait reliant la roue au rond MIDI out** dépassait à l'intérieur du rond ; il s'arrête sur son bord.
 
 ### MIDI — Sortie (OUT)
 
