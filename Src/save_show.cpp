@@ -7363,6 +7363,7 @@ specify_who_to_save_load[4]=1;
 index_is_saving=1;
 wc_wait_background_idle();
 Load_Show();
+chdir(mondirectory);   // [fix] Load_Show entre dans le dossier du show : revenir au dossier de WhiteCat (chemins relatifs), comme au demarrage
 timer_save_tmp=0;
 index_is_saving=0;
 //remise en etat du systeme

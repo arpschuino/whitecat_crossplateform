@@ -667,6 +667,8 @@ break;
 case 3://Exchange Replace
 unsigned short tmp_buff_wiz[514];// [mem16] temp 16 bit (shift wizard sans perte)
 bool please_replace[514];
+memset(tmp_buff_wiz, 0, sizeof(tmp_buff_wiz));   // [fix] la redistribution lit des la case 0, jamais initialisee :
+memset(please_replace, 0, sizeof(please_replace)); //       valeur aleatoire dans le 1er circuit de remplacement + decalage des suivants
 
 for(int m=wizard_from_mem;m<=wizard_to_mem;m++)
 {
