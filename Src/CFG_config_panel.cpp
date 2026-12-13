@@ -52,6 +52,7 @@ WWWWWWWW           C  WWWWWWWW   |
 #include "arduino_visu.h"
 #include "video_tracking_core.h"
 #include "CFG_config_panel.h"
+#include "gestionaire_fenetres2.h"   // wc_info_popup
 int do_midi_config(int cfg_midiX, int cfg_midiY, int largeurCFGmidi, int hauteurCFGmidi);
 extern int ticker_rate;
 extern int ticker_dmxIn_rate;
@@ -138,12 +139,31 @@ int do_keyboard_conf(int cfgnetw_X, int cfgnetw_Y) // ancienne version
     return (0);
 }
 
+// [fix] ramene les selections courantes dans les limites de CFG > core
+// (apres reduction d'un maximum, ou apres un rechargement de show).
+void wc_clamp_core_selections()
+{
+    if (chaser_selected >= core_user_define_nb_chasers) chaser_selected = core_user_define_nb_chasers - 1;
+    if (chaser_selected < 0) chaser_selected = 0;
+    if (echo_selected >= core_user_define_nb_echo) echo_selected = core_user_define_nb_echo - 1;
+    if (echo_selected < 0) echo_selected = 0;
+    if (index_banger_selected >= core_user_define_nb_bangers) index_banger_selected = core_user_define_nb_bangers - 1;
+    if (index_banger_selected < 0) index_banger_selected = 0;
+    int maxpos = core_user_define_nb_tracks_per_chasers - nbre_track_visualisables;
+    if (maxpos < 0) maxpos = 0;
+    for (int c = 0; c < 128; c++) {
+        if (position_affichage_track_num[c] > maxpos) position_affichage_track_num[c] = maxpos;
+        if (position_affichage_track_num[c] < 0) position_affichage_track_num[c] = 0;
+    }
+}
+
 int do_core_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_cfg_sc) {
     petitchiffre.Print("Max Calculations:", x_cfg_sc + 15, y_cfg_sc + 40);
     Line(Vec2D(x_cfg_sc + 15, y_cfg_sc + 50), Vec2D(x_cfg_sc + 120, y_cfg_sc + 50)).Draw(CouleurLigne);
 
     int def_param = 0;
     int def_param_min = 1;
+    const char* def_param_name = "";
     int def_param_max = 1;
 
     for (int l = 0; l < 7; l++) {
@@ -156,37 +176,44 @@ int do_core_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_c
             petitchiffre.Print(ol::ToString(core_user_define_nb_faders), x_cfg_sc + 135, y_cfg_sc + 75 + (l * 30));
             def_param_max = 48;
             def_param_min = 1;
+            def_param_name = "Faders";
             break;
         case 1:
             petitchiffre.Print("Docks", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
             petitchiffre.Print(ol::ToString(core_user_define_nb_docks), x_cfg_sc + 140, y_cfg_sc + 75 + (l * 30));
             def_param_max = 6;
+            def_param_name = "Docks";
             break;
         case 2:
             petitchiffre.Print("Chasers", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
             petitchiffre.Print(ol::ToString(core_user_define_nb_chasers), x_cfg_sc + 135, y_cfg_sc + 75 + (l * 30));
             def_param_max = 128;
+            def_param_name = "Chasers";
             break;
         case 3:
-            petitchiffre.Print("Tracks/Chasers", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
+            petitchiffre.Print("Tracks/Chaser", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
             petitchiffre.Print(ol::ToString(core_user_define_nb_tracks_per_chasers), x_cfg_sc + 135,
                                y_cfg_sc + 75 + (l * 30));
             def_param_max = 24;
+            def_param_name = "Tracks/Chaser";
             break;
         case 4:
             petitchiffre.Print("Gridplayers", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
             petitchiffre.Print(ol::ToString(core_user_define_nb_gridplayers), x_cfg_sc + 140, y_cfg_sc + 75 + (l * 30));
             def_param_max = 4;
+            def_param_name = "Gridplayers";
             break;
         case 5:
             petitchiffre.Print("Bangers", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
             petitchiffre.Print(ol::ToString(core_user_define_nb_bangers), x_cfg_sc + 135, y_cfg_sc + 75 + (l * 30));
             def_param_max = 128;
+            def_param_name = "Bangers";
             break;
         case 6:
             petitchiffre.Print("Echo", x_cfg_sc + 15, y_cfg_sc + 75 + (l * 30));
             petitchiffre.Print(ol::ToString(core_user_define_nb_echo), x_cfg_sc + 135, y_cfg_sc + 75 + (l * 30));
             def_param_max = 24;
+            def_param_name = "Echo";
             break;
         }
         if (window_focus_id == 920 && mouse_x > x_cfg_sc + 120 && mouse_x < x_cfg_sc + 120 + 50 &&
@@ -195,6 +222,16 @@ int do_core_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_c
             if (mouse_b & 1 && mouse_released == 0 && numeric_postext > 0) {
                 def_param = atoi(numeric);
                 if (def_param <= def_param_max && def_param >= def_param_min) {
+                    int old_param = 0;
+                    switch (l) {
+                    case 0: old_param = core_user_define_nb_faders; break;
+                    case 1: old_param = core_user_define_nb_docks; break;
+                    case 2: old_param = core_user_define_nb_chasers; break;
+                    case 3: old_param = core_user_define_nb_tracks_per_chasers; break;
+                    case 4: old_param = core_user_define_nb_gridplayers; break;
+                    case 5: old_param = core_user_define_nb_bangers; break;
+                    case 6: old_param = core_user_define_nb_echo; break;
+                    }
                     switch (l) {
                     case 0:
                         core_user_define_nb_faders = def_param;
@@ -230,6 +267,23 @@ int do_core_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_c
                         core_user_define_nb_echo = def_param;
                         break;
                     }
+                    wc_clamp_core_selections();
+                    if (def_param < old_param) {   // [fix] avertir : les elements au-dela sont masques
+                        char _l1[64], _l2[64];
+                        snprintf(_l1, sizeof(_l1), "%s : %d -> %d", def_param_name, old_param, def_param);
+                        if (def_param + 1 == old_param)
+                            snprintf(_l2, sizeof(_l2), "%d hidden (not erased)", old_param);
+                        else
+                            snprintf(_l2, sizeof(_l2), "%d-%d hidden (not erased)", def_param + 1, old_param);
+                        wc_info_popup("Maximum reduced", _l1, _l2);
+                    }
+                    mouse_released = 1;
+                    reset_numeric_entry();
+                }
+                else {   // [fix] valeur hors limites : le dire au lieu de l'ignorer
+                    char _l1[64];
+                    snprintf(_l1, sizeof(_l1), "%s : %d to %d", def_param_name, def_param_min, def_param_max);
+                    wc_info_popup("Value out of range", _l1, "Value not changed");
                     mouse_released = 1;
                     reset_numeric_entry();
                 }

@@ -860,7 +860,8 @@ int mini_faders_panel_visu(int xmf, int ymf, int larg)
 
                 FaderSelB.Draw(CouleurBlind.WithAlpha( minifaders_selected[cmptfader +(lfad*24)]));
 
-                petitdoomInspekt.Print(ol::ToString(cmptfader+1 +(lfad*24)),xmf+(cmptfader*larg), ymf+10+(lfad*hmfd));
+                { std::string _num = ol::ToString(cmptfader+1 +(lfad*24));   // [ui] numero centre dans la colonne du minifader
+  petitdoomInspekt.Print(_num, xmf+(cmptfader*larg)+(larg-5)/2-petitdoomInspekt.TextWidth(_num.c_str())/2, ymf+10+(lfad*hmfd)); }
 
                 if (!dmx_view)
                 {

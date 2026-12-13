@@ -2,6 +2,7 @@
 int init_kbd_custom();
 int do_keyboard_config(int x_cfg, int y_cfg, int largeur_cfg, int hauteur_cfg);
 int do_keyboard_conf(int cfgnetw_X, int cfgnetw_Y);
+void wc_clamp_core_selections();
 int do_core_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_cfg_sc);
 int Box_artnet_udpport(int macx, int macy);
 int do_network_config(int x_cfg_sc, int y_cfg_sc, int largeur_cfg_sc, int hauteur_cfg_sc);

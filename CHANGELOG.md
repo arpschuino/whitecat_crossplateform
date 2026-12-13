@@ -11,6 +11,16 @@
 - **Fix : Wizard CH et circuit 512.** Set / Add / Reduce s'arrêtaient au circuit 511, et le rechargement de la scène après le Wizard aussi.
 - **Fix : listes de circuits du Wizard.** En descendant la liste, les dernières lignes lisaient au-delà du texte (caractères parasites) ; une petite sélection après une grande pouvait garder des restes de l'ancienne ; Clear remplissait les lignes d'espaces sans fin de chaîne, et le Clear de « Selected Channels » remettait à zéro la position de l'autre liste.
 
+### CFG core, Echo, Help — retours d'Olivier (décembre)
+
+- **Fix : réglages périmés réappliqués après un rechargement.** Au chargement (et au *Reload from disk* du Wizard), les sélections courantes — chaser, preset Echo, banger, défilement des tracks — sont désormais ramenées dans les limites de CFG > core. Un rechargement partiel pouvait réappliquer une ancienne sélection hors limites (ex. preset Echo n°10 avec un maximum de 10) — piste sérieuse de la fermeture signalée par Eric.
+- **CFG > core : réduire un maximum ramène la sélection dans les limites** (ex. chaser 50 sélectionné, maximum passé à 20 → chaser 20) et affiche un avertissement : les éléments au-delà sont masqués, pas effacés, et reviennent si on remonte le maximum.
+- **CFG > core : une valeur hors limites affiche un message** (« Value out of range », avec les bornes du paramètre) au lieu d'être ignorée sans rien dire. Vaut pour tous les paramètres.
+- **Echo : seuls les presets actifs sont affichés et cliquables** (selon le maximum de CFG > core).
+- **Minifaders : numéro centré** dans sa colonne.
+- **Help : l'introduction indique « Béta 0.9.2 / Décembre 2026 »** (affichait encore 0.9.1).
+- **CFG > core : libellé « Tracks/Chasers » → « Tracks/Chaser »** (nombre de tracks par chaser).
+
 ### MIDI — Sortie (OUT)
 
 - **Fix : sélection du périphérique MIDI OUT impossible** dès qu'un périphérique MIDI IN était présent. Dans la fenêtre de configuration MIDI, le clic posait son indicateur à `do_connect_out[j + compt_midi_in]` (et lisait l'état au même décalage), alors que l'ouverture du port lit `do_connect_out[j]`. Vestige de l'époque MidiShare (liste IN+OUT commune) ; RtMidi indexe IN et OUT séparément. Le décalage `+compt_midi_in` est retiré.
