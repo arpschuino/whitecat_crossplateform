@@ -1,2 +1,11 @@
 @echo off
-wsl -d Ubuntu-22.04 -u root bash -c "apt-get update -qq && apt-get install -y build-essential libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev libasound2-dev libftdi1-dev libhpdf-dev zlib1g-dev && cd /mnt/c/Nextcloud/ARPSCHUINO_PARTAGE/codes/whitecat_crossplateform && make -f Makefile.linux clean && make -f Makefile.linux -j4"
+rem ============================================================
+rem WhiteCat — compilation Linux depuis Windows, via WSL (Ubuntu).
+rem Utilise la distribution WSL par defaut et le dossier de CE script
+rem (plus de chemin en dur). Sous Linux natif : setup_linux.sh puis
+rem make -f Makefile.linux -j4 (voir README).
+rem Premiere fois dans WSL : bash setup_linux.sh (paquets + RtMidi + fichiers d'execution).
+rem ============================================================
+set "WIN_DIR=%~dp0"
+if "%WIN_DIR:~-1%"=="\" set "WIN_DIR=%WIN_DIR:~0,-1%"
+wsl bash -c "cd \"$(wslpath '%WIN_DIR%')\" && make -f Makefile.linux clean && make -f Makefile.linux -j4"

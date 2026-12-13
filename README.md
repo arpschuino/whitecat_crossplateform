@@ -74,16 +74,32 @@ page Releases, posez le zip à côté de `setup_windows.bat` et lancez-le.*
 
 ## Build — Linux (x86_64, Raspberry Pi)
 
+Tested on Ubuntu 26.04 from a fresh clone. / *Testé sous Ubuntu 26.04 à partir d'un clone neuf.*
+
 ```bash
-sudo apt install build-essential libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev \
-                 libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev
+git clone https://github.com/arpschuino/whitecat_crossplateform.git
+cd whitecat_crossplateform
+./setup_linux.sh            # packages (sudo apt) + RtMidi + runtime files — once
 make -f Makefile.linux -j4
+cd whitecatbuild/build/linux && ./Whitecat_Crossplatform
 ```
 
-Output / Sortie : `whitecatbuild/build/linux/Whitecat_Crossplatform`.
-Runtime files (`Fonts/`, `gfx/`, `ressources/`, `user/`…): copy them next to the executable from
-the Linux archive of the latest [release](https://github.com/arpschuino/whitecat_crossplateform/releases).
-*Fichiers d'exécution : copiez-les à côté de l'exécutable depuis l'archive Linux de la dernière release.*
+`setup_linux.sh` (run once, safe to re-run / *une fois, relançable sans risque*):
+1. installs the build packages / *installe les paquets* : `build-essential pkg-config curl libsdl2-dev
+   libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev
+   libgl-dev` (`--no-apt` to skip / *pour l'ignorer*) ;
+2. downloads RtMidi 6.0.0 (not in the repository) into `whitecatlib/lib/sources_of_libs/rtmidi/` /
+   *télécharge RtMidi 6.0.0 (absent du dépôt)* ;
+3. copies the runtime files (`Fonts/`, `gfx/`, `ressources/`, `user/`…) from the Linux archive of the
+   latest [release](https://github.com/arpschuino/whitecat_crossplateform/releases) into
+   `whitecatbuild/build/linux/`, without overwriting anything (your `user/` and `saves/` are kept) /
+   *copie les fichiers d'exécution depuis l'archive Linux de la dernière release, sans rien écraser.*
+
+Output / Sortie : `whitecatbuild/build/linux/Whitecat_Crossplatform`. `install.sh` (in that folder /
+*dans ce dossier*) adds the icon and a menu shortcut / *ajoute l'icône et un raccourci au menu*.
+
+From Windows through WSL / *Depuis Windows via WSL* : run `setup_linux.sh` once inside WSL, then
+`build_linux.bat` (uses the folder of the script and the default WSL distribution).
 
 ### VSCode
 
