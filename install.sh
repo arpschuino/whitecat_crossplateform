@@ -24,6 +24,13 @@ WCDIR="$(cd "$(dirname "$0")" && pwd)"
 EXE="$WCDIR/Whitecat_Crossplatform"
 ICON_SRC="$WCDIR/gfx/logo.png"
 
+# Lancé depuis la racine du dépôt (après compilation) : l'exécutable est dans whitecatbuild/build/linux
+if [ ! -f "$EXE" ] && [ -f "$WCDIR/whitecatbuild/build/linux/Whitecat_Crossplatform" ]; then
+    WCDIR="$WCDIR/whitecatbuild/build/linux"
+    EXE="$WCDIR/Whitecat_Crossplatform"
+    ICON_SRC="$WCDIR/gfx/logo.png"
+fi
+
 if [ ! -f "$EXE" ]; then
     echo "ERREUR : Whitecat_Crossplatform introuvable dans $WCDIR"
     echo "Lance ce script depuis le dossier de WhiteCat."
