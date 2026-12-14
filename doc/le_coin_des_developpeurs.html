@@ -53,7 +53,7 @@ Pour signaler un bug, poser une question, proposer une idée ou annoncer que vou
 </ul>
 
 <p class="level2">
-Pour un bug, indiquez la version de WhiteCat (affichée au démarrage), votre système (Windows 10/11, Linux, Raspberry Pi), ce que vous faisiez, ce que vous attendiez et ce qui s'est passé. Si vous n'arrivez pas à compiler, joignez la sortie complète de <code>build.bat</code> : c'est souvent un détail d'environnement, vite réglé.
+Pour un bug, indiquez la version de WhiteCat (affichée au démarrage), votre système (Windows 10/11, Linux, Raspberry Pi), ce que vous faisiez, ce que vous attendiez et ce qui s'est passé. Si vous n'arrivez pas à compiler, joignez la sortie complète de <code>build.bat</code> (ou, sous Linux, de <code>setup_linux.sh</code> et de <code>make</code>) : c'est souvent un détail d'environnement, vite réglé.
 </p>
 
 <h2><a name="sources" id="sources">Récupérer les sources</a></h2>
@@ -112,16 +112,32 @@ Bon à savoir :
 <h2><a name="linux" id="linux">Compiler sous Linux</a></h2>
 
 <p class="level2">
-Sous Linux (x86_64 ou Raspberry Pi), les bibliothèques viennent des paquets du système :
+Sous Linux (x86_64 ou Raspberry Pi, Debian / Ubuntu / Raspberry Pi OS), les bibliothèques viennent des paquets du système. Le script <code>setup_linux.sh</code> prépare tout, une seule fois :
 </p>
 
-<pre class="code">sudo apt install build-essential libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev \
-                 libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev
-make -f Makefile.linux -j4</pre>
+<pre class="code">git clone https://github.com/arpschuino/whitecat_crossplateform.git
+cd whitecat_crossplateform
+./setup_linux.sh
+make -f Makefile.linux -j4
+./install.sh</pre>
 
 <p class="level2">
-L'exécutable est produit dans <code>whitecatbuild/build/linux/Whitecat_Crossplatform</code>. Copiez à côté de lui les dossiers d'exécution (<code>Fonts/</code>, <code>gfx/</code>, <code>ressources/</code>, <code>user/</code>…) pris dans l'archive Linux de la dernière <a href="https://github.com/arpschuino/whitecat_crossplateform/releases" class="urlextern" rel="nofollow">release</a>. Sous Linux, la casse des noms de fichiers compte : utilisez bien ceux de l'archive Linux.
+<code>setup_linux.sh</code> installe les paquets de compilation (avec <code>sudo apt</code> ; option <code>--no-apt</code> pour l'éviter), télécharge RtMidi (absent du dépôt) et copie les fichiers d'exécution (<code>Fonts/</code>, <code>gfx/</code>, <code>ressources/</code>, <code>user/</code>…) depuis l'archive Linux de la dernière <a href="https://github.com/arpschuino/whitecat_crossplateform/releases" class="urlextern" rel="nofollow">release</a>. Il n'écrase jamais un fichier existant : on peut le relancer sans risque.
 </p>
+
+<p class="level2">
+L'exécutable est produit dans <code>whitecatbuild/build/linux/Whitecat_Crossplatform</code>. <code>./install.sh</code>, lancé depuis la racine du dépôt, ajoute l'icône et un raccourci dans le menu d'applications (et sur le bureau). Le clone peut être placé dans n'importe quel dossier.
+</p>
+
+<p class="level2">
+Bon à savoir :
+</p>
+<ul>
+<li class="level1"><div class="li"> <strong>Pas besoin de compiler pour utiliser WhiteCat :</strong> l'archive Linux (<code>.tar.gz</code>) de la <a href="https://github.com/arpschuino/whitecat_crossplateform/releases" class="urlextern" rel="nofollow">release</a> est prête à l'emploi. La décompresser où l'on veut, puis lancer <code>./install.sh</code> dans le dossier obtenu. Ne pas la copier dans un clone du dépôt : elle écraserait des fichiers suivis par git.</div></li>
+<li class="level1"><div class="li"> Depuis Windows, avec WSL (Ubuntu) : lancer une fois <code>setup_linux.sh</code> dans WSL, puis <code>build_linux.bat</code>.</div></li>
+<li class="level1"><div class="li"> Sur un Raspberry Pi 3 (1 Go de mémoire), compiler avec <code>-j2</code> : avec <code>-j4</code>, la compilation peut manquer de mémoire.</div></li>
+<li class="level1"><div class="li"> Sous Linux, la casse des noms de fichiers compte.</div></li>
+</ul>
 
 <h2><a name="code" id="code">Se repérer dans le code</a></h2>
 

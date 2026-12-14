@@ -86,12 +86,14 @@ fetch "$URL" "$TMP/rt.tar.gz"
 tar xzf "$TMP/rt.tar.gz" -C "$TMP"
 SRCDIR="$TMP/$NAME"
 [ -d "$SRCDIR" ] || { echo "Archive inattendue : $NAME/ introuvable." ; exit 1; }
+# copie sans ecraser : --update=none (coreutils recents, ou -n avertit "non-portable") sinon -n
+if cp --update=none "$0" "$TMP/.cptest" 2>/dev/null; then CP_NOCLOBBER="--update=none"; else CP_NOCLOBBER="-n"; fi
 for item in "$SRCDIR"/* ; do
     base="$(basename "$item")"
     case "$base" in
         lib|Whitecat_Crossplatform) continue ;;   # bibliothèques et exe de la release : non (on compile)
     esac
-    cp -rn "$item" "$OUT/"
+    cp -r $CP_NOCLOBBER "$item" "$OUT/"
 done
 echo "   [ok] polices, images, configuration... copiés (rien d'existant écrasé)"
 

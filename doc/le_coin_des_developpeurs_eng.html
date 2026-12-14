@@ -53,7 +53,7 @@ To report a bug, ask a question, suggest an idea or let us know you are working 
 </ul>
 
 <p class="level2">
-For a bug, give the WhiteCat version (shown at startup), your system (Windows 10/11, Linux, Raspberry Pi), what you were doing, what you expected and what happened. If you cannot build, attach the full output of <code>build.bat</code>: it is often a small environment detail, quickly fixed.
+For a bug, give the WhiteCat version (shown at startup), your system (Windows 10/11, Linux, Raspberry Pi), what you were doing, what you expected and what happened. If you cannot build, attach the full output of <code>build.bat</code> (or, on Linux, of <code>setup_linux.sh</code> and <code>make</code>): it is often a small environment detail, quickly fixed.
 </p>
 
 <h2><a name="sources" id="sources">Getting the sources</a></h2>
@@ -112,16 +112,32 @@ Good to know:
 <h2><a name="linux" id="linux">Building on Linux</a></h2>
 
 <p class="level2">
-On Linux (x86_64 or Raspberry Pi), the libraries come from the system packages:
+On Linux (x86_64 or Raspberry Pi, Debian / Ubuntu / Raspberry Pi OS), the libraries come from the system packages. The <code>setup_linux.sh</code> script prepares everything, once:
 </p>
 
-<pre class="code">sudo apt install build-essential libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev \
-                 libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev
-make -f Makefile.linux -j4</pre>
+<pre class="code">git clone https://github.com/arpschuino/whitecat_crossplateform.git
+cd whitecat_crossplateform
+./setup_linux.sh
+make -f Makefile.linux -j4
+./install.sh</pre>
 
 <p class="level2">
-The executable is built in <code>whitecatbuild/build/linux/Whitecat_Crossplatform</code>. Copy the runtime folders (<code>Fonts/</code>, <code>gfx/</code>, <code>ressources/</code>, <code>user/</code>…) next to it, from the Linux archive of the latest <a href="https://github.com/arpschuino/whitecat_crossplateform/releases" class="urlextern" rel="nofollow">release</a>. On Linux, file name case matters: use the names from the Linux archive.
+<code>setup_linux.sh</code> installs the build packages (with <code>sudo apt</code>; <code>--no-apt</code> to skip), downloads RtMidi (not in the repository) and copies the runtime files (<code>Fonts/</code>, <code>gfx/</code>, <code>ressources/</code>, <code>user/</code>…) from the Linux archive of the latest <a href="https://github.com/arpschuino/whitecat_crossplateform/releases" class="urlextern" rel="nofollow">release</a>. It never overwrites an existing file: it is safe to run again.
 </p>
+
+<p class="level2">
+The executable is built in <code>whitecatbuild/build/linux/Whitecat_Crossplatform</code>. <code>./install.sh</code>, run from the repository root, adds the icon and a shortcut in the applications menu (and on the desktop). The clone can live in any folder.
+</p>
+
+<p class="level2">
+Good to know:
+</p>
+<ul>
+<li class="level1"><div class="li"> <strong>No need to compile to use WhiteCat:</strong> the Linux archive (<code>.tar.gz</code>) of the <a href="https://github.com/arpschuino/whitecat_crossplateform/releases" class="urlextern" rel="nofollow">release</a> is ready to use. Extract it anywhere, then run <code>./install.sh</code> in the extracted folder. Do not copy it into a clone of the repository: it would overwrite files tracked by git.</div></li>
+<li class="level1"><div class="li"> From Windows, with WSL (Ubuntu): run <code>setup_linux.sh</code> once inside WSL, then <code>build_linux.bat</code>.</div></li>
+<li class="level1"><div class="li"> On a Raspberry Pi 3 (1 GB of memory), build with <code>-j2</code>: with <code>-j4</code>, the build may run out of memory.</div></li>
+<li class="level1"><div class="li"> On Linux, file name case matters.</div></li>
+</ul>
 
 <h2><a name="code" id="code">Finding your way in the code</a></h2>
 
