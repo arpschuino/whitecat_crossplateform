@@ -596,7 +596,7 @@ else
 	do {
 		if (fgets(line,256,f)!=NULL)
 		{
-		sscanf(line,"%s\t%d\t%s\t%d\t%d\t%d\t%f\n",&tmp_name_of_mark,&tmp_ref,&tmp_name_of_gel,&tmprvb[0],&tmprvb[1],&tmprvb[2],&transmission);
+		if(sscanf(line,"%s\t%d\t%s\t%d\t%d\t%d\t%f\n",&tmp_name_of_mark,&tmp_ref,&tmp_name_of_gel,&tmprvb[0],&tmprvb[1],&tmprvb[2],&transmission)<6) continue;   // [color] ENDDATA / ligne vide : pas une gelatine (doublait la derniere)
 
         if(strcmp(tmp_name_of_mark,"Lee")==0){index_type_of_gel=0;}
         if(strcmp(tmp_name_of_mark,"Rosco")==0){index_type_of_gel=1;}
@@ -623,6 +623,7 @@ else
 	}
 	while (index_ok!=0);
 fclose(f);
+for(int g=0;g<4;g++) nb_gels[g]=marker_de_gel[g];   // [color] fin de liste (ascenseur, pas de lignes vides)
 }
 
 sprintf(rep,"%s/",mondirectory);
@@ -658,7 +659,7 @@ else
         do {
             if (fgets(line,256,f)!=NULL)
             {
-            sscanf(line,"%s\t%d\t%s\t%d\t%d\t%d\t%f\n",&tmp_name_of_mark,&tmp_ref,&tmp_name_of_gel,&tmprvb[0],&tmprvb[1],&tmprvb[2],&transmission);
+            if(sscanf(line,"%s\t%d\t%s\t%d\t%d\t%d\t%f\n",&tmp_name_of_mark,&tmp_ref,&tmp_name_of_gel,&tmprvb[0],&tmprvb[1],&tmprvb[2],&transmission)<6) continue;   // [color] ENDDATA / ligne vide
             if(strcmp(tmp_name_of_mark,"Lee")==0){index_type_of_gel=0;}
             if(strcmp(tmp_name_of_mark,"Rosco")==0){index_type_of_gel=1;}
             if(strcmp(tmp_name_of_mark,"GamColor")==0){index_type_of_gel=2;}
@@ -681,6 +682,7 @@ else
         }
         while (index_ok!=0);
         fclose(f);
+for(int g=0;g<4;g++) nb_gels[g]=marker_de_gel[g];   // [color] fin de liste (ascenseur, pas de lignes vides)
     }
 sprintf(rep,"%s/",mondirectory);
 chdir(rep);
@@ -1162,7 +1164,7 @@ else
      sprintf(string_save_load_report[idf],"! config_windows.txt");
 	}
 	fscanf( cfg_file , "%d %d / %d %d / %d %d / %d %d /\n" ,  &xtrichro_window, &ytrichro_window, &xnum_window,&ynum_window,&videoX,&videoY, &xpatch_window, &ypatch_window);
-	if(ytrichro_window < 250) ytrichro_window = 270; // MoveCloseBox à y-181 : garantit ≥ 70px du haut
+	if(ytrichro_window < 280) ytrichro_window = 300; // MoveCloseBox à y-211 (onglets Color) : garantit ≥ 70px du haut
 //2eme ligne
 	if( !fgets( read_buff_winfil, sizeof( read_buff_winfil ) ,cfg_file ) )
 	{
@@ -1439,6 +1441,7 @@ index_report_customs[68]=Midi_Force_Go;
 }
 index_report_customs[70] = midi_backend_get_open_port_out();
 index_report_customs[71] = seq_midi_xfade_continuous ? 1 : 0;
+index_report_customs[72] = trichro_target_devices ? 1 : 0;   // [color] fenetre Color : onglet DOCKS (0) / DEVICES (1)
 
 return(0);
 }
@@ -1582,6 +1585,7 @@ if(clocklevel_absolutemode<0){clocklevel_absolutemode=0;}
         midi_backend_open_device_out(port_out);
 }
 seq_midi_xfade_continuous = (index_report_customs[71] != 0);
+trichro_target_devices = (index_report_customs[72] == 1);   // [color] onglet de la fenetre Color (anciens shows : 0 = DOCKS)
 if(!seq_midi_xfade_continuous) seq_midi_xfade_inverted = false;
 return(0);
 }

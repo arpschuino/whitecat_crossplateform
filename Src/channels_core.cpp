@@ -426,6 +426,8 @@ int DoMouseLevel()
      bool _wheel_for_window =
          (window_focus_id==W_BANGER && index_enable_edit_banger==1 && mouse_x>=X_banger && mouse_x<=X_banger+480 && mouse_y>=Y_banger && mouse_y<=Y_banger+300)
       || (window_focus_id==W_AUDIO && mouse_x>XAudio+350 && mouse_x<XAudio+590)
+      || (window_focus_id==W_TRICHROMY && show_gel_list==1 && mouse_x>=xtrichro_window+175 && mouse_x<=xtrichro_window+570
+          && mouse_y>=ytrichro_window-150 && mouse_y<=ytrichro_window+330)   // [color] liste des gelatines (ascenseur)
       || wheel_used_by_window; // zones posees par les fenetres a la frame precedente (listes Save/Load, MIDI Change Reaction)
      if (!_wheel_for_window) {
          for (int _i = 0; _i < _steps; _i++) {

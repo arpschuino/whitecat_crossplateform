@@ -158,7 +158,7 @@ int Boxes() {
             break;
         case W_TRICHROMY:
             Interface_Trichromie(xtrichro_window, ytrichro_window, 125, 15);
-            MoveCloseBox(xtrichro_window + 20 - 158, ytrichro_window + 25 - 206, W_TRICHROMY);
+            MoveCloseBox(xtrichro_window + 20 - 158, ytrichro_window + 25 - 236, W_TRICHROMY);   // [color] +30 (onglets)
             break;
         case W_NUMPAD:
             visual_numeric_pad(xnum_window, ynum_window);

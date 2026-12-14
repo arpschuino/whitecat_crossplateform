@@ -4,9 +4,11 @@
 
 // GEL LIST in TRICHROMY
 // GUI
-int gel_size_window = 400;
+int gel_size_window = 420;   // [color] +20 : ascenseur de la liste des gelatines decolle de la liste
 bool show_gel_list = 1;
 int gel_position[4];
+int nb_gels[4] = {0, 0, 0, 0};     // [color] nombre de gelatines chargees par fabricant (fin de liste)
+bool gel_scroll_dragging = 0;       // [color] ascenseur de la liste des gelatines (remis a 0 au relachement, MAIN.cpp)
 int call_ref_number = 0; // appel clavier
 // gel list trichro 0 Lee 1 Rosco 2 Gamcolor 3 Apollo
 int index_gel_type_selected = 0;

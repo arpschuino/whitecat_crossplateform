@@ -154,6 +154,28 @@ else if(dock_color_type[dock_color_selected]==1)//quadri, desaturation par le ja
 }
 
 
+// [color] Place le curseur de la roue (teinte) et le point du triangle (saturation / luminosite) sur la couleur
+// r,g,b (0-255), SANS rien appliquer. Le triangle noir/blanc/teinte est un HSV exact : poids noir = 1-v,
+// blanc = v(1-s), teinte = v*s -> le point montre exactement cette couleur. Gris (s=0) : teinte inchangee.
+void trichro_show_rgb(int r, int g, int b)
+{
+    float h=0, s=0, v=0;
+    rgb_to_hsv(r, g, b, &h, &s, &v);
+    if(s>0.001f && v>0.001f)
+    {
+        angle_snap = h*3.14159265f/180.0f;
+        vx = cos(angle_snap)*125;
+        vy = sin(angle_snap)*125;
+        position_curseur_hue_x = xtrichro_window+vx;
+        position_curseur_hue_y = ytrichro_window+vy;
+        hsv_to_rgb(h, 1.0f, 1.0f, &r_pick, &v_pick, &b_pick);
+    }
+    float wk=1.0f-v, ww=v*(1.0f-s), wh=v*s;
+    picker_x = wk*vxd + ww*vxw + wh*vxh;
+    picker_y = wk*vyd + ww*vyw + wh*vyh;
+    stock_etat_picker_dans_dockcolor(dock_color_selected);
+}
+
 int report_gels_to_rvb_trichro(int manufacturer, int gel_position)
 {
 
@@ -169,59 +191,112 @@ else
     my_green=(int)((((float)rvb_of_gels[manufacturer][gel_position][1])/100)*gel_transimission[manufacturer][gel_position]);
     my_blue=(int)((((float)rvb_of_gels[manufacturer][gel_position][2])/100)*gel_transimission[manufacturer][gel_position]);
 }
+trichro_show_rgb(my_red, my_green, my_blue);   // [color] la roue et le triangle montrent la gelatine
 do_colors();
 if(trichro_target_devices) fxc_apply_rgb_to_selected(my_red, my_green, my_blue);   // [color]
 sprintf(string_Last_Order,">>Gel list Called Position %d / ref %d",gel_position,refs_of_gels[manufacturer][gel_position]);
 return(0);
 }
 
+// [color] la souris est-elle dans le triangle saturation / luminosite ?
+static bool trichro_mouse_in_triangle()
+{
+float angle1=CounterClockWise(mouse_x,mouse_y,xtrichro_window+vxd, ytrichro_window+vyd,xtrichro_window+vxh, ytrichro_window+vyh) ; //Pa1-Pa2
+float angle2=CounterClockWise(mouse_x,mouse_y,xtrichro_window+vxh, ytrichro_window+vyh,xtrichro_window+vxw, ytrichro_window+vyw);//Pa2 - Pa3
+float angle3=CounterClockWise(mouse_x,mouse_y,xtrichro_window+vxw, ytrichro_window+vyw, xtrichro_window+vxd, ytrichro_window+vyd);//Pa3-Pa1
+return (angle1*angle2*angle3)<=0
+    && mouse_x>xtrichro_window+vxd && mouse_x<xtrichro_window+vxw && mouse_y>ytrichro_window+vyd && mouse_y<ytrichro_window+vyh;
+}
+
 int trichro_back_buffer(int xchroma, int ychroma, int rayon, int largeurchroma)//calcul et couleurs dans les 10eme de sec.
 {
-clear_bitmap(bmp_buffer_trichro);
-// coordonnees bitmap centrées : le centre du bitmap correspond au centre de la fenetre
+// coordonnees bitmap centr�es : le centre du bitmap correspond au centre de la fenetre
 const int bmp_cx = bmp_buffer_trichro ? bmp_buffer_trichro->w / 2 : 157;
 const int bmp_cy = bmp_buffer_trichro ? bmp_buffer_trichro->h / 2 : 275;
+
+// [perf] la roue et le masque ne changent jamais : dessines UNE fois (avant : ~900 traits + disque a chaque image).
+// Le triangle n'est redessine que quand la teinte change. Le buffer ne sert qu'a lire la couleur sous le curseur.
+static bool wheel_drawn=false;
+static int tri_r=-1, tri_g=-1, tri_b=-1;
+if(!wheel_drawn && bmp_buffer_trichro)
+{
+clear_bitmap(bmp_buffer_trichro);
 int coord[4];
 for (hcl=0.0; hcl<360.0; hcl+=0.4)
 {
      xcl = cos(hcl*PI/180.0)*(rayon+16);
 	 ycl = sin(hcl*PI/180.0)*(rayon+16);
-
 	 hsv_to_rgb(hcl, 1.0, 1.0, &rcl, &gcl, &bcl);
-
-	 coord[0]=bmp_cx;
-     coord[1]=bmp_cy;
-     coord[2]=(int)(bmp_cx+xcl);
-     coord[3]=(int)(bmp_cy+ycl);
- polygon(bmp_buffer_trichro, 2, coord, makecol(rcl,gcl,bcl));
+	 coord[0]=bmp_cx; coord[1]=bmp_cy; coord[2]=(int)(bmp_cx+xcl); coord[3]=(int)(bmp_cy+ycl);
+     polygon(bmp_buffer_trichro, 2, coord, makecol(rcl,gcl,bcl));
+}
+circlefill(bmp_buffer_trichro, bmp_cx, bmp_cy, rayon-16, makecol(0,0,0));
+wheel_drawn=true;
+tri_r=-1;
 }
 
-circlefill(bmp_buffer_trichro, bmp_cx, bmp_cy, rayon-16, makecol(0,0,0));
-
-for(angle = 0 ; angle <(PI*360) / 180  ; angle+=0.1)//radians
+// [color] SOURIS : la zone ou le clic a commence (roue OU triangle) garde la main jusqu'au relachement
+// (avant : en glissant du triangle vers la roue, ou l'inverse, l'autre zone prenait le relais).
+// Roue : angle calcule directement (avant : pas de 0,1 rad = ~6 degres -> teinte par a-coups).
 {
+static int  drag=0;            // 0 rien, 1 roue, 2 triangle, -1 clic ailleurs
+static bool was_down=false;
+static float last_angle=-1.0f;
+static float last_px=-99999.0f, last_py=-99999.0f;
+bool down = (mouse_b&1) && window_focus_id==902;
+float mx=(float)(mouse_x-xtrichro_window), my=(float)(mouse_y-ytrichro_window);
+if(!down) drag=0;
+else if(!was_down)
+{
+    float d=sqrtf(mx*mx+my*my);
+    if(d>=rayon-18 && d<=rayon+18) drag=1;
+    else if(trichro_mouse_in_triangle()) drag=2;
+    else drag=-1;
+}
+was_down=down;
+
+if(drag==1)
+{
+   float a=atan2f(my,mx); if(a<0.0f) a+=2.0f*3.14159265f;
+   if(fabsf(a-last_angle)>0.0005f)
+   {
+   last_angle=a;
+   angle=a;
    vx = cos(angle)*rayon;
    vy = sin(angle)*rayon;
-   if(mouse_x>xtrichro_window+vx-16  && mouse_x< xtrichro_window+vx+16 && mouse_y>ytrichro_window+vy-16 && mouse_y<ytrichro_window+vy+16
-      && mouse_button==1 && window_focus_id==902)
-
-   {
-
    angle_snap=angle;//angle rotation roue couleur
    position_curseur_hue_x= xtrichro_window+vx;//affichage
    position_curseur_hue_y=ytrichro_window+vy ;//affichage
    {float hue_deg=angle*(180.0f/3.14159265f); if(hue_deg<0.0f)hue_deg+=360.0f; hsv_to_rgb(hue_deg,1.0f,1.0f,&r_pick,&v_pick,&b_pick);}
-
    stock_etat_picker_dans_dockcolor(dock_color_selected);
    do_colors();//ventilation des niveaux pickés ainsi que distrib dans faders et docks
-    midi_levels[497]=(int)(angle_snap/((PI*360) / (180*127)));
-    if(midi_send_out[497]==1){index_send_midi_out[497]=1;}
-    index_snap_color_wheel_levels=1;
-    mouse_released=1;
+   midi_levels[497]=(int)(angle_snap/((PI*360) / (180*127)));
+   if(midi_send_out[497]==1){index_send_midi_out[497]=1;}
+   index_snap_color_wheel_levels=1;
+   mouse_released=1;
    }
-
 }
-
+// [color] mode DEVICES, sans manipulation en cours : la roue suit la couleur du device selectionne
+// (Control Fixtures, rappel de memoire...). Rien n'est applique : on montre seulement.
+if(drag==0 && trichro_target_devices)
+{
+    int dr, dg, db;
+    if(fxc_selected_device_rgb(&dr, &dg, &db) && (dr!=my_red || dg!=my_green || db!=my_blue))
+    {
+        my_red=dr; my_green=dg; my_blue=db;
+        trichro_show_rgb(dr, dg, db);
+    }
+}
+else if(drag==2 && trichro_mouse_in_triangle() && (mx!=last_px || my!=last_py))
+{
+last_px=mx; last_py=my;
+picker_x=mx;
+picker_y=my;
+stock_etat_picker_dans_dockcolor(dock_color_selected);
+do_colors();//ventilation des niveaux pickés ainsi que distrib dans faders et docks
+index_snap_color_wheel_levels=1;
+}
+}
 
 //attaque midi
 if (miditable[0][497]==istyp && miditable[1][497]==ischan && miditable[2][497]==ispitch)
@@ -240,7 +315,9 @@ if (miditable[0][497]==istyp && miditable[1][497]==ischan && miditable[2][497]==
       previous_trichro_wheel=midi_levels[497];
   }
 }
-//triangle
+//triangle (redessine seulement si la teinte a change)
+if(r_pick!=tri_r || v_pick!=tri_g || b_pick!=tri_b)
+{
 	V3D_f v1 =
 	{
 		(float)(bmp_cx+vxd), (float)(bmp_cy+vyd), 0,
@@ -259,31 +336,8 @@ if (miditable[0][497]==istyp && miditable[1][497]==ischan && miditable[2][497]==
 		0., 0.,
 		makecol(r_pick, v_pick, b_pick) // color vertex
 	};
-
-
 	triangle3d_f(bmp_buffer_trichro, POLYTYPE_GCOL, NULL, &v1, &v2, &v3);
-
-
-//definir si on est dans l aire du triangle
-//(angle (Pa-1 Pa-2) * angle (Pa-2 Pa-3) * angle (Pa-3 Pa-1)) resultat pos ou neg
-float angle1, angle2,angle3;
-angle1=CounterClockWise(mouse_x,mouse_y,xtrichro_window+vxd, ytrichro_window+vyd,xtrichro_window+vxh, ytrichro_window+vyh) ; //Pa1-Pa2
-angle2=CounterClockWise(mouse_x,mouse_y,xtrichro_window+vxh, ytrichro_window+vyh,xtrichro_window+vxw, ytrichro_window+vyw);//Pa2 - Pa3
-angle3=CounterClockWise(mouse_x,mouse_y,xtrichro_window+vxw, ytrichro_window+vyw, xtrichro_window+vxd, ytrichro_window+vyd);//Pa3-Pa1
-
-if((angle1*angle2*angle3) <=0 ) //dans le triangle formé par la souris et les 3 points du triangle
-{
-
-
-if(mouse_b&1 && mouse_x>xtrichro_window+vxd && mouse_x<xtrichro_window+vxw && mouse_y>ytrichro_window+vyd && mouse_y<ytrichro_window+vyh && window_focus_id==902)
-{
-picker_x=mouse_x-xtrichro_window;
-picker_y=mouse_y-ytrichro_window;
-stock_etat_picker_dans_dockcolor(dock_color_selected);
-do_colors();//ventilation des niveaux pickés ainsi que distrib dans faders et docks
-index_snap_color_wheel_levels=1;
-}
-
+	tri_r=r_pick; tri_g=v_pick; tri_b=b_pick;
 }
 
 
@@ -326,11 +380,11 @@ int do_logical_Interface_Trichromie(int xchroma, int ychroma, int rayon, int lar
 {
 
 /////////////////[color] CIBLE : DOCKS / DEVICES////////////////////////////////
-if(mouse_y>ychroma+340 && mouse_y<ychroma+370)
+if(mouse_y>ychroma-224 && mouse_y<ychroma-198)   // [color] onglets en haut de la fenetre
 {
-if(mouse_x>xchroma-150 && mouse_x<xchroma-20 && trichro_target_devices)
+if(mouse_x>xchroma-70 && mouse_x<xchroma+20 && trichro_target_devices)
 { trichro_target_devices=0; sprintf(string_Last_Order,">>Color : output to DOCKS (dimmers)"); mouse_released=1; }
-else if(mouse_x>xchroma+20 && mouse_x<xchroma+150 && !trichro_target_devices)
+else if(mouse_x>xchroma+24 && mouse_x<xchroma+124 && !trichro_target_devices)
 { trichro_target_devices=1; index_paste_on_the_fly=0; index_affect_color_to_dock=0;
   sprintf(string_Last_Order,">>Color : output to selected DEVICES"); mouse_released=1; }
 }
@@ -663,23 +717,6 @@ reset_numeric_entry();
 }
 
 }
-//+ - Index gelatine
-if(mouse_y>ychroma-187 && mouse_y<ychroma-163)
-{
-//- index
-if(mouse_x>xchroma+398 && mouse_x<xchroma+422)
-{
-if(gel_position[index_gel_type_selected]>10)gel_position[index_gel_type_selected]-=10;
-mouse_released=1;
-}
-//+ index
-if(mouse_x>xchroma+428 && mouse_x<xchroma+452)
-{
-if(gel_position[index_gel_type_selected]<10000-10)gel_position[index_gel_type_selected]+=10;
-mouse_released=1;
-}
-}
-
 //Transmission calculation
 if(mouse_x>xchroma+510 && mouse_x<xchroma+550 && mouse_y>ychroma-185 && mouse_y<ychroma-165)
 {
@@ -690,7 +727,8 @@ mouse_released=1;
 //sélection gel
 for(int i=0;i<30;i++)
 {
-if( mouse_x>xchroma+175 && mouse_x<xchroma+485 && mouse_y>ychroma-150+(i*16) && mouse_y<ychroma-134+(i*16) )
+if( gel_position[index_gel_type_selected]+i < nb_gels[index_gel_type_selected]   // [color] pas de clic sous la fin de liste
+ && mouse_x>xchroma+175 && mouse_x<xchroma+505 && mouse_y>ychroma-150+(i*16)   /* [color] jusqu'au carre de couleur inclus */ && mouse_y<ychroma-134+(i*16) )
 {
 call_ref_number=refs_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i];
 report_gels_to_rvb_trichro(index_gel_type_selected,gel_position[index_gel_type_selected]+i);

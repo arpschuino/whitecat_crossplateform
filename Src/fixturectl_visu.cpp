@@ -419,6 +419,39 @@ int fxc_apply_rgb_to_selected(int r, int g, int b)
     return n;
 }
 
+// [color] Couleur RVB (0-255) du device selectionne (dernier clique, sinon le 1er de la selection), lue dans ses
+// attributs couleur (RGB directs, CMY inverses) dans le buffer edite (scene, ou preset en Blind). false si aucun.
+bool fxc_selected_device_rgb(int* r, int* g, int* b)
+{
+    unsigned short* buf=devval_edit_buffer();
+    int pass_first = -1;
+    for(int pass=0; pass<2; pass++)   // passe 0 : le dernier circuit clique ; passe 1 : le premier device selectionne
+    {
+        for(size_t f=0; f<wc_patch.size(); f++){
+            if(wc_patch[f].channels.empty()) continue;
+            int circ=(int)wc_patch[f].channels[0].circuit;
+            if(!fxc_circuit_selected_device(circ)) continue;
+            if(pass==0 && circ!=last_ch_selected) continue;
+            int rgb[3]={-1,-1,-1};
+            for(size_t c=0;c<wc_patch[f].channels.size();c++){
+                const wc::Channel& ch=wc_patch[f].channels[c];
+                int o=(int)ch.coarse_addr; if(o<1 || o>513) continue;
+                std::string k=fxc_chan_key(ch);
+                int v=(int)wc::lvl_to_dmx8(buf[o]);
+                if(k=="ColorAdd_R"||k=="ColorRGB_Red")        rgb[0]=v;
+                else if(k=="ColorAdd_G"||k=="ColorRGB_Green") rgb[1]=v;
+                else if(k=="ColorAdd_B"||k=="ColorRGB_Blue")  rgb[2]=v;
+                else if(k=="ColorSub_C") rgb[0]=255-v;
+                else if(k=="ColorSub_M") rgb[1]=255-v;
+                else if(k=="ColorSub_Y") rgb[2]=255-v;
+            }
+            if(rgb[0]>=0 && rgb[1]>=0 && rgb[2]>=0){ *r=rgb[0]; *g=rgb[1]; *b=rgb[2]; return true; }
+        }
+        (void)pass_first;
+    }
+    return false;
+}
+
 // [color] Nombre de devices selectionnes portant au moins un attribut couleur pilotable par la fenetre Color.
 int fxc_count_selected_color_devices()
 {

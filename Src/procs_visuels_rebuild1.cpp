@@ -101,7 +101,7 @@ switch(window_opened[i])
         {window_is=window_opened[i];stop_detect=1;}
         break;
         case W_TRICHROMY:
-        if( mouse_x>= xtrichro_window-158 && mouse_x<= xtrichro_window+157+(show_gel_list*gel_size_window) && mouse_y>=ytrichro_window-206  && mouse_y<= ytrichro_window+384)   // [color] +40
+        if( mouse_x>= xtrichro_window-158 && mouse_x<= xtrichro_window+157+(show_gel_list*gel_size_window) && mouse_y>=ytrichro_window-236  && mouse_y<= ytrichro_window+344)   // [color] +30 en haut (onglets)
         {window_is=window_opened[i];stop_detect=1;}
         break;
         case W_NUMPAD:
@@ -257,7 +257,7 @@ if(mouse_button==1 && window_focus_id==idwindowis && mouse_y>hauteur_ChannelMenu
 
  case W_TRICHROMY:
  xtrichro_window=mouse_x+100;
- ytrichro_window=mouse_y+180;
+ ytrichro_window=mouse_y+210;   // [color] bouton M remonte de 30 (onglets)
  //rafraichissement du curseur Hue
  vx =(int) (cos(angle_snap)*125);
  vy =(int) (sin(angle_snap)*125);
@@ -519,7 +519,7 @@ case W_SAVEREPORT:
 break;
 case W_TRICHROMY:
      do_logical_Interface_Trichromie(xtrichro_window,ytrichro_window,125,15);
-     do_logical_MoveCloseBox(xtrichro_window+20-158,ytrichro_window+25-206,W_TRICHROMY);
+     do_logical_MoveCloseBox(xtrichro_window+20-158,ytrichro_window+25-236,W_TRICHROMY);   // [color] +30 (onglets)
 break;
 case W_NUMPAD:
      do_logical_visual_numeric_pad(xnum_window,ynum_window);

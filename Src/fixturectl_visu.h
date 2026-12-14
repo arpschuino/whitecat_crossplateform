@@ -34,3 +34,5 @@ int fxc_attr_output_for_circuit(int circuit, const char* key);
 int fxc_apply_rgb_to_selected(int r, int g, int b);
 // [color] Nombre de devices selectionnes ayant un attribut couleur pilotable.
 int fxc_count_selected_color_devices();
+// [color] Couleur RVB (0-255) du device selectionne (dernier clique, sinon le 1er) ; false si aucun device couleur.
+bool fxc_selected_device_rgb(int* r, int* g, int* b);

@@ -5,6 +5,8 @@
 extern int gel_size_window;
 extern bool show_gel_list;
 extern int gel_position[4];
+extern int nb_gels[4];             // [color] nombre de gelatines chargees par fabricant
+extern bool gel_scroll_dragging;    // [color] ascenseur liste des gelatines
 extern int call_ref_number;
 // gel list trichro 0 Lee 1 Rosco 2 Gamcolor 3 Apollo
 extern int index_gel_type_selected;
