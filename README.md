@@ -76,11 +76,19 @@ page Releases, posez le zip à côté de `setup_windows.bat` et lancez-le.*
 
 Tested on Ubuntu 26.04 from a fresh clone. / *Testé sous Ubuntu 26.04 à partir d'un clone neuf.*
 
+*No need to compile? The Linux archive (`.tar.gz`) of the [release](https://github.com/arpschuino/whitecat_crossplateform/releases)
+is ready to use: extract it anywhere, then run `./install.sh` inside the extracted folder. Do not copy it into a clone of
+the repository. / Pas besoin de compiler ? L'archive Linux de la release est prête à l'emploi : la décompresser où l'on veut,
+puis lancer `./install.sh` dans le dossier obtenu. Ne pas la copier dans un clone du dépôt.*
+
+The clone can live in any folder. / *Le clone peut être placé dans n'importe quel dossier.*
+
 ```bash
 git clone https://github.com/arpschuino/whitecat_crossplateform.git
 cd whitecat_crossplateform
 ./setup_linux.sh            # packages (sudo apt) + RtMidi + runtime files — once
 make -f Makefile.linux -j4
+./install.sh                # optional: icon + menu shortcut / optionnel : icône + raccourci menu
 cd whitecatbuild/build/linux && ./Whitecat_Crossplatform
 ```
 
@@ -95,8 +103,9 @@ cd whitecatbuild/build/linux && ./Whitecat_Crossplatform
    `whitecatbuild/build/linux/`, without overwriting anything (your `user/` and `saves/` are kept) /
    *copie les fichiers d'exécution depuis l'archive Linux de la dernière release, sans rien écraser.*
 
-Output / Sortie : `whitecatbuild/build/linux/Whitecat_Crossplatform`. `install.sh` (in that folder /
-*dans ce dossier*) adds the icon and a menu shortcut / *ajoute l'icône et un raccourci au menu*.
+Output / Sortie : `whitecatbuild/build/linux/Whitecat_Crossplatform`. `./install.sh`, run from the repository root,
+finds the compiled executable and adds the icon and a menu shortcut / *lancé depuis la racine du dépôt, trouve
+l'exécutable compilé et ajoute l'icône et un raccourci au menu*.
 
 From Windows through WSL / *Depuis Windows via WSL* : run `setup_linux.sh` once inside WSL, then
 `build_linux.bat` (uses the folder of the script and the default WSL distribution).
