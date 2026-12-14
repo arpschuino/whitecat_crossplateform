@@ -450,6 +450,8 @@ static void wc_draw_device_mark(int x0, int y0, int circ)
 {
     if(circ<1 || circ>512 || circuit_device_fx[circ]<0) return;
     int f=circuit_device_fx[circ];
+    // contour gris discret : rattache visuellement le nom court a SA case (sinon il semble appartenir au circuit du dessous)
+    { Rect o(Vec2D(x0,y0),Vec2D(44,65)); o.SetRoundness(10); o.SetLineWidth(1); o.DrawOutline(CouleurLigne.WithAlpha(0.25f)); }
     // ShortName GDTF en bas de la case (Prototype 9). Les valeurs techniques ont la priorite : nom grise sous un
     // niveau blind, masque en Inspekt dock/track.
     if(f<(int)wc_patch.size())
