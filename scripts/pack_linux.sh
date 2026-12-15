@@ -64,6 +64,13 @@ chmod +x "$D/Whitecat_Crossplatform" "$D"/*.sh
 # --- bibliothèques embarquées ---
 SKIP='linux-vdso|ld-linux|/libc\.so|/libm\.so|/libdl\.so|/libpthread|/librt\.so|/libresolv|/libstdc\+\+|/libgcc_s|/libGL|/libEGL|/libOpenGL|/libX|/libxcb|/libwayland|/libdrm|/libgbm|/libasound|/libudev|/libdbus|/libsystemd|/libxkbcommon|/libdecor|/libffi|/libexpat|/libvulkan'
 ldd "$D/Whitecat_Crossplatform" | awk '/=> \//{print $3}' | grep -Ev "$SKIP" | while read -r l; do cp -L "$l" "$D/lib/"; done
+# certaines bibliothèques (ex. libpulse) portent un RUNPATH vers un dossier du système,
+# qui court-circuite le $ORIGIN/lib de l'exe : chacune cherche désormais ses voisines dans lib/
+if command -v patchelf >/dev/null 2>&1; then
+    for l in "$D"/lib/*; do patchelf --set-rpath '$ORIGIN' "$l"; done
+else
+    echo "ATTENTION : patchelf absent, RUNPATH des bibliothèques non corrigé"
+fi
 
 echo "Bibliothèques manquantes :"
 LD_LIBRARY_PATH="$D/lib" ldd "$D/Whitecat_Crossplatform" | grep "not found" || echo "  aucune"

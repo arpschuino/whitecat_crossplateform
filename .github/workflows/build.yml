@@ -42,7 +42,7 @@ jobs:
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
           apt-get install -y build-essential pkg-config curl git file \
-            libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev \
+            patchelf libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev \
             libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev libgl-dev
 
       - uses: actions/checkout@v4
