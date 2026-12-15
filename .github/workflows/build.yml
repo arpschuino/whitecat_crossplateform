@@ -82,7 +82,9 @@ jobs:
       matrix:
         include:
           - arch: arm64            # Mac Apple Silicon (M1, M2...)
-            runner: macos-latest
+            runner: macos-15
+          - arch: x86_64           # Mac Intel
+            runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
