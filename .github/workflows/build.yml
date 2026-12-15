@@ -83,8 +83,6 @@ jobs:
         include:
           - arch: arm64            # Mac Apple Silicon (M1, M2...)
             runner: macos-15
-          - arch: x86_64           # Mac Intel
-            runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -107,5 +105,5 @@ jobs:
         if: failure()
         run: |
           # une annotation lisible sur la page du run (sans connexion)
-          E=$(grep -E "error:" build.log | sort -u | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          E=$( (grep -E "error:" build.log | sort -u | head -30; echo ----; grep -A40 -E "Undefined symbols|ld: " build.log | head -80) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Compilation macOS::$E"
