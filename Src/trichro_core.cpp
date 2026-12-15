@@ -409,7 +409,7 @@ mouse_released=1;
 
 /////////////////////AFFECTATION ON / OFF AUX DOCKS FADERS///////////////////////////
 
-if(!trichro_target_devices && mouse_x>xchroma+20 && mouse_x<xchroma+150 && mouse_y>ychroma+300 && mouse_y< ychroma+330)
+if(!trichro_target_devices && mouse_x>xchroma+20 && mouse_x<xchroma+150 && mouse_y>ychroma+269 && mouse_y< ychroma+299)
 {
 if(index_affect_color_to_dock==0)
 {
@@ -566,7 +566,7 @@ sprintf(string_Last_Order,"Pasted On the Fly BLUE result");
 mouse_released=1;
 }
 
-else if (mouse_x> xchroma+65 && mouse_x< xchroma+115 )//YELLOW
+else if (index_quadri==1 && mouse_x> xchroma+65 && mouse_x< xchroma+115 )//YELLOW (quadrichromie seulement : masque sinon)
 {
 if (index_inspekt==1){show_who_is_in_dock_color(dock_color_selected,3);}
 couleur_to_affect=3;
@@ -622,7 +622,7 @@ if(!trichro_target_devices)   // [color] color presets + paste on the fly : grad
 
 for (int dock_color=0;dock_color<4;dock_color++)
 {
-if(mouse_x>xchroma-130+(65*dock_color) && mouse_x<xchroma-80+(65*dock_color) && mouse_y>ychroma+215 && mouse_y<ychroma+235)
+if(mouse_x>xchroma-130+(65*dock_color) && mouse_x<xchroma-80+(65*dock_color) && mouse_y>ychroma+209 && mouse_y<ychroma+229)
 {
 if( Midi_Faders_Affectation_Type!=0)
 {
@@ -642,7 +642,7 @@ mouse_released=1;
 //deuxième rangee de dockcolors
 for (int dock_colortwo=0;dock_colortwo<4;dock_colortwo++)
 {
-if(mouse_x>xchroma-130+(65*dock_colortwo) && mouse_x<xchroma-80+(65*dock_colortwo) && mouse_y>ychroma+255 && mouse_y<ychroma+275)
+if(mouse_x>xchroma-130+(65*dock_colortwo) && mouse_x<xchroma-80+(65*dock_colortwo) && mouse_y>ychroma+235 && mouse_y<ychroma+255)
 {
 if(Midi_Faders_Affectation_Type!=0)
 {
@@ -659,7 +659,7 @@ mouse_released=1;
 }
 
 //PASTE ON THE FLY
-if(mouse_x>xchroma-150 && mouse_x<xchroma-20 && mouse_y>ychroma+300 && mouse_y< ychroma+330)
+if(mouse_x>xchroma-150 && mouse_x<xchroma-20 && mouse_y>ychroma+269 && mouse_y< ychroma+299)
 {
 if(mouse_b&1 &&  mouse_released==0 && window_focus_id==902)
 {
@@ -674,14 +674,14 @@ mouse_released=1;
 if(show_gel_list==1)
 {
 
-if(mouse_x>xchroma+180 && mouse_x<xchroma+250 && mouse_y>ychroma-185 && mouse_y<ychroma-165)
+if(mouse_x>xchroma+180 && mouse_x<xchroma+250 && mouse_y>ychroma-215 && mouse_y<ychroma-195)
 {
 index_gel_type_selected++;
 if(index_gel_type_selected>3)index_gel_type_selected=0;
 mouse_released=1;
 }
 //numeric or designer list
-if(mouse_x>xchroma+260 && mouse_x<xchroma+330 && mouse_y>ychroma-185 && mouse_y<ychroma-165)
+if(mouse_x>xchroma+260 && mouse_x<xchroma+330 && mouse_y>ychroma-215 && mouse_y<ychroma-195)
 {
 show_designer_list=toggle(show_designer_list);
 if (!show_designer_list)
@@ -696,7 +696,7 @@ mouse_released=1;
 }
 
 //saisie d une ref de gelat
-if(mouse_x>xchroma+340 && mouse_x<xchroma+390 && mouse_y>ychroma-185 && mouse_y<ychroma-165)
+if(mouse_x>xchroma+340 && mouse_x<xchroma+390 && mouse_y>ychroma-215 && mouse_y<ychroma-195)
 {
 call_ref_number=atoi(numeric);
 mouse_released=1;
@@ -718,7 +718,7 @@ reset_numeric_entry();
 
 }
 //Transmission calculation
-if(mouse_x>xchroma+510 && mouse_x<xchroma+550 && mouse_y>ychroma-185 && mouse_y<ychroma-165)
+if(mouse_x>xchroma+510 && mouse_x<xchroma+550 && mouse_y>ychroma-215 && mouse_y<ychroma-195)
 {
 index_use_transmission=toggle(index_use_transmission);
 mouse_released=1;
@@ -728,7 +728,7 @@ mouse_released=1;
 for(int i=0;i<30;i++)
 {
 if( gel_position[index_gel_type_selected]+i < nb_gels[index_gel_type_selected]   // [color] pas de clic sous la fin de liste
- && mouse_x>xchroma+175 && mouse_x<xchroma+505 && mouse_y>ychroma-150+(i*16)   /* [color] jusqu'au carre de couleur inclus */ && mouse_y<ychroma-134+(i*16) )
+ && mouse_x>xchroma+175 && mouse_x<xchroma+505 && mouse_y>ychroma-180+(i*16)   /* [color] jusqu'au carre de couleur inclus */ && mouse_y<ychroma-164+(i*16) )
 {
 call_ref_number=refs_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i];
 report_gels_to_rvb_trichro(index_gel_type_selected,gel_position[index_gel_type_selected]+i);

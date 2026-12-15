@@ -55,18 +55,11 @@ int Interface_Trichromie(int xchroma, int ychroma, int rayon, int largeurchroma)
 {
 
 //background window
-Rect TrichroBackground(Vec2D (xchroma-158, ychroma-236 ), Vec2D ( 315+(show_gel_list*gel_size_window),580)); // [color] +30 en haut : onglets DOCKS / DEVICES
+Rect TrichroBackground(Vec2D (xchroma-158, ychroma-236 ), Vec2D ( 315+(show_gel_list*gel_size_window),549)); // [color] +30 en haut (onglets DOCKS / DEVICES), -31 en bas (presets resserres)
 TrichroBackground.SetRoundness(15);
 TrichroBackground.SetLineWidth(epaisseur_bordure_fenetre);
 TrichroBackground.Draw(CouleurFond);
-if(window_focus_id==902)
-{
-TrichroBackground.DrawOutline(CouleurFader);
-}
-else
-{
-TrichroBackground.DrawOutline(CouleurLigne);
-}
+TrichroBackground.DrawOutline(window_focus_id==902 ? CouleurFader : CouleurLigne);
 
 
 ///////////////////////////////roue de couleur///////////////////////////////////////////
@@ -251,7 +244,7 @@ Circle monCurseurTriangle( Vec2D(xchroma+picker_x,ychroma+picker_y), 6 );
 /////////////////[color] CIBLE : DOCKS / DEVICES////////////////////////////////
 {   // onglets "classeur" : l'onglet actif se fond dans la fenetre, l'inactif est ferme par la ligne de base
 const int yb=ychroma-198, th=26;
-const int xr=xchroma+157+(show_gel_list*gel_size_window);
+const int xr=xchroma+157;   // la ligne des onglets ne concerne que la partie roue
 const int tx[2]={xchroma-70, xchroma+24}, tw[2]={90,100};
 const char* tl[2]={"DOCKS","DEVICES"};
 const bool on[2]={!trichro_target_devices, trichro_target_devices==1};
@@ -310,20 +303,20 @@ petitchiffre.Print("GEL LIST",xchroma+95, ychroma-172);
 if(!trichro_target_devices)   // [color] gradateurs seulement
 {
 
-Rect AffectTriTo( Vec2D(xchroma+20,(ychroma+300)),Vec2D(130,30));
+Rect AffectTriTo( Vec2D(xchroma+20,(ychroma+269)),Vec2D(130,30));
 AffectTriTo.SetRoundness(15);
 AffectTriTo.SetLineWidth(epaisseur_ligne_fader);
 if (index_affect_color_to_dock==1){AffectTriTo.Draw(CouleurFader);}
 AffectTriTo.DrawOutline(CouleurLigne);
-petitchiffre.Print("AFFECT TO DOCK",xchroma+35, ychroma+319);
+petitchiffre.Print("AFFECT TO DOCK",xchroma+35, ychroma+288);
 
 //PASTE ON THE FLY MODE
-Rect PasteTriTo( Vec2D(xchroma-150,(ychroma+300)),Vec2D(130,30));
+Rect PasteTriTo( Vec2D(xchroma-150,(ychroma+269)),Vec2D(130,30));
 PasteTriTo.SetRoundness(15);
 PasteTriTo.SetLineWidth(epaisseur_ligne_fader);
 if (index_paste_on_the_fly==1){PasteTriTo.Draw(CouleurBlind);}
 PasteTriTo.DrawOutline(CouleurLigne);
-petitpetitchiffre.Print("PASTE ON THE FLY",xchroma-135, ychroma+319);
+petitpetitchiffre.Print("PASTE ON THE FLY",xchroma-135, ychroma+288);
 
 
 
@@ -349,7 +342,7 @@ BlueBox.SetLineWidth(epaisseur_ligne_fader);
 BlueBox.Draw(Rgba::BLUE);
 BlueBox.DrawOutline(CouleurLigne);
 
-if(!trichro_target_devices)   // [color] jaune (quadri) : gradateurs seulement
+if(!trichro_target_devices && index_quadri==1)   // [color] jaune : mode QUADRICHROMY seulement (masque en trichromie et en DEVICES)
 {
 Rect YellowBox(Vec2D(xchroma+65,ychroma+165),Vec2D(50,20));
 YellowBox.SetRoundness(10);
@@ -360,7 +353,7 @@ YellowBox.DrawOutline(CouleurLigne);
 petitchiffre.Print(ol::ToString(trichro_lvl(my_red)),xchroma-115, ychroma+179);   // [color] % ou DMX selon CFG
 petitchiffre.Print(ol::ToString(trichro_lvl(my_green)),xchroma-55, ychroma+179);
 petitchiffre.Print(ol::ToString(trichro_lvl(my_blue)),xchroma+10, ychroma+179);
-if(!trichro_target_devices) petitchiffrerouge.Print(ol::ToString(trichro_lvl(my_yellow)),xchroma+75, ychroma+179);
+if(!trichro_target_devices && index_quadri==1) petitchiffrerouge.Print(ol::ToString(trichro_lvl(my_yellow)),xchroma+75, ychroma+179);
 
 
 
@@ -382,25 +375,25 @@ Line (Vec2D(xchroma+125,ychroma+100),Vec2D(xchroma+125+8,ychroma+106)).Draw(Coul
 
 if(!trichro_target_devices)   // [color] color presets : gradateurs seulement
 {
-petitchiffre.Print("COLOR PRESETS",xchroma-65, ychroma+205);
+petitchiffre.Print("COLOR PRESETS",xchroma-65, ychroma+201);
 
 //premiere rangee de dock colors
 char string_allocation_col[7];
 for (int dock_color=0;dock_color<4;dock_color++)
 {
-Rect DockBoxColor(Vec2D(xchroma-130+(65*dock_color),ychroma+215),Vec2D(50,20));
-DockBoxColor.SetRoundness(10);
+Rect DockBoxColor(Vec2D(xchroma-130+(65*dock_color),ychroma+209),Vec2D(50,20));
+DockBoxColor.SetRoundness(5);
 DockBoxColor.SetLineWidth(epaisseur_ligne_fader);
 if(dock_color==dock_color_selected){DockBoxColor.Draw(CouleurFader); }
 sprintf(string_allocation_col,"%d / %d",(colorpreset_linked_to_dock[dock_color][0]+1),(colorpreset_linked_to_dock[dock_color][1]+1));
 
 //////////////////////////////////////////////////////////////////////////////////
-petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_color),ychroma+230);
+petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_color),ychroma+224);
 
 DockBoxColor.DrawOutline(CouleurLigne);
-if(window_focus_id==W_TRICHROMY && mouse_x>xchroma-130+(65*dock_color) && mouse_x<xchroma-80+(65*dock_color) && mouse_y>ychroma+215 && mouse_y<ychroma+235)
+if(window_focus_id==W_TRICHROMY && mouse_x>xchroma-130+(65*dock_color) && mouse_x<xchroma-80+(65*dock_color) && mouse_y>ychroma+209 && mouse_y<ychroma+229)
 {
-petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_color),ychroma+230);
+petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_color),ychroma+224);
 if( Midi_Faders_Affectation_Type!=0)
 {DockBoxColor.DrawOutline(CouleurBlind); }
 }
@@ -410,17 +403,17 @@ if( Midi_Faders_Affectation_Type!=0)
 //deuxième rangee de dockcolors
 for (int dock_colortwo=0;dock_colortwo<4;dock_colortwo++)
 {
-Rect DockBoxColor2(Vec2D(xchroma-130+(65*dock_colortwo),ychroma+255),Vec2D(50,20));
-DockBoxColor2.SetRoundness(10);
+Rect DockBoxColor2(Vec2D(xchroma-130+(65*dock_colortwo),ychroma+235),Vec2D(50,20));   // [color] 2e rangee resserree (etait +255)
+DockBoxColor2.SetRoundness(5);
 DockBoxColor2.SetLineWidth(epaisseur_ligne_fader);
 if((dock_colortwo+4)==dock_color_selected){DockBoxColor2.Draw(CouleurFader); }
 sprintf(string_allocation_col,"%d / %d",(colorpreset_linked_to_dock[dock_colortwo+4][0]+1),(colorpreset_linked_to_dock[dock_colortwo+4][1]+1));
-petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_colortwo),ychroma+270);
+petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_colortwo),ychroma+250);
 
 DockBoxColor2.DrawOutline(CouleurLigne);
-if(window_focus_id==W_TRICHROMY && mouse_x>xchroma-130+(65*dock_colortwo) && mouse_x<xchroma-80+(65*dock_colortwo) && mouse_y>ychroma+255 && mouse_y<ychroma+275)
+if(window_focus_id==W_TRICHROMY && mouse_x>xchroma-130+(65*dock_colortwo) && mouse_x<xchroma-80+(65*dock_colortwo) && mouse_y>ychroma+235 && mouse_y<ychroma+255)
 {
-petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_colortwo),ychroma+270);
+petitchiffre.Print(string_allocation_col,xchroma-120+(65*dock_colortwo),ychroma+250);
 if(Midi_Faders_Affectation_Type!=0)
 {DockBoxColor2.DrawOutline(CouleurBlind); }
 }
@@ -432,64 +425,64 @@ if(Midi_Faders_Affectation_Type!=0)
 //GEL LIST
 if(show_gel_list==1)
 {
-//Line (Vec2D( xchroma+170,ychroma-150),Vec2D(xchroma+170,ychroma+260)).Draw(CouleurLigne);
+//Line (Vec2D( xchroma+170,ychroma-180),Vec2D(xchroma+170,ychroma+260)).Draw(CouleurLigne);
 
-Rect mytype_of_gel(Vec2D((xchroma+180),ychroma-185),Vec2D(70,20));
+Rect mytype_of_gel(Vec2D((xchroma+180),ychroma-215),Vec2D(70,20));
 mytype_of_gel.SetLineWidth(1);
 mytype_of_gel.DrawOutline(CouleurLigne);
 switch(index_gel_type_selected)
 {
 case 0:
-    petitchiffre.Print("LEE",xchroma+210, ychroma-172);
+    petitchiffre.Print("LEE",xchroma+210, ychroma-202);
 break;
 case 1:
-    petitchiffre.Print("ROSCO",xchroma+196, ychroma-172);
+    petitchiffre.Print("ROSCO",xchroma+196, ychroma-202);
 break;
 case 2:
-    petitchiffre.Print("GAMCOLOR",xchroma+182, ychroma-172);
+    petitchiffre.Print("GAMCOLOR",xchroma+182, ychroma-202);
 break;
 case 3:
-    petitchiffre.Print("APOLLO",xchroma+190, ychroma-172);
+    petitchiffre.Print("APOLLO",xchroma+190, ychroma-202);
 break;
 default:
 break;
 }
 
 
-Rect mytype_of_list(Vec2D((xchroma+260),ychroma-185),Vec2D(70,20));
+Rect mytype_of_list(Vec2D((xchroma+260),ychroma-215),Vec2D(70,20));
 mytype_of_list.SetLineWidth(1);
 mytype_of_list.DrawOutline(CouleurLigne);
 switch((int)show_designer_list)
 {
 case 0:
-    petitchiffre.Print("NUMERIC",xchroma+270, ychroma-172);
+    petitchiffre.Print("NUMERIC",xchroma+270, ychroma-202);
 break;
 case 1:
-    petitchiffre.Print("DESIGNER",xchroma+267, ychroma-172);
+    petitchiffre.Print("DESIGNER",xchroma+267, ychroma-202);
 break;
 default:
 break;
 }
 
 //call my gel
-Rect call_my_number(Vec2D((xchroma+340),ychroma-185),Vec2D(50,20));
+Rect call_my_number(Vec2D((xchroma+340),ychroma-215),Vec2D(50,20));
 call_my_number.SetRoundness(5);
 call_my_number.SetLineWidth(1);
 call_my_number.DrawOutline(CouleurLigne.WithAlpha(0.5));
-if(window_focus_id==W_TRICHROMY && mouse_x>xchroma+340 && mouse_x<xchroma+390 && mouse_y>ychroma-185 && mouse_y<ychroma-165)
+if(window_focus_id==W_TRICHROMY && mouse_x>xchroma+340 && mouse_x<xchroma+390 && mouse_y>ychroma-215 && mouse_y<ychroma-195)
 {
 call_my_number.DrawOutline(CouleurLigne);
 }
-petitchiffre.Print(ol::ToString(call_ref_number),xchroma+345,ychroma-172);
+petitchiffre.Print(ol::ToString(call_ref_number),xchroma+345,ychroma-202);
 
 
 
-//petitpetitchiffre.Print(ol::ToString(gel_position[index_gel_type_selected]),xchroma+460,ychroma-173);
-Rect Transm(Vec2D(xchroma+510,ychroma-185),Vec2D(40,20));
+//petitpetitchiffre.Print(ol::ToString(gel_position[index_gel_type_selected]),xchroma+460,ychroma-203);
+Rect Transm(Vec2D(xchroma+510,ychroma-215),Vec2D(40,20));
 Transm.SetRoundness(5);
 Transm.Draw(CouleurBlind.WithAlpha(index_use_transmission));
 Transm.DrawOutline(CouleurLigne.WithAlpha(0.6));
-petitchiffre.Print("Trans.",xchroma+512,ychroma-173);
+petitchiffre.Print("Trans.",xchroma+512,ychroma-203);
 
 //affichage des gélats
 Rect CarreColor(Vec2D(0,0),Vec2D(16,16));
@@ -501,33 +494,33 @@ volatile bool one_line=0;//one line on two
 static int gel_last_z = 0;
 static int gel_drag_start_y = 0, gel_drag_start_pos = 0;
 int tot = nb_gels[index_gel_type_selected];
-wc_scrollbar_wheel(W_TRICHROMY, xchroma+175, ychroma-150, 395, 30*16, &gel_position[index_gel_type_selected], tot, 30, &gel_last_z);
-wc_scrollbar_logic(W_TRICHROMY, xchroma+556, ychroma-150, 30*16, &gel_position[index_gel_type_selected], tot, 30,
+wc_scrollbar_wheel(W_TRICHROMY, xchroma+175, ychroma-180, 395, 30*16, &gel_position[index_gel_type_selected], tot, 30, &gel_last_z);
+wc_scrollbar_logic(W_TRICHROMY, xchroma+556, ychroma-180, 30*16, &gel_position[index_gel_type_selected], tot, 30,
                    &gel_scroll_dragging, &gel_drag_start_y, &gel_drag_start_pos);
-wc_scrollbar_draw(xchroma+556, ychroma-150, 30*16, gel_position[index_gel_type_selected], tot, 30, gel_scroll_dragging);
+wc_scrollbar_draw(xchroma+556, ychroma-180, 30*16, gel_position[index_gel_type_selected], tot, 30, gel_scroll_dragging);
 }
 for(int i=0;i<30;i++)
 {
 if(gel_position[index_gel_type_selected]+i >= nb_gels[index_gel_type_selected]) break;   // [color] fin de liste
 one_line=toggle(one_line);//just for data visualisation
-Underline.MoveTo(Vec2D(xchroma+175,ychroma-150+(i*16)));
+Underline.MoveTo(Vec2D(xchroma+175,ychroma-180+(i*16)));
 Underline.Draw(CouleurLigne.WithAlpha(0.2*one_line));//une ligne sur deux
-if(window_focus_id==W_TRICHROMY && mouse_x>xchroma+175 && mouse_x<xchroma+505 && mouse_y>ychroma-150+(i*16) && mouse_y<ychroma-134+(i*16) )   // [color] carre de couleur inclus
+if(window_focus_id==W_TRICHROMY && mouse_x>xchroma+175 && mouse_x<xchroma+505 && mouse_y>ychroma-180+(i*16) && mouse_y<ychroma-164+(i*16) )   // [color] carre de couleur inclus
 {
 Underline.DrawOutline(CouleurLigne);
 }
-petitchiffre.Print(ol::ToString(refs_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i]),xchroma+180,ychroma-138+(i*16));
-petitchiffre.Print(name_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i],xchroma+215,ychroma-138+(i*16));
-petitpetitchiffre.Print(ol::ToString(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][0]),xchroma+410,ychroma-138+(i*16));
-petitpetitchiffre.Print(ol::ToString(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][1]),xchroma+435,ychroma-138+(i*16));
-petitpetitchiffre.Print(ol::ToString(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][2]),xchroma+460,ychroma-138+(i*16));
+petitchiffre.Print(ol::ToString(refs_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i]),xchroma+180,ychroma-168+(i*16));
+petitchiffre.Print(name_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i],xchroma+215,ychroma-168+(i*16));
+petitpetitchiffre.Print(ol::ToString(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][0]),xchroma+410,ychroma-168+(i*16));
+petitpetitchiffre.Print(ol::ToString(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][1]),xchroma+435,ychroma-168+(i*16));
+petitpetitchiffre.Print(ol::ToString(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][2]),xchroma+460,ychroma-168+(i*16));
 
-CarreColor.MoveTo(Vec2D(xchroma+487,ychroma-150+(i*16)));
+CarreColor.MoveTo(Vec2D(xchroma+487,ychroma-180+(i*16)));
 CarreColor.Draw(CouleurLigne);
 Rgba TmpColor (float(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][0])/255,
                        float(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][1])/255,
                        float(rvb_of_gels[index_gel_type_selected][gel_position[index_gel_type_selected]+i][2])/255);
-petitpetitchiffre.Print(ol::ToString(gel_transimission[index_gel_type_selected][gel_position[index_gel_type_selected]+i]),xchroma+515,ychroma-138+(i*16));
+petitpetitchiffre.Print(ol::ToString(gel_transimission[index_gel_type_selected][gel_position[index_gel_type_selected]+i]),xchroma+515,ychroma-168+(i*16));
 
 CarreColor.Draw(TmpColor);
 CarreColor.DrawOutline(CouleurFond);
