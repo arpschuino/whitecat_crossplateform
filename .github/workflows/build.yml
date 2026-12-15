@@ -20,6 +20,7 @@ on:
     branches: ["ci-*"]       # branches d'essai de la compilation automatique
 
 env:
+  DEFAULT_LABEL: "0.9.2"   # version des paquets hors tag (branches ci-*)
   RUNTIME_TAG: v0.9.1      # release dont on reprend les fichiers d'exécution
   RUNTIME_NAME: Whitecat_Crossplatform_0.9.1_linux_x86_64
 
@@ -67,7 +68,8 @@ jobs:
       - name: Paquet
         run: |
           LABEL="${{ github.event.inputs.label }}"
-          [ -n "$LABEL" ] || LABEL="${GITHUB_REF_NAME#v}"
+          [ -n "$LABEL" ] || { [ "$GITHUB_REF_TYPE" = tag ] && LABEL="${GITHUB_REF_NAME#v}"; }
+          [ -n "$LABEL" ] || LABEL="$DEFAULT_LABEL"
           bash scripts/pack_linux.sh "Whitecat_${LABEL}_linux_${{ matrix.arch }}" "/tmp/rt/${RUNTIME_NAME}" "$LABEL"
           echo "PKG=Whitecat_${LABEL}_linux_${{ matrix.arch }}" >> "$GITHUB_ENV"
 
@@ -113,7 +115,8 @@ jobs:
         run: |
           set -o pipefail
           LABEL="${{ github.event.inputs.label }}"
-          [ -n "$LABEL" ] || LABEL="${GITHUB_REF_NAME#v}"
+          [ -n "$LABEL" ] || { [ "$GITHUB_REF_TYPE" = tag ] && LABEL="${GITHUB_REF_NAME#v}"; }
+          [ -n "$LABEL" ] || LABEL="$DEFAULT_LABEL"
           bash scripts/pack_mac.sh "Whitecat_${LABEL}_mac_${{ matrix.arch }}" "/tmp/rt/${RUNTIME_NAME}" "$LABEL" 2>&1 | tee pack.log
           echo "PKG=Whitecat_${LABEL}_mac_${{ matrix.arch }}" >> "$GITHUB_ENV"
           E=$(grep -A200 "== Contenu" pack.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
