@@ -68,7 +68,7 @@ jobs:
       - name: Paquet
         run: |
           LABEL="${{ github.event.inputs.label }}"
-          [ -n "$LABEL" ] || { [ "$GITHUB_REF_TYPE" = tag ] && LABEL="${GITHUB_REF_NAME#v}"; }
+          if [ -z "$LABEL" ] && [ "$GITHUB_REF_TYPE" = tag ]; then LABEL="${GITHUB_REF_NAME#v}"; fi
           [ -n "$LABEL" ] || LABEL="$DEFAULT_LABEL"
           bash scripts/pack_linux.sh "Whitecat_${LABEL}_linux_${{ matrix.arch }}" "/tmp/rt/${RUNTIME_NAME}" "$LABEL"
           echo "PKG=Whitecat_${LABEL}_linux_${{ matrix.arch }}" >> "$GITHUB_ENV"
@@ -115,7 +115,7 @@ jobs:
         run: |
           set -o pipefail
           LABEL="${{ github.event.inputs.label }}"
-          [ -n "$LABEL" ] || { [ "$GITHUB_REF_TYPE" = tag ] && LABEL="${GITHUB_REF_NAME#v}"; }
+          if [ -z "$LABEL" ] && [ "$GITHUB_REF_TYPE" = tag ]; then LABEL="${GITHUB_REF_NAME#v}"; fi
           [ -n "$LABEL" ] || LABEL="$DEFAULT_LABEL"
           bash scripts/pack_mac.sh "Whitecat_${LABEL}_mac_${{ matrix.arch }}" "/tmp/rt/${RUNTIME_NAME}" "$LABEL" 2>&1 | tee pack.log
           echo "PKG=Whitecat_${LABEL}_mac_${{ matrix.arch }}" >> "$GITHUB_ENV"
