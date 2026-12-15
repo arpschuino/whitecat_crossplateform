@@ -53,8 +53,8 @@ INCS    := -I$(SRC) \
             -I$(RTMIDI)
 
 ifeq ($(UNAME_S),Darwin)
-LDFLAGS := $(SDL2_LIBS) \
-            -L$(BREW)/lib \
+LDFLAGS := -L$(BREW)/lib \
+            -lSDL2 -lSDL2_ttf -lSDL2_image -lSDL2_mixer \
             -lpthread \
             $(shell pkg-config --libs libftdi1 2>/dev/null) \
             -lhpdf -lz \
