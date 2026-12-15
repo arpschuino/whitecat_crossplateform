@@ -102,6 +102,12 @@ static inline void wc_open_path(const char* path) {
 // ============================================================
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
+// Paquet .app : ".../WhiteCat.app/Contents/MacOS/exe" -> ".../WhiteCat.app"
+// (le dossier de WhiteCat est alors celui qui contient le .app : Fonts/, user/, saves/ à côté)
+static inline void wc_apple_bundle_trim(char* path) {
+    char* p = strstr(path, ".app/Contents/MacOS/");
+    if (p) p[4] = '\0';
+}
 #endif
 
 static inline void wc_get_exe_dir(char* out, int maxlen) {
@@ -113,6 +119,7 @@ static inline void wc_get_exe_dir(char* out, int maxlen) {
 #elif defined(__APPLE__)
     unsigned int sz = (unsigned int)maxlen;
     if (_NSGetExecutablePath(out, &sz) != 0) { out[0] = '.'; out[1] = '\0'; return; }
+    wc_apple_bundle_trim(out);
     for (int i = (int)strlen(out) - 1; i >= 0; i--) {
         if (out[i] == '/') { out[i] = '\0'; break; }
     }

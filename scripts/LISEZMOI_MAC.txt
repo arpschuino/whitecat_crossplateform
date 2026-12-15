@@ -1,0 +1,81 @@
+WhiteCat — macOS (Apple Silicon)
+=================================================
+
+Console d'éclairage scénique. Version macOS pour Mac Apple Silicon (M1, M2, M3, M4...).
+Stage lighting console. macOS build for Apple Silicon Macs (M1, M2, M3, M4...).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INSTALLATION
+-------------
+FR : 1. Décompresser le zip et placer le dossier où vous voulez (Documents,
+        Applications...). Gardez WhiteCat.app et les autres dossiers (Fonts,
+        user, saves...) ENSEMBLE : l'application cherche ses fichiers à côté d'elle.
+
+     2. L'application n'est pas signée par Apple. Une seule fois, ouvrir le
+        Terminal (Applications > Utilitaires > Terminal), taper :
+
+          xattr -cr
+
+        (avec un espace à la fin), puis glisser le dossier de WhiteCat dans la
+        fenêtre du Terminal, et appuyer sur Entrée.
+
+     3. Double-clic sur WhiteCat.app.
+
+        Si macOS dit encore que l'application ne peut pas être ouverte :
+        Réglages Système > Confidentialité et sécurité > en bas, « Ouvrir quand même ».
+
+EN : 1. Unzip and put the folder wherever you like (Documents, Applications...).
+        Keep WhiteCat.app and the other folders (Fonts, user, saves...)
+        TOGETHER: the application looks for its files next to itself.
+
+     2. The application is not signed by Apple. Once, open Terminal
+        (Applications > Utilities > Terminal), type:
+
+          xattr -cr
+
+        (with a trailing space), then drag the WhiteCat folder into the
+        Terminal window, and press Enter.
+
+     3. Double-click WhiteCat.app.
+
+        If macOS still says the application cannot be opened:
+        System Settings > Privacy & Security > at the bottom, "Open Anyway".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DMX
+----
+FR : - Art-Net (réseau) : fonctionne comme sous Windows et Linux.
+     - Interfaces USB (Enttec Pro, Open DMX) : expérimental sur Mac.
+     - MIDI : fonctionne (CoreMIDI).
+
+EN : - Art-Net (network): works as on Windows and Linux.
+     - USB interfaces (Enttec Pro, Open DMX): experimental on Mac.
+     - MIDI: works (CoreMIDI).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DOCUMENTATION
+--------------
+FR : dossier doc/ (introduction.html), ou en ligne :
+EN : doc/ folder (introduction.html), or online:
+https://arpschuino.github.io/whitecat_crossplateform/doc/introduction.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTES
+------
+FR : - Version de test : merci de signaler tout problème.
+     - Le suivi vidéo (OpenCV) est désactivé sur Mac.
+     - Mac Intel : non pris en charge.
+     - Projet : https://arpschuino.fr/telechargements.php#WCat
+     - Repris et modernisé par Jacques Bouault (arpschuino.fr), 2026.
+       Œuvre originale : Christoph Guillermet (2009-2016).
+
+EN : - Test version: please report any problem.
+     - Video tracking (OpenCV) is disabled on Mac.
+     - Intel Macs: not supported.
+     - Project: https://arpschuino.fr/telechargements.php#WCat
+     - Maintained and modernised by Jacques Bouault (arpschuino.fr), 2026.
+       Original work: Christoph Guillermet (2009-2016).

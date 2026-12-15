@@ -88,7 +88,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Bibliotheques (Homebrew)
-        run: brew install sdl2 sdl2_ttf sdl2_image sdl2_mixer libharu libftdi pkg-config
+        run: |
+          brew install sdl2 sdl2_ttf sdl2_image sdl2_mixer libharu libftdi pkg-config dylibbundler
+          brew info sdl2 | head -3
 
       - name: RtMidi
         run: |
@@ -101,9 +103,30 @@ jobs:
       - name: Compilation
         run: make -f Makefile.linux -j4 -k 2>&1 | tee build.log ; test ${PIPESTATUS[0]} -eq 0
 
+      - name: Fichiers d'execution (release ${{ env.RUNTIME_TAG }})
+        run: |
+          curl -fL -o /tmp/rt.tar.gz \
+            "https://github.com/${{ github.repository }}/releases/download/${RUNTIME_TAG}/${RUNTIME_NAME}.tar.gz"
+          mkdir -p /tmp/rt && tar xzf /tmp/rt.tar.gz -C /tmp/rt
+
+      - name: Paquet
+        run: |
+          set -o pipefail
+          LABEL="${{ github.event.inputs.label }}"
+          [ -n "$LABEL" ] || LABEL="${GITHUB_REF_NAME#v}"
+          bash scripts/pack_mac.sh "Whitecat_${LABEL}_mac_${{ matrix.arch }}" "/tmp/rt/${RUNTIME_NAME}" "$LABEL" 2>&1 | tee pack.log
+          echo "PKG=Whitecat_${LABEL}_mac_${{ matrix.arch }}" >> "$GITHUB_ENV"
+          E=$(grep -A200 "== Contenu" pack.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Paquet macOS::$E"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PKG }}
+          path: whitecatbuild/release/${{ env.PKG }}.zip
+
       - name: Erreurs de compilation
         if: failure()
         run: |
           # une annotation lisible sur la page du run (sans connexion)
-          E=$( (grep -E "error:" build.log | sort -u | head -30; echo ----; grep -A40 -E "Undefined symbols|ld: " build.log | head -80) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          E=$( (grep -E "error:" build.log | sort -u | head -30; echo ----; grep -A40 -E "Undefined symbols|ld: " build.log | head -80; echo ----; tail -40 pack.log 2>/dev/null) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Compilation macOS::$E"

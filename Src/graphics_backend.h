@@ -506,6 +506,7 @@ inline void get_executable_name(char *buf, int size) {
 #elif defined(__APPLE__)
     uint32_t sz = (uint32_t)size;
     if (_NSGetExecutablePath(buf, &sz) != 0) { buf[0] = '.'; buf[1] = '\0'; }
+    else wc_apple_bundle_trim(buf);
 #else
     ssize_t n = readlink("/proc/self/exe", buf, (size_t)(size - 1));
     if (n > 0) buf[n] = '\0'; else { buf[0] = '.'; buf[1] = '\0'; }
