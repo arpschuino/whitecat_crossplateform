@@ -1,190 +1,259 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>trichromie_eng</title>
-<meta name="generator" content="DokuWiki"/>
-<meta name="robots" content="index,follow"/>
-<meta name="date" content="2012-01-15T00:35:06+0100"/>
-<meta name="keywords" content="trichromie_eng"/>
-<link rel="search" type="application/opensearchdescription+xml" href="lib/exe/opensearch.html" title="White Cat lighting board"/>
-<link rel="start" href="trichromie_eng.html"/>
-<link rel="contents" href="trichromie_eng.html" title="Plan du site"/>
-<link rel="alternate" type="application/rss+xml" title="Derniers changements" />
-<link rel="alternate" type="application/rss+xml" title="Namespace actuel" />
-<link rel="alternate" type="text/html" title="HTML brut" href="trichromie_eng.html"/>
-<link rel="alternate" type="text/plain" title="Wiki balise" href="trichromie_eng.html"/>
-<link rel="canonical" href="http://www.le-chat-noir-numerique.fr/whitecat/dokuwiki/doku.php?id=trichromie_eng"/>
-<link rel="stylesheet" type="text/css" href="lib/exe/css.php.t.dokuwiki.css"/>
-<script type="text/javascript">/*<![CDATA[*/var NS='';var JSINFO = {"id":"trichromie_eng","namespace":""};
-/*!]]>*/</script>
-<script type="text/javascript" charset="utf-8" src="lib/exe/js.php.t.dokuwiki.js"></script>
+  <title>The Color window (formerly Trichromy) — WhiteCat</title>
+  <meta name="date" content="2026-12-15"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
+
+<div class="lang-switch"><a href="trichromie.html">🇫🇷 Français</a></div>
+
 <!-- TOC START -->
 <div id="dw__toc">
-<h3 class="toggle">Table des matières</h3>
+<h3 class="toggle">Table of contents</h3>
 <div>
-
 <ul class="toc">
-<li class="level1"><div class="li"><a href="#trichromy_quadrichromy_window">Trichromy / Quadrichromy window</a></div>
+<li class="level1"><div class="li"><a href="#color">The Color window</a></div>
 <ul class="toc">
-<li class="level2"><div class="li"><a href="#calling_trichromy_window">Calling Trichromy window</a></div></li>
+<li class="level2"><div class="li"><a href="#open">Opening the window</a></div></li>
+<li class="level2"><div class="li"><a href="#overview">Overview</a></div></li>
+<li class="level2"><div class="li"><a href="#wheel">The wheel and the triangle</a></div></li>
+<li class="level2"><div class="li"><a href="#devices">DEVICES tab: coloring moving lights</a></div></li>
+<li class="level2"><div class="li"><a href="#docks">DOCKS tab: trichromy and quadrichromy on dimmers</a></div></li>
+<li class="level2"><div class="li"><a href="#gels">The gel list</a></div></li>
+<li class="level2"><div class="li"><a href="#midi">MIDI assignment and MIDI loop back</a></div></li>
+<li class="level2"><div class="li"><a href="#outside">Seeing the color outside the window</a></div></li>
 </ul>
 </li>
-<li class="level1"><div class="li"><a href="#how_to_use_the_trichromy_windowstep_by_step">How to use the Trichromy window: Step by step</a></div>
-<ul class="toc">
-<li class="clear">
-<ul class="toc">
-<li class="level3"><div class="li"><a href="#assignment_of_a_color-preset_to_a_fader">Assignment of a color-preset to a Fader</a></div></li>
-<li class="level3"><div class="li"><a href="#assignment_of_channels_to_a_color-preset">Assignment of channels to a color-preset</a></div></li>
-<li class="level3"><div class="li"><a href="#using_hue_ring_and_sat_val_triangle">Using Hue ring and Sat/Val triangle</a></div></li>
-<li class="level3"><div class="li"><a href="#midi_assignment_and_midi_loop_back">Midi assignment and midi loop back</a></div></li>
-<li class="level3"><div class="li"><a href="#visualization_of_the_color_independent_of_the_trichromy_window">Visualization of the color independent of the Trichromy window</a></div></li>
-</ul></li>
-</ul></li>
 </ul>
 </div>
 </div>
 <!-- TOC END -->
 
-<h1 class="sectionedit1"><a name="trichromy_quadrichromy_window" id="trichromy_quadrichromy_window">Trichromy / Quadrichromy window</a></h1>
+<h1><a name="color" id="color">The Color window</a> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span></h1>
 
 <p class="level1">
-This window enables you to work with additive color mixing on various channels:
+The <strong>Color</strong> window (called <strong>Trichromy</strong> up to version 0.9) lets you pick a color with a hue wheel, a saturation / brightness triangle, or from a list of commercial gels. The color can be sent:
 </p>
-<ul class="level1">
-<li class="level1"><div class="li"> in trichromy, using channels for Red, Green, Blue</div>
+<ul class="level2">
+<li class="level1"><div class="li"> to <strong>moving lights / devices</strong> (RGB LEDs, subtractive CMY mixing…): <strong>DEVICES</strong> tab <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>;</div>
 </li>
-<li class="level1"><div class="li"> in quadrichromy, adding a channel for Yellow</div>
+<li class="level1"><div class="li"> to <strong>dimmer channels</strong> fitted with red, green, blue (and yellow) gels: <strong>DOCKS</strong> tab, the historical behavior of the Trichromy window.</div>
 </li>
 </ul>
 
-<p class="level1">
-This module is based on red LEE 106, green LEE 124, blue LEE 119, and yellow LEE 102.
-In terms of number of spotlights, you&#039;ll need twice as many blue because transmission is so low.
-</p>
 
-<p class="level1">
-<img src="trichro.jpeg" class="media" title="trichro.jpg" alt="trichro.jpg" />
-</p>
-
-<p class="level1">
-The Trichromy window is composed as follows (from top to bottom):
-</p>
-<ol class="level1">
-<li class="level1"><div class="li"> a mode selector switching between trichromy/quadrichromy</div>
+<h2><a name="open" id="open">Opening the window</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> in the <strong>MENUS</strong> window, click <strong>[Color]</strong>;</div>
 </li>
-<li class="level1"><div class="li"> a hue ring</div>
-</li>
-<li class="level1"><div class="li"> a triangle for saturation and value of the color (sat/val triangle)</div>
-</li>
-<li class="level1"><div class="li"> 4 docks in which will be stored the channels dedicated to the colors (R G B Y). Levels outputted from the sat/val triangle are shown there.</div>
-</li>
-<li class="level1"><div class="li"> 8 color-presets, enabling you to have 8 trichromy systems working simultaneously. In each of those 8 presets is printed the number of the fader and the dock to which they are assigned.</div>
-</li>
-<li class="level1"><div class="li"> an affectation button to assign the output of a color preset to a dock</div>
-</li>
-</ol>
-<!-- EDIT1 SECTION "Trichromy / Quadrichromy window" [1-1056] -->
-<h2 class="sectionedit2"><a name="calling_trichromy_window" id="calling_trichromy_window">Calling Trichromy window</a></h2>
-
-<p class="level2">
-Click [Trichro] or press [F7]
-</p>
-
-<p class="level2">
-<img src="click_trichro.jpeg" class="media" title="click_trichro.jpg" alt="click_trichro.jpg" />
-</p>
-<!-- EDIT2 SECTION "Calling Trichromy window" [1057-1147] -->
-<h1 class="sectionedit3"><a name="how_to_use_the_trichromy_windowstep_by_step" id="how_to_use_the_trichromy_windowstep_by_step">How to use the Trichromy window: Step by step</a></h1>
-<!-- EDIT3 SECTION "How to use the Trichromy window: Step by step" [1148-1208] -->
-<h3 class="sectionedit4"><a name="assignment_of_a_color-preset_to_a_fader" id="assignment_of_a_color-preset_to_a_fader">Assignment of a color-preset to a Fader</a></h3>
-<ol class="level3">
-<li class="level1"><div class="li"> <strong>select first the color-preset you wish to work with</strong> </div>
-</li>
-<li class="level1"><div class="li"> click the mode in which this preset should work (RGB or RGBY) [TRICHROMY]</div>
-</li>
-<li class="level1"><div class="li"> click [AFFECT TO DOCK]</div>
-</li>
-<li class="level1"><div class="li"> <strong>click dock oval to assign this color-preset to it</strong>.</div>
-</li>
-</ol>
-
-<p class="level3">
-! Be aware that a dock that contains a color-preset is unlinked ( a clear or something else is recorded in place of ) it will appear in flashing color.
-</p>
-<!-- EDIT4 SECTION "Assignment of a color-preset to a Fader" [1209-1637] -->
-<h3 class="sectionedit5"><a name="assignment_of_channels_to_a_color-preset" id="assignment_of_channels_to_a_color-preset">Assignment of channels to a color-preset</a></h3>
-<ul class="level3">
-<li class="level1"><div class="li"> <strong>select channels to assign as Red</strong></div>
-</li>
-<li class="level1"><div class="li"> click [STORE] or press [F1]</div>
-</li>
-<li class="level1"><div class="li"> click the RED button to assign them</div>
-</li>
-<li class="level1"><div class="li"> confirm</div>
+<li class="level1"><div class="li"> or press <strong>[F7]</strong>.</div>
 </li>
 </ul>
 
-<p class="level3">
-Repeat these operations for Green and Blue .
+
+<h2><a name="overview" id="overview">Overview</a></h2>
+<p>
+<a href="color_devices.png" class="media" title="color_devices.png"><img src="color_devices.png" class="mediacenter" title="Color window, DEVICES tab" alt="Color window, DEVICES tab" /></a>
+</p>
+<p class="level2">
+From top to bottom, the window contains:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> two <strong>tabs</strong>, <strong>DOCKS</strong> and <strong>DEVICES</strong>, which choose where the color is sent <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>. The choice is saved with the show;</div>
+</li>
+<li class="level1"><div class="li"> in DOCKS, the <strong>TRICHROMY / QUADRICHROMY</strong> selector; in DEVICES, the number of selected color devices;</div>
+</li>
+<li class="level1"><div class="li"> the <strong>[GEL LIST]</strong> button, which shows or hides the gel list on the right;</div>
+</li>
+<li class="level1"><div class="li"> the <strong>hue wheel</strong> and, in its center, the saturation / brightness <strong>triangle</strong>;</div>
+</li>
+<li class="level1"><div class="li"> the <strong>R</strong>, <strong>G</strong>, <strong>B</strong> (and <strong>Y</strong> in quadrichromy) values of the chosen color, in % or DMX (0-255) depending on the channel display mode;</div>
+</li>
+<li class="level1"><div class="li"> in DOCKS only: the 8 <strong>color presets</strong> and the <strong>[PASTE ON THE FLY]</strong> and <strong>[AFFECT TO DOCK]</strong> buttons.</div>
+</li>
+</ul>
+
+
+<h2><a name="wheel" id="wheel">The wheel and the triangle</a></h2>
+<p class="level2">
+The <strong>wheel</strong> picks the <strong>hue</strong>. The <strong>triangle</strong> derives every shade from it: its colored corner gives the pure hue, the white corner white, the black corner black. In between you get pastels (towards white) and dark colors (towards black). The color sent is the one under the small circle in the triangle.
+</p>
+<p class="level2">
+The path is therefore: <strong>HUE → SATURATION / BRIGHTNESS → FIXTURES</strong>. This makes pastel shades very easy to work with.
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> click or drag on the wheel to change the hue; click or drag in the triangle to change the shade;</div>
+</li>
+<li class="level1"><div class="li"> the area where the click starts keeps control until release: dragging from the triangle onto the wheel (or the opposite) only affects the starting area <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>;</div>
+</li>
+<li class="level1"><div class="li"> if the triangle circle sits on the white (or black) corner, turning the wheel changes nothing: move the circle inside the triangle first;</div>
+</li>
+<li class="level1"><div class="li"> the wheel and the triangle move by themselves to the <strong>gel</strong> you click and, in DEVICES, to the color of the <strong>selected device</strong> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>.</div>
+</li>
+</ul>
+
+
+<h2><a name="devices" id="devices">DEVICES tab: coloring moving lights</a> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span></h2>
+<ol>
+<li class="level1"><div class="li"> select the channels of the fixtures (see <a href="espace_circuits_patch_devices_eng.html" class="wikilink1">Patching moving fixtures (devices)</a>);</div>
+</li>
+<li class="level1"><div class="li"> open the Color window and click the <strong>[DEVICES]</strong> tab: the top of the window shows the number of selected color devices;</div>
+</li>
+<li class="level1"><div class="li"> pick a color with the wheel and the triangle, or click a gel: the color is sent <strong>immediately</strong> to the selected fixtures.</div>
+</li>
+</ol>
+<p class="level2">
+The color is translated according to the way each fixture mixes color:
+</p>
+<div class="table"><table class="inline">
+	<tr class="row0">
+		<th class="col0">Fixture parameters</th><th class="col1">Value sent</th>
+	</tr>
+	<tr class="row1">
+		<td class="col0">Red, green, blue (RGB LEDs: ColorAdd_R / G / B)</td><td class="col1">the color as is</td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">Cyan, magenta, yellow (subtractive mixing: ColorSub_C / M / Y)</td><td class="col1">the converted color: C = 255 − R, M = 255 − G, Y = 255 − B</td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">Other emitters (white, amber, UV…: ColorAdd_W, _A…)</td><td class="col1">set to 0, so the hue is not washed out</td>
+	</tr>
+</table></div>
+<p class="level2">
+<strong>Not</strong> touched: intensity, color wheel, color temperature correction (CTO…) and color macros. Set them in <a href="control_fixtures_eng.html" class="wikilink1">Control Fixtures</a>.
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> the color is applied <strong>as if you turned the R, G, B encoders</strong> of Control Fixtures, which follow live;</div>
+</li>
+<li class="level1"><div class="li"> conversely, when a fixture's color is set elsewhere (Control Fixtures, memory recall…), the wheel and the triangle show the color of the selected fixture (the last one clicked, otherwise the first of the selection), without sending anything back;</div>
+</li>
+<li class="level1"><div class="li"> in <strong>Blind</strong>, the color goes into the memory being prepared, not on stage (see <a href="sequentiel_eng.html#blind_mode" class="wikilink1">Blind mode</a>);</div>
+</li>
+<li class="level1"><div class="li"> a <strong>frozen</strong> parameter (F button in Control Fixtures) does not move;</div>
+</li>
+<li class="level1"><div class="li"> the color is recorded in memories like any fixture setting.</div>
+</li>
+</ul>
+
+
+<h2><a name="docks" id="docks">DOCKS tab: trichromy and quadrichromy on dimmers</a></h2>
+<p>
+<a href="color_docks.png" class="media" title="color_docks.png"><img src="color_docks.png" class="mediacenter" title="Color window, DOCKS tab" alt="Color window, DOCKS tab" /></a>
+</p>
+<p class="level2">
+The DOCKS tab builds additive color mixing from dimmer channels fitted with gels:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> in <strong>trichromy</strong>, using red, green and blue channels;</div>
+</li>
+<li class="level1"><div class="li"> in <strong>quadrichromy</strong>, adding a yellow component (the <strong>Y</strong> box only appears in this mode).</div>
+</li>
+</ul>
+<p class="level2">
+This module is based on red LEE 106, green LEE 124, blue LEE 119 and yellow LEE 102. In terms of number of fixtures, you will need twice as many blue, because its transmission is low.
+</p>
+<p class="level2">
+The <strong>8 color presets</strong> let you work on 8 trichromies in parallel. Each preset shows the number of the fader and dock it is assigned to.
 </p>
 
-<p class="level3">
-! Use [MODIFY] to add or remove a channel from a color assignment: if the channel selected is already assigned inside, it will be removed.  If it is not present, it will be added.
-</p>
-<!-- EDIT5 SECTION "Assignment of channels to a color-preset" [1638-2041] -->
-<h3 class="sectionedit6"><a name="using_hue_ring_and_sat_val_triangle" id="using_hue_ring_and_sat_val_triangle">Using Hue ring and Sat/Val triangle</a></h3>
-
-<p class="level3">
-Moving around the hue wheel, you change the color inside the val/sat triangle.
-</p>
-
-<p class="level3">
-RGBY levels are taken from the sat/val triangle and sent to the chosen color-preset. 
-</p>
-
-<p class="level3">
-The logical progression of this module is HUE TINT → SATURATION/VALUE → SPOTLIGHTS.
+<h3><a name="preset_fader" id="preset_fader">Assigning a color preset to a fader</a></h3>
+<ol>
+<li class="level1"><div class="li"> select the preset to work on;</div>
+</li>
+<li class="level1"><div class="li"> choose its mode: <strong>[TRICHROMY]</strong> or <strong>[QUADRICHROMY]</strong>;</div>
+</li>
+<li class="level1"><div class="li"> click <strong>[AFFECT TO DOCK]</strong>;</div>
+</li>
+<li class="level1"><div class="li"> click the fader dock to assign this preset to.</div>
+</li>
+</ol>
+<p class="level2">
+Note: when a dock holding a color from the Color window is cleared, the assignment pins blink.
 </p>
 
-<p class="level3">
-You can, through using the sat/val triangle, work in deep tints, as well as pastels very easily.
+<h3><a name="channels_preset" id="channels_preset">Assigning channels to a color preset</a></h3>
+<ol>
+<li class="level1"><div class="li"> select the red channel(s);</div>
+</li>
+<li class="level1"><div class="li"> click <strong>[STORE]</strong> or press <strong>[F1]</strong>;</div>
+</li>
+<li class="level1"><div class="li"> click the red box (R);</div>
+</li>
+<li class="level1"><div class="li"> repeat for the green (G box), blue (B box) and, in quadrichromy, yellow (Y box) channels.</div>
+</li>
+</ol>
+<p class="level2">
+<strong>[MODIFY]</strong> can be used to change the channels of a preset.
 </p>
-<!-- EDIT6 SECTION "Using Hue ring and Sat/Val triangle" [2042-2440] -->
-<h3 class="sectionedit7"><a name="midi_assignment_and_midi_loop_back" id="midi_assignment_and_midi_loop_back">Midi assignment and midi loop back</a></h3>
 
-<p class="level3">
-The Hue wheel is assignable in midi.
+<h3><a name="on_the_fly" id="on_the_fly">Paste on the fly</a></h3>
+<p class="level2">
+You can directly give a selection of channels the level of one of the color components (red, green, blue or yellow):
+</p>
+<ol>
+<li class="level1"><div class="li"> turn on <strong>[PASTE ON THE FLY]</strong>;</div>
+</li>
+<li class="level1"><div class="li"> select channels;</div>
+</li>
+<li class="level1"><div class="li"> click the box of the component to use (R, G, B or Y).</div>
+</li>
+</ol>
+
+
+<h2><a name="gels" id="gels">The gel list</a></h2>
+<p class="level2">
+The <strong>[GEL LIST]</strong> button shows, to the right of the wheel, the gels of four manufacturers, with their reference, name, RGB color and transmission. Clicking a line (or its color square) sends that color, like the wheel and the triangle.
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> the first button picks the manufacturer: <strong>LEE</strong>, <strong>ROSCO</strong>, <strong>GAMCOLOR</strong> or <strong>APOLLO</strong>;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[NUMERIC]</strong> / <strong>[DESIGNER]</strong>: sorted by reference or by name;</div>
+</li>
+<li class="level1"><div class="li"> to jump to a reference: type it on the keyboard, then click the box next to [NUMERIC];</div>
+</li>
+<li class="level1"><div class="li"> <strong>[Trans.]</strong>: the color takes the gel's transmission into account (a dark gel gives a less bright color);</div>
+</li>
+<li class="level1"><div class="li"> the list scrolls with its <strong>scrollbar</strong> or the mouse wheel <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>.</div>
+</li>
+</ul>
+<p class="level2">
+See also the <a href="trichromie_correspondances_eng.html" class="wikilink1">trichromatic color matches</a>.
 </p>
 
-<p class="level3">
-Click the circle to enable midi-out of its value to be sent to a midi device (rotary knob).
-</p>
 
-<p class="level3">
+<h2><a name="midi" id="midi">MIDI assignment and MIDI loop back</a></h2>
+<p>
 <img src="trichro_midi.jpeg" class="media" alt="" />
 </p>
-
-<p class="level3">
-For more information about midi and how to assign, see <a href="configuration_affectation_midi_eng.html" class="wikilink1" title="Configuration Affectation Midi_eng"> Midi Configuration and Midi Assignment</a>
+<p class="level2">
+The color wheel can be assigned to MIDI. Clicking the small circle sends the wheel value back out over MIDI.
 </p>
-<!-- EDIT7 SECTION "Midi assignment and midi loop back" [2441-2776] -->
-<h3 class="sectionedit8"><a name="visualization_of_the_color_independent_of_the_trichromy_window" id="visualization_of_the_color_independent_of_the_trichromy_window">Visualization of the color independent of the Trichromy window</a></h3>
-
-<p class="level3">
-In the text feedback section of the screen (line 1) there are two rectangles that display the color of the active dock and the saturation and intensity of the active dock.  
+<p class="level2">
+The assignment is done from the Faders page of the MIDI configuration. See <a href="configuration_affectation_midi_eng.html" class="wikilink1">MIDI configuration and assignments</a>.
 </p>
 
-<p class="level3">
-Also, the dock number of the active dock is displayed.
-</p>
 
-<p class="level3">
+<h2><a name="outside" id="outside">Seeing the color outside the window</a></h2>
+<p class="level2">
+Even when the Color window is closed, the MIDI controlling it stays active. Its effect is shown in the info area:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> the hue of the active color preset;</div>
+</li>
+<li class="level1"><div class="li"> the saturation and intensity of the active color preset.</div>
+</li>
+</ul>
+<p class="level2">
+The number of the selected color preset is shown.
+</p>
+<p>
 <img src="retour_infos_822.png" class="media" alt="" />
 </p>
-<!-- EDIT8 SECTION "Visualization of the color independent of the Trichromy window" [2777-] --></div>
+
+</div>
 </body>
 </html>

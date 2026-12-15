@@ -2,240 +2,258 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>trichromie</title>
-<meta name="generator" content="DokuWiki"/>
-<meta name="robots" content="index,follow"/>
-<meta name="date" content="2012-07-15T21:57:43+0200"/>
-<meta name="keywords" content="trichromie"/>
-<link rel="search" type="application/opensearchdescription+xml" href="lib/exe/opensearch.html" title="White Cat lighting board"/>
-<link rel="start" href="trichromie.html"/>
-<link rel="contents" href="trichromie.html" title="Plan du site"/>
-<link rel="alternate" type="application/rss+xml" title="Derniers changements" />
-<link rel="alternate" type="application/rss+xml" title="Namespace actuel" />
-<link rel="alternate" type="text/html" title="HTML brut" href="trichromie.html"/>
-<link rel="alternate" type="text/plain" title="Wiki balise" href="trichromie.html"/>
-<link rel="canonical" href="http://www.le-chat-noir-numerique.fr/whitecat/dokuwiki/doku.php?id=trichromie"/>
-<link rel="stylesheet" type="text/css" href="lib/exe/css.php.t.dokuwiki.css"/>
-<script type="text/javascript">/*<![CDATA[*/var NS='';var JSINFO = {"id":"trichromie","namespace":""};
-/*!]]>*/</script>
-<script type="text/javascript" charset="utf-8" src="lib/exe/js.php.t.dokuwiki.js"></script>
+  <title>La fenêtre Color (anciennement Trichromy) — WhiteCat</title>
+  <meta name="date" content="2026-12-15"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
+
+<div class="lang-switch"><a href="trichromie_eng.html">🇬🇧 English</a></div>
+
 <!-- TOC START -->
 <div id="dw__toc">
 <h3 class="toggle">Table des matières</h3>
 <div>
-
 <ul class="toc">
-<li class="level1"><div class="li"><a href="#la_fenetre_trichromie_quadrichromie">La fenêtre Trichromie / Quadrichromie</a></div>
+<li class="level1"><div class="li"><a href="#color">La fenêtre Color</a></div>
 <ul class="toc">
-<li class="clear">
-<ul class="toc">
-<li class="clear">
-<ul class="toc">
-<li class="level4"><div class="li"><a href="#appeler_la_fenetre_trichromie">Appeler la fenêtre Trichromie</a></div></li>
-<li class="level4"><div class="li"><a href="#presentation">Présentation</a></div></li>
+<li class="level2"><div class="li"><a href="#ouvrir">Ouvrir la fenêtre</a></div></li>
+<li class="level2"><div class="li"><a href="#presentation">Présentation</a></div></li>
+<li class="level2"><div class="li"><a href="#roue">La roue et le triangle</a></div></li>
+<li class="level2"><div class="li"><a href="#devices">Onglet DEVICES : colorer des appareils asservis</a></div></li>
+<li class="level2"><div class="li"><a href="#docks">Onglet DOCKS : trichromie et quadrichromie sur gradateurs</a></div></li>
+<li class="level2"><div class="li"><a href="#gelatines">La liste des gélatines</a></div></li>
+<li class="level2"><div class="li"><a href="#midi">Affectation MIDI et renvoi MIDI</a></div></li>
+<li class="level2"><div class="li"><a href="#hors_fenetre">Visualisation de la couleur hors de la fenêtre</a></div></li>
 </ul>
 </li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="level1"><div class="li"><a href="#mise_en_oeuvre_d_une_trichromie_pas-a-pas">Mise en oeuvre d&#039;une trichromie, pas-à-pas</a></div>
-<ul class="toc">
-<li class="clear">
-<ul class="toc">
-<li class="level3"><div class="li"><a href="#affectation_d_un_color-preset_a_un_fader">Affectation d&#039;un color-preset à un Fader</a></div></li>
-<li class="level3"><div class="li"><a href="#affectation_de_circuits_a_un_color-preset">Affectation de circuits à un color-preset</a></div></li>
-<li class="level3"><div class="li"><a href="#utilisation_de_la_roue_de_couleur_et_du_triangle_de_saturation">Utilisation de la roue de couleur et du triangle de saturation</a></div></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="level1"><div class="li"><a href="#affectation_a_la_volee">Affectation à la volée</a></div></li>
-<li class="level1"><div class="li"><a href="#affectation_midi_et_renvoi_midi">Affectation Midi et renvoi midi</a></div>
-<ul class="toc">
-<li class="level2"><div class="li"><a href="#visualisation_de_la_couleur_hors_fenetre_trichromie">Visualisation de la couleur hors fenêtre trichromie</a></div></li>
-</ul></li>
 </ul>
 </div>
 </div>
 <!-- TOC END -->
 
-<h1 class="sectionedit1"><a name="la_fenetre_trichromie_quadrichromie" id="la_fenetre_trichromie_quadrichromie">La fenêtre Trichromie / Quadrichromie</a></h1>
-<!-- EDIT1 SECTION "La fenêtre Trichromie / Quadrichromie" [1-54] -->
-<h4 class="sectionedit2"><a name="appeler_la_fenetre_trichromie" id="appeler_la_fenetre_trichromie">Appeler la fenêtre Trichromie</a></h4>
-<ul class="level4">
-<li class="level1"><div class="li"> Clicker [Trichro] ou taper [F7]</div>
-</li>
-</ul>
-
-<p class="level4">
-<img src="click_trichro.jpeg" class="media" title="click_trichro.jpg" alt="click_trichro.jpg" />
-</p>
-<!-- EDIT2 SECTION "Appeler la fenêtre Trichromie" [55-152] -->
-<h4 class="sectionedit3"><a name="presentation" id="presentation">Présentation</a></h4>
-
-<p class="level4">
-Cette fenêtre permet de gérer des circuits pour composer un éclairage additif à partir de plusieurs sources:
-</p>
-<ul class="level4">
-<li class="level1"><div class="li"> soit sur une trichromie, à partir de circuits Rouge, Verts, Bleus</div>
-</li>
-<li class="level1"><div class="li"> soit sur une quadrichromie, en rajoutant une composante Jaune</div>
-</li>
-</ul>
-
-<p class="level4">
-Ce module est basé sur un rouge en LEE 106, un vert en LEE 124, un bleu en LEE 119, et un jaune en LEE 102.
-En termes de nombres d&#039;appareils, le bleu comportera deux projecteurs au lieu d&#039;un.
-</p>
-
-<p class="level4">
-<img src="trichro.jpeg" class="media" title="trichro.jpg" alt="trichro.jpg" />
-</p>
-
-<p class="level4">
-La fenêtre trichromie est composée:
-</p>
-<ol class="level4">
-<li class="level1"><div class="li"> d&#039;un sélecteur de mode ( trichromie / quadrichromie)</div>
-</li>
-<li class="level1"><div class="li"> d&#039;une bague de couleur</div>
-</li>
-<li class="level1"><div class="li"> d&#039;un triangle permettant de travailler la saturation et l&#039;intensité de la couleur</div>
-</li>
-<li class="level1"><div class="li"> des 4 docks permettant d&#039;affecter aux dock-colors les circuits rouges, verts, bleus, et jaunes. Les niveaux issus du triangle s&#039;affichent.</div>
-</li>
-<li class="level1"><div class="li"> de 8 presets, qui permettent de travailler 8 trichros en parallèle. Dans ces 8 presets est affiché le numéro du fader, et le dock auquel ce preset est affecté</div>
-</li>
-<li class="level1"><div class="li"> de 2 boutons d&#039;affectation, l&#039;un pour les circuits à la volée, l&#039;autre popur attribuer au dock d&#039;un fader le preset sélectionné</div>
-</li>
-</ol>
-<!-- EDIT3 SECTION "Présentation" [153-1294] -->
-<h1 class="sectionedit4"><a name="mise_en_oeuvre_d_une_trichromie_pas-a-pas" id="mise_en_oeuvre_d_une_trichromie_pas-a-pas">Mise en oeuvre d&#039;une trichromie, pas-à-pas</a></h1>
-<!-- EDIT4 SECTION "Mise en oeuvre d'une trichromie, pas-à-pas" [1295-1352] -->
-<h3 class="sectionedit5"><a name="affectation_d_un_color-preset_a_un_fader" id="affectation_d_un_color-preset_a_un_fader">Affectation d&#039;un color-preset à un Fader</a></h3>
-<ol class="level3">
-<li class="level1"><div class="li"> <strong>sélectionner le preset sur lequel travailler </strong> </div>
-</li>
-<li class="level1"><div class="li"> clicker le mode dans lequel ce preset doit être: [TRICHROMIE]</div>
-</li>
-<li class="level1"><div class="li"> clicker [AFFECT TO DOCK]</div>
-</li>
-<li class="level1"><div class="li"> <strong>clicker le dock d&#039;un Fader auquel attribuer ce preset</strong>.</div>
-</li>
-</ol>
-<pre class="code">Attention: lorsqu&#039;un dock contenant une couleur issue de la trichromie est effacé, les pins d&#039;affectation clignotent.</pre>
-<!-- EDIT5 SECTION "Affectation d'un color-preset à un Fader" [1353-1742] -->
-<h3 class="sectionedit6"><a name="affectation_de_circuits_a_un_color-preset" id="affectation_de_circuits_a_un_color-preset">Affectation de circuits à un color-preset</a></h3>
-<ol class="level3">
-<li class="level1"><div class="li"> <strong>sélectionner le ou les circuits à stocker comme étant les rouges</strong></div>
-</li>
-<li class="level1"><div class="li"> clicker [STORE] ou [F1]</div>
-</li>
-<li class="level1"><div class="li"> clicker la couleur de contrôle rouge</div>
-</li>
-<li class="level1"><div class="li"> <strong>sélectionner le ou les circuits à stocker comme étant les bleus</strong></div>
-</li>
-<li class="level1"><div class="li"> clicker [STORE] ou [F1]</div>
-</li>
-<li class="level1"><div class="li"> clicker la couleur de contrôle bleue</div>
-</li>
-<li class="level1"><div class="li"> <strong>sélectionner le ou les circuits à stocker comme étant les verts</strong></div>
-</li>
-<li class="level1"><div class="li"> clicker [STORE] ou [F1]</div>
-</li>
-<li class="level1"><div class="li"> clicker la couleur de contrôle verte</div>
-</li>
-</ol>
-
-<p class="level3">
-! [MODIFY] peut être utilisé pour modifier les couleurs d&#039;un preset.
-</p>
-<!-- EDIT6 SECTION "Affectation de circuits à un color-preset" [1743-2304] -->
-<h3 class="sectionedit7"><a name="utilisation_de_la_roue_de_couleur_et_du_triangle_de_saturation" id="utilisation_de_la_roue_de_couleur_et_du_triangle_de_saturation">Utilisation de la roue de couleur et du triangle de saturation</a></h3>
-
-<p class="level3">
-En bougeant la bague de chrominance, on varie couleur envoyée dans le triangle de saturation.
-</p>
-
-<p class="level3">
-Les niveaux RVBJ sont pris dans le triangle de saturation et envoyés au dock-color choisi.
-</p>
-
-<p class="level3">
-Le trajet est donc COULEUR → SATURATION → PROJECTEURS.
-</p>
-
-<p class="level3">
-En agissant ainsi, on se permet de travailler dans des teintes pastelles très simplement.
-</p>
-<!-- EDIT7 SECTION "Utilisation de la roue de couleur et du triangle de saturation" [2305-2717] -->
-<h1 class="sectionedit8"><a name="affectation_a_la_volee" id="affectation_a_la_volee">Affectation à la volée</a></h1>
+<h1><a name="color" id="color">La fenêtre Color</a> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span></h1>
 
 <p class="level1">
-Il est possible d&#039;affecter à une sélection de circuits dans le séquenciel les valeurs issus d&#039;un canal de la trichromie.
-</p>
-
-<p class="level1">
-La sélection se verra affectée le niveau issus du Rouge, ou du Bleu, ou du Vert, ou du Jaune.
-</p>
-<ul class="level1">
-<li class="level1"><div class="li"> Enclencher le mode [Paste on the Fly ]</div>
-</li>
-<li class="level1"><div class="li"> Sélectionner des circuits</div>
-</li>
-<li class="level1"><div class="li"> Clicker la pastille de la couleur à récupérer</div>
-</li>
-</ul>
-<!-- EDIT8 SECTION "Affectation à la volée" [2718-3105] -->
-<h1 class="sectionedit9"><a name="affectation_midi_et_renvoi_midi" id="affectation_midi_et_renvoi_midi">Affectation Midi et renvoi midi</a></h1>
-
-<p class="level1">
-La roue de couleur est affectable en midi.
-</p>
-
-<p class="level1">
-Clicker la pastille permet de renvoyer la valeur midi affectée à cette bague.
-</p>
-
-<p class="level1">
-<img src="trichro_midi.jpeg" class="media" alt="" />
-</p>
-
-<p class="level1">
-<strong>Cette affectation se fait:</strong>
-</p>
-<ul class="level1">
-<li class="level1"><div class="li"> depuis la page Faders de la configuration Midi. Voir <a href="configuration_affectation_midi.html" class="wikilink1" title="Configuration Affectation Midi">Configuration Midi et Affectations Midi</a></div>
-</li>
-</ul>
-<!-- EDIT9 SECTION "Affectation Midi et renvoi midi" [3106-3465] -->
-<h2 class="sectionedit10"><a name="visualisation_de_la_couleur_hors_fenetre_trichromie" id="visualisation_de_la_couleur_hors_fenetre_trichromie">Visualisation de la couleur hors fenêtre trichromie</a></h2>
-
-<p class="level2">
-Même lorsque la fenêtre de la roue de couleur est fermée, le midi la manipulant est effectif.
-</p>
-
-<p class="level2">
-C&#039;est ce retour qui s&#039;affiche dans le retour d&#039;infos:
+La fenêtre <strong>Color</strong> (appelée <strong>Trichromy</strong> jusqu'à la version 0.9) sert à choisir une couleur avec une roue de teintes, un triangle de saturation et de luminosité, ou dans une liste de gélatines du commerce. Cette couleur peut être envoyée :
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> la teinte du color-dock actif</div>
+<li class="level1"><div class="li"> à des <strong>appareils asservis</strong> (LED RGB, trichromie soustractive CMY…) : onglet <strong>DEVICES</strong> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> ;</div>
 </li>
-<li class="level1"><div class="li"> la saturation et intensité du dock-color actif sélectionné.</div>
+<li class="level1"><div class="li"> à des <strong>circuits gradateurs</strong> équipés de gélatines rouge, verte, bleue (et jaune) : onglet <strong>DOCKS</strong>, le fonctionnement historique de la fenêtre Trichromy.</div>
 </li>
 </ul>
 
+
+<h2><a name="ouvrir" id="ouvrir">Ouvrir la fenêtre</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> dans la fenêtre <strong>MENUS</strong>, cliquer <strong>[Color]</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> ou taper <strong>[F7]</strong>.</div>
+</li>
+</ul>
+
+
+<h2><a name="presentation" id="presentation">Présentation</a></h2>
+<p>
+<a href="color_devices.png" class="media" title="color_devices.png"><img src="color_devices.png" class="mediacenter" title="Fenêtre Color, onglet DEVICES" alt="Fenêtre Color, onglet DEVICES" /></a>
+</p>
 <p class="level2">
-Le numéro du dock color sélectionné est affiché.
+De haut en bas, la fenêtre comporte :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> deux <strong>onglets</strong>, <strong>DOCKS</strong> et <strong>DEVICES</strong>, qui choisissent à quoi la couleur est envoyée <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>. Le choix est enregistré avec le spectacle ;</div>
+</li>
+<li class="level1"><div class="li"> en DOCKS, le sélecteur <strong>TRICHROMY / QUADRICHROMY</strong> ; en DEVICES, le nombre d'appareils couleur sélectionnés ;</div>
+</li>
+<li class="level1"><div class="li"> le bouton <strong>[GEL LIST]</strong>, qui affiche ou masque la liste des gélatines, à droite ;</div>
+</li>
+<li class="level1"><div class="li"> la <strong>roue de teintes</strong> et, en son centre, le <strong>triangle</strong> de saturation et de luminosité ;</div>
+</li>
+<li class="level1"><div class="li"> les valeurs <strong>R</strong>, <strong>V</strong>, <strong>B</strong> (et <strong>J</strong> en quadrichromie) de la couleur choisie, en % ou en DMX (0-255) selon le mode d'affichage des circuits ;</div>
+</li>
+<li class="level1"><div class="li"> en DOCKS seulement : les 8 <strong>color presets</strong> et les boutons <strong>[PASTE ON THE FLY]</strong> et <strong>[AFFECT TO DOCK]</strong>.</div>
+</li>
+</ul>
+
+
+<h2><a name="roue" id="roue">La roue et le triangle</a></h2>
+<p class="level2">
+La <strong>roue</strong> choisit la <strong>teinte</strong>. Le <strong>triangle</strong> en dérive toutes les nuances : son sommet coloré donne la teinte pure, le coin blanc le blanc, le coin noir le noir. Entre les trois, on obtient les pastels (vers le blanc) et les couleurs sombres (vers le noir). La couleur envoyée est celle qui se trouve sous le petit rond du triangle.
+</p>
+<p class="level2">
+Le trajet est donc : <strong>TEINTE → SATURATION / LUMINOSITÉ → PROJECTEURS</strong>. On travaille ainsi très simplement dans les tons pastel.
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> cliquer ou glisser sur la roue change la teinte ; cliquer ou glisser dans le triangle change la nuance ;</div>
+</li>
+<li class="level1"><div class="li"> la zone où le clic commence garde la main jusqu'au relâchement : en glissant du triangle vers la roue (ou l'inverse), seule la zone de départ réagit <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> ;</div>
+</li>
+<li class="level1"><div class="li"> si le rond du triangle est sur le coin blanc (ou noir), tourner la roue ne change rien : il faut d'abord déplacer le rond dans le triangle ;</div>
+</li>
+<li class="level1"><div class="li"> la roue et le triangle se placent tout seuls sur la <strong>gélatine</strong> cliquée et, en DEVICES, sur la couleur de l'<strong>appareil sélectionné</strong> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>.</div>
+</li>
+</ul>
+
+
+<h2><a name="devices" id="devices">Onglet DEVICES : colorer des appareils asservis</a> <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span></h2>
+<ol>
+<li class="level1"><div class="li"> sélectionner les circuits des appareils (voir <a href="espace_circuits_patch_devices.html" class="wikilink1">Patcher des appareils asservis (devices)</a>) ;</div>
+</li>
+<li class="level1"><div class="li"> ouvrir la fenêtre Color et cliquer l'onglet <strong>[DEVICES]</strong> : le haut de la fenêtre indique le nombre d'appareils couleur sélectionnés ;</div>
+</li>
+<li class="level1"><div class="li"> choisir une couleur avec la roue et le triangle, ou cliquer une gélatine : la couleur est envoyée <strong>immédiatement</strong> aux appareils sélectionnés.</div>
+</li>
+</ol>
+<p class="level2">
+La couleur est traduite selon la façon dont chaque appareil mélange les couleurs :
+</p>
+<div class="table"><table class="inline">
+	<tr class="row0">
+		<th class="col0">Paramètres de l'appareil</th><th class="col1">Valeur envoyée</th>
+	</tr>
+	<tr class="row1">
+		<td class="col0">Rouge, vert, bleu (LED RGB : ColorAdd_R / G / B)</td><td class="col1">la couleur telle quelle</td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">Cyan, magenta, jaune (trichromie soustractive : ColorSub_C / M / Y)</td><td class="col1">la couleur convertie : C = 255 − R, M = 255 − V, Y = 255 − B</td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">Autres émetteurs (blanc, ambre, UV… : ColorAdd_W, _A…)</td><td class="col1">mis à 0, pour ne pas délaver la teinte</td>
+	</tr>
+</table></div>
+<p class="level2">
+Ne sont <strong>pas</strong> touchés : l'intensité, la roue de couleurs, la correction de température (CTO…) et les macros de couleur. Ils se règlent dans <a href="control_fixtures.html" class="wikilink1">Control Fixtures</a>.
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> la couleur est appliquée <strong>comme si on tournait les molettes R, V, B</strong> de Control Fixtures, qui suivent en direct ;</div>
+</li>
+<li class="level1"><div class="li"> inversement, quand on règle la couleur d'un appareil ailleurs (Control Fixtures, rappel de mémoire…), la roue et le triangle montrent la couleur de l'appareil sélectionné (le dernier cliqué, sinon le premier de la sélection), sans rien renvoyer ;</div>
+</li>
+<li class="level1"><div class="li"> en <strong>Blind</strong>, la couleur va dans la mémoire en préparation, pas sur scène (voir <a href="sequentiel.html#le_mode_blind" class="wikilink1">Le mode Blind</a>) ;</div>
+</li>
+<li class="level1"><div class="li"> un paramètre <strong>gelé</strong> (bouton F de Control Fixtures) ne bouge pas ;</div>
+</li>
+<li class="level1"><div class="li"> la couleur s'enregistre dans les mémoires comme tout réglage d'appareil.</div>
+</li>
+</ul>
+
+
+<h2><a name="docks" id="docks">Onglet DOCKS : trichromie et quadrichromie sur gradateurs</a></h2>
+<p>
+<a href="color_docks.png" class="media" title="color_docks.png"><img src="color_docks.png" class="mediacenter" title="Fenêtre Color, onglet DOCKS" alt="Fenêtre Color, onglet DOCKS" /></a>
+</p>
+<p class="level2">
+L'onglet DOCKS compose un éclairage additif à partir de circuits gradateurs équipés de gélatines :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> en <strong>trichromie</strong>, à partir de circuits rouges, verts et bleus ;</div>
+</li>
+<li class="level1"><div class="li"> en <strong>quadrichromie</strong>, en ajoutant une composante jaune (la case <strong>J</strong> n'apparaît que dans ce mode).</div>
+</li>
+</ul>
+<p class="level2">
+Ce module est basé sur un rouge en LEE 106, un vert en LEE 124, un bleu en LEE 119 et un jaune en LEE 102. Côté nombre d'appareils, le bleu demandera deux projecteurs au lieu d'un, sa transmission étant faible.
+</p>
+<p class="level2">
+Les <strong>8 color presets</strong> permettent de travailler 8 trichromies en parallèle. Chaque preset affiche le numéro du fader et du dock auquel il est affecté.
 </p>
 
+<h3><a name="preset_fader" id="preset_fader">Affecter un color preset à un fader</a></h3>
+<ol>
+<li class="level1"><div class="li"> sélectionner le preset sur lequel travailler ;</div>
+</li>
+<li class="level1"><div class="li"> choisir son mode : <strong>[TRICHROMY]</strong> ou <strong>[QUADRICHROMY]</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> cliquer <strong>[AFFECT TO DOCK]</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> cliquer le dock du fader auquel attribuer ce preset.</div>
+</li>
+</ol>
 <p class="level2">
+Attention : lorsqu'un dock contenant une couleur de la fenêtre Color est effacé, les pastilles d'affectation clignotent.
+</p>
+
+<h3><a name="circuits_preset" id="circuits_preset">Affecter des circuits à un color preset</a></h3>
+<ol>
+<li class="level1"><div class="li"> sélectionner le ou les circuits rouges ;</div>
+</li>
+<li class="level1"><div class="li"> cliquer <strong>[STORE]</strong> ou taper <strong>[F1]</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> cliquer la case rouge (R) ;</div>
+</li>
+<li class="level1"><div class="li"> recommencer pour les circuits verts (case V), bleus (case B) et, en quadrichromie, jaunes (case J).</div>
+</li>
+</ol>
+<p class="level2">
+<strong>[MODIFY]</strong> peut être utilisé pour modifier les circuits d'un preset.
+</p>
+
+<h3><a name="a_la_volee" id="a_la_volee">Affectation à la volée</a></h3>
+<p class="level2">
+On peut donner directement à une sélection de circuits le niveau d'une des composantes de la couleur (rouge, vert, bleu ou jaune) :
+</p>
+<ol>
+<li class="level1"><div class="li"> enclencher <strong>[PASTE ON THE FLY]</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> sélectionner des circuits ;</div>
+</li>
+<li class="level1"><div class="li"> cliquer la case de la composante à récupérer (R, V, B ou J).</div>
+</li>
+</ol>
+
+
+<h2><a name="gelatines" id="gelatines">La liste des gélatines</a></h2>
+<p class="level2">
+Le bouton <strong>[GEL LIST]</strong> affiche, à droite de la roue, les gélatines de quatre fabricants, avec leur référence, leur nom, leur couleur en R V B et leur transmission. Un clic sur une ligne (ou sur son carré de couleur) envoie cette couleur, comme la roue et le triangle.
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> le premier bouton choisit le fabricant : <strong>LEE</strong>, <strong>ROSCO</strong>, <strong>GAMCOLOR</strong> ou <strong>APOLLO</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[NUMERIC]</strong> / <strong>[DESIGNER]</strong> : classement par référence ou par nom ;</div>
+</li>
+<li class="level1"><div class="li"> pour aller à une référence : la taper au clavier, puis cliquer la case à côté de [NUMERIC] ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[Trans.]</strong> : la couleur tient compte de la transmission de la gélatine (une gélatine sombre donne une couleur moins lumineuse) ;</div>
+</li>
+<li class="level1"><div class="li"> la liste défile avec son <strong>ascenseur</strong> ou la molette de la souris <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span>.</div>
+</li>
+</ul>
+<p class="level2">
+Voir aussi les <a href="trichromie_correspondances.html" class="wikilink1">correspondances trichromie</a>.
+</p>
+
+
+<h2><a name="midi" id="midi">Affectation MIDI et renvoi MIDI</a></h2>
+<p>
+<img src="trichro_midi.jpeg" class="media" alt="" />
+</p>
+<p class="level2">
+La roue de couleur est affectable en MIDI. Cliquer la pastille permet de renvoyer en MIDI la valeur de la roue.
+</p>
+<p class="level2">
+Cette affectation se fait depuis la page Faders de la configuration MIDI. Voir <a href="configuration_affectation_midi.html" class="wikilink1">Configuration MIDI et affectations MIDI</a>.
+</p>
+
+
+<h2><a name="hors_fenetre" id="hors_fenetre">Visualisation de la couleur hors de la fenêtre</a></h2>
+<p class="level2">
+Même lorsque la fenêtre Color est fermée, le MIDI qui la pilote reste actif. Son effet s'affiche dans le retour d'infos :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> la teinte du color preset actif ;</div>
+</li>
+<li class="level1"><div class="li"> la saturation et l'intensité du color preset actif.</div>
+</li>
+</ul>
+<p class="level2">
+Le numéro du color preset sélectionné est affiché.
+</p>
+<p>
 <img src="retour_infos_822.png" class="media" alt="" />
 </p>
-<!-- EDIT10 SECTION "Visualisation de la couleur hors fenêtre trichromie" [3466-] --></div>
+
+</div>
 </body>
 </html>
