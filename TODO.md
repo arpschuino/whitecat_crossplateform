@@ -43,6 +43,8 @@ Tout est poussé sur GitHub (`arpschuino`) — canal fiable entre postes. **Ne p
 
 ## Bugs / Fonctionnalités incomplètes
 
+- **Gélatines Rosco à refaire** (fichiers `ressources/gel_list_num_order.txt` et `gel_list_designer_order.txt`, hors git : exec + kit + paquets). Valeurs en % arrondies au 1/16e au lieu de 0-255, sans transmission, et certaines teintes fausses (ex. 3202 Full Blue CTB = violet). Recalculer depuis les coordonnées xy de la table ARRI Orbiter (Lee + Rosco, gel → xy) + transmission ; vérifier Lee au passage. Puis réintégrer Rosco dans `doc/trichromie_correspondances*.html` (générée par `scripts/gen_gel_correspondances.py` depuis le fichier). GamColor 365 Warm Straw : bleu 285 → 185 corrigé le 15/12/2026 dans l'exec et le paquet 0.10 (pas encore dans le kit ni en 0.9.2).
+
 - [x] **Bug corrigé : Flash** — l'affichage ne redescendait pas immédiatement au relâchement (rendu maintenu quelques frames après la fin du flash) ; le flash était lissé par le damper (écrit `Fader` + snap damper → instantané) ; `LevelFaderBeforeFlash` 8→16 bit. Commit `af49c894` (0.10), backporté 0.9.2 `da241d08`.
 - [x] **Bug corrigé : affichage du premier circuit sélectionné** — vue classical, `set_channel_scroll()` plaçait la 1re rangée de chaque page de 48 sous la barre Ch.View (Y=36 < clip ~53) ; offset -3 sur tous les paliers. Commit `af49c894` (0.10), backporté 0.9.2 `da241d08`.
 - [x] **Bug corrigé : plantage ticker `gridder_prepare_cross`** — `grid_in_preset` hors bornes → accès `grid_times`/`grid_levels` hors tableau → crash (access violation, thread ticker). Bornage (grille 0-127, pas 0-1023) + log 1re occurrence. Commit 0.10 `73b896da`, backport 0.9.2 `dad76582`.
