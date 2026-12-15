@@ -83,6 +83,8 @@ jobs:
         include:
           - arch: arm64            # Mac Apple Silicon (M1, M2...)
             runner: macos-15
+          - arch: arm64            # essai : autre image Apple Silicon
+            runner: macos-26
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
