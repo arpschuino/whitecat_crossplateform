@@ -75,3 +75,35 @@ jobs:
         with:
           name: ${{ env.PKG }}
           path: whitecatbuild/release/${{ env.PKG }}.tar.gz
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64            # Mac Apple Silicon (M1, M2...)
+            runner: macos-14
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bibliotheques (Homebrew)
+        run: brew install sdl2 sdl2_ttf sdl2_image sdl2_mixer libharu libftdi pkg-config
+
+      - name: RtMidi
+        run: |
+          RT=whitecatlib/lib/sources_of_libs/rtmidi
+          mkdir -p $RT
+          for f in RtMidi.cpp RtMidi.h; do
+            curl -fL -o $RT/$f "https://raw.githubusercontent.com/thestk/rtmidi/6.0.0/$f"
+          done
+
+      - name: Compilation
+        run: make -f Makefile.linux -j4 -k 2>&1 | tee build.log ; test ${PIPESTATUS[0]} -eq 0
+
+      - name: Erreurs de compilation
+        if: failure()
+        run: |
+          # une annotation lisible sur la page du run (sans connexion)
+          E=$(grep -E "error:" build.log | sort -u | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Compilation macOS::$E"

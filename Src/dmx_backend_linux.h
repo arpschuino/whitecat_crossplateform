@@ -71,6 +71,10 @@ WWWWWWWW           C  WWWWWWWW   |
 // wc_termios2 : layout identique au struct termios2 kernel Linux.
 // On utilise un nom propre pour éviter le conflit avec <asm/termbits.h>
 // qui peut être inclus indirectement sur Ubuntu 26.04.
+#ifdef __APPLE__
+// macOS : pas de termios2 ; vitesse non standard via IOSSIOSPEED (IOKit)
+#include <IOKit/serial/ioss.h>
+#else
 struct wc_termios2 {
     tcflag_t c_iflag;
     tcflag_t c_oflag;
@@ -91,6 +95,7 @@ struct wc_termios2 {
 #undef TCSETS2
 #define TCGETS2 _IOR('T', 0x2A, struct wc_termios2)
 #define TCSETS2 _IOW('T', 0x2B, struct wc_termios2)
+#endif // __APPLE__
 
 // ============================================================
 // Variables globales (équivalent HANDLE Win32 → fd POSIX)
@@ -134,6 +139,10 @@ static int wc_serial_open_dmx(const char* path, int baud, bool stop2)
         cfsetospeed(&tio, B38400);
         tcsetattr(fd, TCSANOW, &tio);
 
+#ifdef __APPLE__
+        speed_t sp = 250000;
+        ioctl(fd, IOSSIOSPEED, &sp);
+#else
         struct wc_termios2 tio2;
         if (ioctl(fd, TCGETS2, &tio2) == 0) {
             tio2.c_cflag &= ~CBAUD;
@@ -142,6 +151,7 @@ static int wc_serial_open_dmx(const char* path, int baud, bool stop2)
             tio2.c_ospeed = 250000;
             ioctl(fd, TCSETS2, &tio2);
         }
+#endif
     } else {
         // Vitesse standard (ex: 57600 pour Enttec Pro)
         cfsetispeed(&tio, B57600);

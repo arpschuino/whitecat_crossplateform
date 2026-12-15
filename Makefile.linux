@@ -14,19 +14,35 @@
 # OpenCV (video tracking) : desactive par #ifdef _WIN32 dans les sources (Phase 7F).
 # ============================================================
 
+# macOS : meme Makefile (make -f Makefile.linux), detecte via uname
+#   Prerequis : brew install sdl2 sdl2_ttf sdl2_image sdl2_mixer libharu libftdi pkg-config
+UNAME_S := $(shell uname -s)
+
 SRC     := $(CURDIR)/Src
 RTMIDI  := $(CURDIR)/whitecatlib/lib/sources_of_libs/rtmidi
+ifeq ($(UNAME_S),Darwin)
+OUT     := $(CURDIR)/whitecatbuild/build/mac
+else
 OUT     := $(CURDIR)/whitecatbuild/build/linux
+endif
 
 GCC     := g++
 
 SDL2_CFLAGS := $(shell pkg-config --cflags sdl2 SDL2_ttf SDL2_image SDL2_mixer 2>/dev/null)
 SDL2_LIBS   := $(shell pkg-config --libs   sdl2 SDL2_ttf SDL2_image SDL2_mixer 2>/dev/null)
 
+ifeq ($(UNAME_S),Darwin)
+BREW    := $(shell brew --prefix 2>/dev/null)
+CFLAGS  := -D__MACOSX_CORE__ \
+            -D__POSIX__ \
+            -std=c++11 -O2 -g -w -Wno-c++11-narrowing \
+            $(SDL2_CFLAGS) $(shell pkg-config --cflags libftdi1 2>/dev/null) -I$(BREW)/include
+else
 CFLAGS  := -D__LINUX_ALSA__ \
             -D__POSIX__ \
             -std=c++11 -O2 -g \
             $(SDL2_CFLAGS)
+endif
 
 # Pi 3 mode : caps FPS réduits (20fps/10fps). Usage : make -f Makefile.linux PI3=1 -j4
 ifeq ($(PI3),1)
@@ -36,6 +52,15 @@ endif
 INCS    := -I$(SRC) \
             -I$(RTMIDI)
 
+ifeq ($(UNAME_S),Darwin)
+LDFLAGS := $(SDL2_LIBS) \
+            -L$(BREW)/lib \
+            -lpthread \
+            $(shell pkg-config --libs libftdi1 2>/dev/null) \
+            -lhpdf -lz \
+            -framework CoreMIDI -framework CoreAudio -framework CoreFoundation \
+            -framework OpenGL -framework IOKit
+else
 LDFLAGS := $(SDL2_LIBS) \
             -lasound \
             -lpthread \
@@ -43,6 +68,7 @@ LDFLAGS := $(SDL2_LIBS) \
             -lGL \
             -lhpdf -lz \
             -Wl,--disable-new-dtags -Wl,-rpath,'$$ORIGIN/lib'
+endif
 
 # ============================================================
 # Sources (identiques au Makefile Windows, sans whitecat_res.o)
