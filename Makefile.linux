@@ -15,7 +15,7 @@
 # ============================================================
 
 # macOS : meme Makefile (make -f Makefile.linux), detecte via uname
-#   Prerequis : brew install sdl2 sdl2_ttf sdl2_image sdl2_mixer libharu libftdi pkg-config
+#   Prerequis : scripts/mac_deps.sh (frameworks SDL2 officiels + libharu dans whitecatlib/mac)
 UNAME_S := $(shell uname -s)
 
 SRC     := $(CURDIR)/Src
@@ -32,11 +32,13 @@ SDL2_CFLAGS := $(shell pkg-config --cflags sdl2 SDL2_ttf SDL2_image SDL2_mixer 2
 SDL2_LIBS   := $(shell pkg-config --libs   sdl2 SDL2_ttf SDL2_image SDL2_mixer 2>/dev/null)
 
 ifeq ($(UNAME_S),Darwin)
-BREW    := $(shell brew --prefix 2>/dev/null)
+MAC_DEPS ?= $(CURDIR)/whitecatlib/mac
+MAC_MIN  ?= 11.0
 CFLAGS  := -D__MACOSX_CORE__ \
             -D__POSIX__ \
             -std=c++11 -O2 -g -w -Wno-c++11-narrowing \
-            $(SDL2_CFLAGS) $(shell pkg-config --cflags libftdi1 2>/dev/null) -I$(BREW)/include
+            -mmacosx-version-min=$(MAC_MIN) \
+            -I$(MAC_DEPS)/include
 else
 CFLAGS  := -D__LINUX_ALSA__ \
             -D__POSIX__ \
@@ -53,11 +55,12 @@ INCS    := -I$(SRC) \
             -I$(RTMIDI)
 
 ifeq ($(UNAME_S),Darwin)
-LDFLAGS := -L$(BREW)/lib \
-            -lSDL2 -lSDL2_ttf -lSDL2_image -lSDL2_mixer \
+LDFLAGS := -mmacosx-version-min=$(MAC_MIN) \
+            -F$(MAC_DEPS)/Frameworks \
+            -framework SDL2 -framework SDL2_ttf -framework SDL2_image -framework SDL2_mixer \
+            -Wl,-rpath,@executable_path/../Frameworks \
             -lpthread \
-            $(shell pkg-config --libs libftdi1 2>/dev/null) \
-            -lhpdf -lz \
+            $(MAC_DEPS)/lib/libhpdf.a -lz \
             -framework CoreMIDI -framework CoreAudio -framework CoreFoundation \
             -framework OpenGL -framework IOKit
 else

@@ -8,7 +8,7 @@
 #   NOM_DU_PAQUET/WhiteCat.app        l'application (bibliothèques dans Contents/Frameworks)
 #   NOM_DU_PAQUET/Fonts, gfx, user, saves, doc...   fichiers d'exécution, À CÔTÉ du .app
 #   (WhiteCat cherche ses fichiers dans le dossier qui contient le .app)
-# Prérequis : brew install dylibbundler
+# Prérequis : scripts/mac_deps.sh (frameworks SDL2 + libharu), puis make -f Makefile.linux
 # ============================================================
 set -eu
 
@@ -71,20 +71,10 @@ cat > "$APP/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-# --- bibliothèques Homebrew copiées dans Frameworks, chemins réécrits ---
-dylibbundler -od -b -cd \
-    -x "$APP/Contents/MacOS/Whitecat_Crossplatform" \
-    -d "$APP/Contents/Frameworks" \
-    -p @executable_path/../Frameworks/
-
-# SDL2 de Homebrew peut être "sdl2-compat", qui charge SDL3 à l'exécution (dlopen) :
-# dylibbundler ne le voit pas, on le copie à côté.
-BREW="$(brew --prefix)"
-for l in "$BREW"/lib/libSDL3.0.dylib; do
-    [ -f "$l" ] || continue
-    cp -L "$l" "$APP/Contents/Frameworks/"
-    install_name_tool -id "@rpath/$(basename "$l")" "$APP/Contents/Frameworks/$(basename "$l")" 2>/dev/null || true
-    echo "SDL3 copié (sdl2-compat)"
+# --- frameworks SDL2 officiels (scripts/mac_deps.sh) dans Contents/Frameworks ---
+MAC_DEPS="${MAC_DEPS:-$ROOT/whitecatlib/mac}"
+for fw in SDL2 SDL2_ttf SDL2_image SDL2_mixer; do
+    cp -R "$MAC_DEPS/Frameworks/$fw.framework" "$APP/Contents/Frameworks/"
 done
 
 # signature ad hoc (obligatoire sur Apple Silicon après modification des binaires)
@@ -92,12 +82,14 @@ codesign --force --deep -s - "$APP"
 
 echo "== Contenu de Frameworks :"; ls "$APP/Contents/Frameworks"
 echo "== Version minimale de macOS (exe) : ${MINOS:-?}"
-for l in "$APP"/Contents/Frameworks/*.dylib; do
-    m=$(otool -l "$l" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')
-    echo "   $(basename "$l") : minos $m"
+for fw in "$APP"/Contents/Frameworks/*.framework; do
+    n=$(basename "$fw" .framework)
+    m=$(otool -l "$fw/$n" | awk '/LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX/{f=1} f&&/minos|version/{print $2; exit}')
+    echo "   $n : macOS minimum $m"
 done
 echo "== Bibliothèques encore liées hors du paquet :"
-otool -L "$APP/Contents/MacOS/Whitecat_Crossplatform" "$APP"/Contents/Frameworks/*.dylib | grep -E "^\s+/(opt|usr/local)" || echo "   aucune"
+otool -L "$APP/Contents/MacOS/Whitecat_Crossplatform" | grep -E "^\s+/(opt|usr/local)" || echo "   aucune"
+otool -L "$APP/Contents/MacOS/Whitecat_Crossplatform"
 
 cd "$STAGE"
 ditto -c -k --keepParent "$NAME" "$OUTDIR/$NAME.zip"

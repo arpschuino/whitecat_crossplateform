@@ -87,10 +87,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Bibliotheques (Homebrew)
-        run: |
-          brew install sdl2 sdl2_ttf sdl2_image sdl2_mixer libharu libftdi pkg-config dylibbundler
-          brew info sdl2 | head -3
+      - name: Dependances (frameworks SDL2 officiels, libharu pour macOS 11)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/mac_deps.sh
 
       - name: RtMidi
         run: |
