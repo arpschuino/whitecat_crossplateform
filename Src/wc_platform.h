@@ -102,6 +102,37 @@ static inline void wc_open_path(const char* path) {
 // ============================================================
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
+// Paquet .app autonome : les fichiers livres sont dans WhiteCat.app/Contents/Resources/whitecat,
+// le dossier de travail est ~/Documents/WhiteCat (spectacles, reglages : hors de l'application,
+// et insensible a l'"App Translocation" de macOS qui deplace une app non signee).
+// Premier lancement : tout est copie. Nouvelle version de l'app (date de l'exe changee) :
+// Fonts/gfx/doc/ressources rafraichis ; user/, saves/, audio/... jamais ecrases (cp -n).
+// exe = chemin complet de l'executable ; out = dossier de travail. false si pas dans un .app.
+static inline bool wc_apple_bundle_data_dir(const char* exe, char* out, int maxlen) {
+    const char* p = strstr(exe, ".app/Contents/MacOS/");
+    const char* home = getenv("HOME");
+    if (!p || !home) return false;
+    char res[1100];
+    snprintf(res, sizeof(res), "%.*s.app/Contents/Resources/whitecat", (int)(p - exe), exe);
+    snprintf(out, (size_t)maxlen, "%s/Documents/WhiteCat", home);
+    char stamp_path[1200], stamp[64] = "", old_stamp[64] = "";
+    struct stat st;
+    if (stat(exe, &st) == 0) snprintf(stamp, sizeof(stamp), "%ld", (long)st.st_mtime);
+    snprintf(stamp_path, sizeof(stamp_path), "%s/.wc_bundle_stamp", out);
+    FILE* f = fopen(stamp_path, "r");
+    if (f) { if (!fgets(old_stamp, sizeof(old_stamp), f)) old_stamp[0] = '\0'; fclose(f); }
+    if (strcmp(stamp, old_stamp) != 0) {
+        char cmd[3000];
+        snprintf(cmd, sizeof(cmd),
+                 "mkdir -p '%s' && cp -Rn '%s/' '%s/' 2>/dev/null; "
+                 "for d in Fonts gfx doc ressources; do [ -d '%s/'$d ] && rm -rf '%s/'$d && cp -R '%s/'$d '%s/'; done",
+                 out, res, out, res, out, res, out);
+        system(cmd);
+        f = fopen(stamp_path, "w");
+        if (f) { fputs(stamp, f); fclose(f); }
+    }
+    return true;
+}
 #endif
 
 static inline void wc_get_exe_dir(char* out, int maxlen) {
@@ -113,6 +144,8 @@ static inline void wc_get_exe_dir(char* out, int maxlen) {
 #elif defined(__APPLE__)
     unsigned int sz = (unsigned int)maxlen;
     if (_NSGetExecutablePath(out, &sz) != 0) { out[0] = '.'; out[1] = '\0'; return; }
+    { char exe[1024]; strncpy(exe, out, sizeof(exe) - 1); exe[sizeof(exe) - 1] = '\0';
+      if (wc_apple_bundle_data_dir(exe, out, maxlen)) return; }   // .app : ~/Documents/WhiteCat
     for (int i = (int)strlen(out) - 1; i >= 0; i--) {
         if (out[i] == '/') { out[i] = '\0'; break; }
     }

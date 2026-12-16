@@ -1,0 +1,75 @@
+WhiteCat — macOS (Apple Silicon)
+=================================================
+
+Console d'éclairage scénique. Version macOS pour Mac Apple Silicon (M1, M2, M3, M4...).
+Stage lighting console. macOS build for Apple Silicon Macs (M1, M2, M3, M4...).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INSTALLATION
+-------------
+FR : 1. Ouvrir le fichier .dmg, puis glisser WhiteCat dans le dossier Applications.
+
+     2. Premier lancement : l'application n'est pas signée par Apple, macOS la bloque.
+        Double-clic sur WhiteCat, fermer le message, puis :
+        Réglages Système > Confidentialité et sécurité > en bas, « Ouvrir quand même ».
+        (Une seule fois.)
+
+     3. Vos spectacles et réglages sont dans le dossier  Documents/WhiteCat
+        (créé au premier lancement : saves, user, audio, plans, import_export...).
+        Une nouvelle version de WhiteCat ne les écrase pas.
+
+     Art-Net : au premier envoi, macOS peut demander l'accès au « réseau local » :
+     accepter (sinon : Réglages Système > Confidentialité et sécurité > Réseau local).
+
+EN : 1. Open the .dmg file, then drag WhiteCat into the Applications folder.
+
+     2. First launch: the application is not signed by Apple, macOS blocks it.
+        Double-click WhiteCat, close the message, then:
+        System Settings > Privacy & Security > at the bottom, "Open Anyway".
+        (Only once.)
+
+     3. Your shows and settings are in the  Documents/WhiteCat  folder
+        (created at first launch: saves, user, audio, plans, import_export...).
+        A new version of WhiteCat does not overwrite them.
+
+     Art-Net: on first send, macOS may ask for "local network" access:
+     accept it (otherwise: System Settings > Privacy & Security > Local Network).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DMX
+----
+FR : - Art-Net (réseau) : fonctionne comme sous Windows et Linux.
+     - Interfaces USB (Enttec Pro, Open DMX) : expérimental sur Mac.
+     - MIDI : fonctionne (CoreMIDI).
+
+EN : - Art-Net (network): works as on Windows and Linux.
+     - USB interfaces (Enttec Pro, Open DMX): experimental on Mac.
+     - MIDI: works (CoreMIDI).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DOCUMENTATION
+--------------
+FR : bouton Help de WhiteCat, ou en ligne :
+EN : WhiteCat's Help button, or online:
+https://arpschuino.github.io/whitecat_crossplateform/doc/introduction.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTES
+------
+FR : - Version de test : merci de signaler tout problème.
+     - Le suivi vidéo (OpenCV) est désactivé sur Mac.
+     - Mac Intel : non pris en charge.
+     - Projet : https://arpschuino.fr/telechargements.php#WCat
+     - Repris et modernisé par Jacques Bouault (arpschuino.fr), 2026.
+       Œuvre originale : Christoph Guillermet (2009-2016).
+
+EN : - Test version: please report any problem.
+     - Video tracking (OpenCV) is disabled on Mac.
+     - Intel Macs: not supported.
+     - Project: https://arpschuino.fr/telechargements.php#WCat
+     - Maintained and modernised by Jacques Bouault (arpschuino.fr), 2026.
+       Original work: Christoph Guillermet (2009-2016).

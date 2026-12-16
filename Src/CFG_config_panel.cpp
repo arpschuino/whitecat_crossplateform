@@ -1011,6 +1011,28 @@ int affect_dmx_in(int callb_x, int callb_y) {
     return (0);
 }
 
+// [inline edit] adresse Art-Net "To IP" : double-clic -> saisie directe ; Entree valide.
+// Adresse invalide -> l'ancienne est gardee (message). Retour de Theo (saisie directe dans la fenetre).
+static char ip_artnet_backup[17] = "";
+static void cfg_ip_artnet_commit()
+{
+    int a, b, c, d; char extra;
+    bool ok = sscanf(ip_artnet, "%d.%d.%d.%d%c", &a, &b, &c, &d, &extra) == 4 &&
+              a >= 0 && a <= 255 && b >= 0 && b <= 255 && c >= 0 && c <= 255 && d >= 0 && d <= 255;
+    if (!ok) {
+        char _l1[64];
+        snprintf(_l1, sizeof(_l1), "\"%.40s\" is not an IP address", ip_artnet);
+        strcpy(ip_artnet, ip_artnet_backup);
+        char _l2[64];
+        snprintf(_l2, sizeof(_l2), "Kept: %s", ip_artnet);
+        wc_info_popup("Invalid IP address", _l1, _l2);
+        return;
+    }
+    snprintf(ip_artnet, sizeof(ip_artnet), "%d.%d.%d.%d", a, b, c, d);   // forme propre (zeros de tete...)
+    Close_single_dmx_interface(1);
+    Init_single_dmx_interface(1);
+}
+
 int do_dmx_config(int cfgdmx_X, int cfgdmx_Y, int largeurCFGdmxwindow, int hauteurCFGdmxwindow) {
 
     // definition des aires devices
@@ -1114,7 +1136,17 @@ int do_dmx_config(int cfgdmx_X, int cfgdmx_Y, int largeurCFGdmxwindow, int haute
             if (mouse_y > (cfgdmx_Y + 60) && mouse_y < (cfgdmx_Y + 80) && dmx_interface_active[1]) // artnet
             {
                 ArtNetSendAdress.DrawOutline(CouleurLigne.WithAlpha(0.7));
-                if (mouse_button == 1 && mouse_released == 0 && numeric_postext > 0) {
+                if (mouse_double_click) {   // [inline edit] saisie directe de l'adresse
+                    // ce panneau est evalue a chaque image : on consomme le double-clic, sinon la
+                    // saisie serait relancee (et le texte recharge) a chaque image jusqu'au clic suivant
+                    mouse_double_click = 0;
+                    if (!wc_inline_editing(ip_artnet)) {
+                        strcpy(ip_artnet_backup, ip_artnet);
+                        wc_inline_begin(ip_artnet, sizeof(ip_artnet), 140, cfg_ip_artnet_commit);
+                    }
+                    mouse_released = 1;
+                }
+                else if (mouse_button == 1 && mouse_released == 0 && numeric_postext > 0) {   // ancien chemin conserve
                     Close_single_dmx_interface(1);
                     sprintf(ip_artnet, numeric);
                     reset_numeric_entry();
@@ -1261,7 +1293,8 @@ int do_dmx_config(int cfgdmx_X, int cfgdmx_Y, int largeurCFGdmxwindow, int haute
     ////////////////////////////////////////////////////////////////////////////////
     petitchiffre.Print("ART-NET", (cfgdmx_X + 20), (cfgdmx_Y + 70));
     petitchiffre.Print(ol::ToString(Univers), (cfgdmx_X + 240), (cfgdmx_Y + 70));
-    petitchiffre.Print(ip_artnet, (cfgdmx_X + 340), (cfgdmx_Y + 70));
+    if (wc_inline_editing(ip_artnet)) wc_inline_render(cfgdmx_X + 340, cfgdmx_Y + 70, cfgdmx_Y + 57, cfgdmx_Y + 76);
+    else petitchiffre.Print(ip_artnet, (cfgdmx_X + 340), (cfgdmx_Y + 70));
     if (index_broadcast == 0) {
         petitchiffre.Print("UNICAST", (cfgdmx_X + 540), (cfgdmx_Y + 70));
     } else if (index_broadcast == 1) {

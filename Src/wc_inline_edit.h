@@ -32,3 +32,4 @@ bool wc_inline_active();   // true si une session inline generique est en cours
 bool wc_inline_editing(const char* target); // ... et sa cible est 'target'
 int  wc_inline_max_px();   // limite de largeur pixel de la session courante (pour le clavier)
 void wc_inline_render(int x, int y, int caret_top, int caret_bot); // texte en cours + caret blanc
+void wc_inline_click(int mx, int my); // clic souris : en dehors du champ -> valide la saisie (commit)

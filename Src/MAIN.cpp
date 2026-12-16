@@ -521,6 +521,7 @@ void my_callback(int flags) {
 
     if (flags & MOUSE_FLAG_LEFT_DOWN) {
         mouse_double_click = 0;
+        wc_inline_click(mouse_x, mouse_y);   // [inline edit] clic hors du champ -> saisie validee
         mouse_button = 1;
         original_posx = mouse_x;
         original_posy = mouse_y;
