@@ -1263,6 +1263,15 @@ static void wc_handle_event(const SDL_Event &e) {
         int scancode = (int)e.key.keysym.scancode;
         int ascii = 0;
         SDL_Keycode sym = e.key.keysym.sym;
+#ifdef __APPLE__
+        // [mac] WhiteCat lit [+] et [-] par POSITION de touche (clavier PC). Sur un clavier Mac
+        // (AZERTY surtout), "=+" est en bas a droite et la position du "+" PC porte le "-" :
+        // on reconnait ces deux touches par leur CARACTERE. Retour de Theo (1 + 50 Entree inoperant).
+        if (sym == SDLK_EQUALS || sym == SDLK_PLUS)      scancode = SDL_SCANCODE_EQUALS;   // KEY_PLUS
+        else if (sym == SDLK_MINUS)                      scancode = SDL_SCANCODE_MINUS;    // KEY_MINUS
+        else if (scancode == SDL_SCANCODE_EQUALS || scancode == SDL_SCANCODE_MINUS)
+            scancode = SDL_SCANCODE_UNKNOWN;   // autre caractere a ces positions : ni + ni -
+#endif
         if (sym >= 32 && sym < 127)
             ascii = (int)sym;
         // SDL2 renvoie toujours la minuscule dans sym ; appliquer Shift/CapsLock
