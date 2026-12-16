@@ -50,6 +50,10 @@ extern int colorpreset_linked_to_dock[8][2];
 extern char string_docktypvideo[8];
 extern char DockName[48][6][50];
 extern unsigned char FaderDockContains[48][6][514];
+extern unsigned short FaderDock_devval[48][6][514];   // [LTP faders] parametres devices du dock
+extern unsigned char  FaderDock_devmask[48][6][514];  // [LTP faders] 1 = output possede par le dock
+int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others);
+void dock_clear_devices(int fad, int dk);
 extern unsigned short FaderDoDmx[49][514]; // [fader 16 bit]
 extern bool show_who_is_in_FADER_DOCK[514];
 extern bool FaderLocked[48];

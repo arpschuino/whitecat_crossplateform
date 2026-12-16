@@ -5625,6 +5625,7 @@ int GlobInit()
                 {
                     FaderDockContains[in][dd][c]=0;
                 }
+                dock_clear_devices(in,dd);   // [LTP faders]
             }
             DockIsSelected[in][0]=1;//dock 1 enclenchÃ©
             dock_used_by_fader_is[in]=0;

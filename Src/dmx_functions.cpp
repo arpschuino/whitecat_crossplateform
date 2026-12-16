@@ -1255,6 +1255,100 @@ int Merger_Sequenciel() {
     return (0);
 }
 ////////////////////////////////////////////////////////////////////////////////
+// ============================================================================
+// [LTP faders] Parametres des devices pris en main par les faders (le dernier monte gagne).
+// Chaque fader actif (mode Normal, dock "circuits" qui memorise des devices, niveau > 0) tire les
+// parametres qu'il possede vers sa valeur, en proportion de sa course, du plus ancien au plus
+// recent (ordre de sortie de zero). Base = sortie du sequentiel (crossfade output_devval -> preset).
+//  - GO (debut de fondu) : les valeurs affichees deviennent le depart du fondu, les faders montes
+//    perdent la main (a reprendre en redescendant a zero puis en remontant).
+//  - Reglage manuel (Control Fixtures...) d'un parametre : reprend la main sur ce parametre.
+// Sequences : un compteur croissant date chaque evenement (montee de fader, GO, reglage manuel).
+// ============================================================================
+static unsigned int   ltp_seq = 0;
+static unsigned int   ltp_fader_act[48];       // date de prise de main du fader (0 = inactif)
+static unsigned short ltp_fader_prev_lvl[48];
+static int            ltp_fader_prev_dock[48];
+static unsigned int   ltp_go_seq = 0;          // date du dernier GO
+static unsigned int   ltp_manual_seq[514];     // date du dernier reglage manuel de l'output
+static unsigned short ltp_shadow[514];         // output_devval a l'image precedente (detection reglage manuel)
+static int            ltp_prev_niveauX2 = 0;
+static bool           ltp_init = false;
+static int            ltp_list[48], ltp_list_n = 0;   // faders qui ont la main, du plus ancien au plus recent
+static unsigned short ltp_list_lvl[48];
+
+static inline int ltp_apply(int o, int v)
+{
+    for (int k = 0; k < ltp_list_n; k++) {
+        int f = ltp_list[k];
+        if (ltp_fader_act[f] <= ltp_manual_seq[o]) continue;   // reglage manuel plus recent
+        int d = dock_used_by_fader_is[f];
+        if (!FaderDock_devmask[f][d][o]) continue;
+        int fd = FaderDock_devval[f][d][o];
+        v = v + (int)((long long)(fd - v) * ltp_list_lvl[k] / wc::LVL_MAX);
+    }
+    return v;
+}
+
+static void ltp_faders_prepare()
+{
+    if (!ltp_init) {
+        memset(ltp_fader_act, 0, sizeof(ltp_fader_act));
+        memset(ltp_fader_prev_lvl, 0, sizeof(ltp_fader_prev_lvl));
+        for (int f = 0; f < 48; f++) ltp_fader_prev_dock[f] = -1;
+        memset(ltp_manual_seq, 0, sizeof(ltp_manual_seq));
+        memcpy(ltp_shadow, output_devval, sizeof(ltp_shadow));
+        ltp_init = true;
+    }
+    // 1. faders actifs, date de prise de main
+    for (int f = 0; f < 48; f++) {
+        int d = dock_used_by_fader_is[f];
+        unsigned short lvl = FaderIsFlash[f] ? (unsigned short)wc::LVL_MAX : Fader[f];
+        bool ok = f < core_user_define_nb_faders && d >= 0 && d < 6 && lvl > 0 &&
+                  fader_mode_with_buffers[f] == 0 && DockTypeIs[f][d] == 0;
+        if (ok) {
+            if (ltp_fader_prev_lvl[f] == 0 || ltp_fader_prev_dock[f] != d || ltp_fader_act[f] == 0)
+                ltp_fader_act[f] = ++ltp_seq;
+        } else {
+            ltp_fader_act[f] = 0;
+        }
+        ltp_fader_prev_lvl[f] = ok ? lvl : 0;
+        ltp_fader_prev_dock[f] = d;
+    }
+    // 2. liste triee (insertion) des faders qui ont la main : posterieurs au dernier GO
+    ltp_list_n = 0;
+    for (int f = 0; f < 48; f++) {
+        if (ltp_fader_act[f] == 0 || ltp_fader_act[f] <= ltp_go_seq) continue;
+        int k = ltp_list_n++;
+        while (k > 0 && ltp_fader_act[ltp_list[k - 1]] > ltp_fader_act[f]) {
+            ltp_list[k] = ltp_list[k - 1]; ltp_list_lvl[k] = ltp_list_lvl[k - 1]; k--;
+        }
+        ltp_list[k] = f;
+        ltp_list_lvl[k] = FaderIsFlash[f] ? (unsigned short)wc::LVL_MAX : Fader[f];
+    }
+    // 3. debut de GO : les valeurs prises par les faders deviennent le depart du fondu, puis le GO prend la main
+    if (niveauX2 > 0 && ltp_prev_niveauX2 == 0) {
+        if (ltp_list_n > 0) {
+            for (int o = 1; o < 514; o++) {
+                int v = ltp_apply(o, output_devval[o]);
+                if (v < 0) v = 0;
+                if (v > 65535) v = 65535;
+                output_devval[o] = (unsigned short)v;
+            }
+        }
+        ltp_go_seq = ++ltp_seq;
+        ltp_list_n = 0;
+        memcpy(ltp_shadow, output_devval, sizeof(ltp_shadow));
+    }
+    ltp_prev_niveauX2 = niveauX2;
+    // 4. hors fondu : un output_devval modifie depuis l'image precedente = reglage manuel (ou rappel)
+    if (niveauX2 == 0) {
+        for (int o = 1; o < 514; o++) {
+            if (output_devval[o] != ltp_shadow[o]) { ltp_manual_seq[o] = ++ltp_seq; ltp_shadow[o] = output_devval[o]; }
+        }
+    }
+}
+
 int Merger() {
     // rafraichissement visuel, pour pb de synchro entre calculs et rapidité affichage mis en amont d une frame
     for (int i = 1; i < 514; i++) {
@@ -1281,6 +1375,7 @@ int Merger() {
         }
     }
 
+    ltp_faders_prepare();   // [LTP faders]
     int circrootpatch = 0;
     for (int i = 1; i < 514; i++) {
         std::map<int, unsigned char>::const_iterator frz = freeze_levels.find(i);
@@ -1349,6 +1444,7 @@ int Merger() {
                 int from = output_devval[i];
                 int to   = devval_preset[i];
                 int v = from + (int)((long long)(to - from) * niveauX2 / wc::LVL_MAX);
+                if (ltp_list_n > 0) v = ltp_apply(i, v);   // [LTP faders] faders qui ont la main
                 if (v < 0)     v = 0;
                 if (v > 65535) v = 65535;
                 lvl16 = (unsigned short)v;

@@ -226,6 +226,7 @@ unsigned int mem_existantes_size=10000;
 const char file_memories[24]={"memories.whc"};        // [mem16] ancien format 8 bit (fallback lecture des vieux shows)
 const char file_memories16[24]={"memories16.whc"};    // [mem16] nouveau format 16 bit (unsigned short)
 const char file_memories_devval[24]={"mem_devval.whc"}; // [devices] attributs devices par cue (gzip) ; absent = vieux show (0)
+const char file_dock_devval[24]={"dock_devval.whc"};    // [LTP faders] parametres devices des docks + masque (gzip) ; absent = vieux show (aucun)
 unsigned int memories_size=10000*514;                 // nombre d'elements (Memoires[10000][514])
 const char file_text_mems[24]={"memories_txt.whc"};
 unsigned int text_mems_size=10000*50;
@@ -2425,6 +2426,20 @@ if (fwrite(FaderDockContains, sizeof(unsigned char), dock_channels_size, fp) != 
 { sprintf(string_save_load_report[idf],"Error writting %s", file_dock_channels); b_report_error[idf]=1;}
 else sprintf(string_save_load_report[idf],"Saved file %s", file_dock_channels);
 fclose(fp);
+}
+ idf++;
+{ // [LTP faders] parametres devices des docks -> dock_devval.whc (gzip : valeurs puis masque). Fichier separe = compat.
+gzFile gzfp;
+if ((gzfp=gzopen( file_dock_devval, "wb"))==NULL)
+{ sprintf(string_save_load_report[idf],"Error opening file %s", file_dock_devval); b_report_error[idf]=1;}
+else
+{
+if (gzwrite(gzfp, FaderDock_devval, sizeof(FaderDock_devval)) != (int)sizeof(FaderDock_devval) ||
+    gzwrite(gzfp, FaderDock_devmask, sizeof(FaderDock_devmask)) != (int)sizeof(FaderDock_devmask))
+{ sprintf(string_save_load_report[idf],"Error writting %s", file_dock_devval); b_report_error[idf]=1;}
+else sprintf(string_save_load_report[idf],"Saved file %s", file_dock_devval);
+gzclose(gzfp);
+}
 }
  idf++;
 if ((fp=fopen( file_fader_locked, "wb"))==NULL)
@@ -5130,6 +5145,22 @@ if (fread(FaderDockContains, sizeof(unsigned char),dock_channels_size, fp) !=doc
 { sprintf(string_save_load_report[idf],"Error Loaded %s", file_dock_channels);b_report_error[idf]=1;}
 else sprintf(string_save_load_report[idf],"Loaded file %s", file_dock_channels);
  fclose(fp);
+}
+idf++;
+{ // [LTP faders] Charge dock_devval.whc. Absent (vieux show) -> aucun parametre dans les docks.
+gzFile gzfp;
+if ((gzfp=gzopen( file_dock_devval, "rb"))!=NULL)
+{
+if (gzread(gzfp, FaderDock_devval, sizeof(FaderDock_devval)) != (int)sizeof(FaderDock_devval) ||
+    gzread(gzfp, FaderDock_devmask, sizeof(FaderDock_devmask)) != (int)sizeof(FaderDock_devmask))
+{ memset(FaderDock_devval,0,sizeof(FaderDock_devval)); memset(FaderDock_devmask,0,sizeof(FaderDock_devmask));
+  sprintf(string_save_load_report[idf],"Error Loaded %s", file_dock_devval);b_report_error[idf]=1;}
+else sprintf(string_save_load_report[idf],"Loaded file %s", file_dock_devval);
+gzclose(gzfp);
+}
+else
+{ memset(FaderDock_devval,0,sizeof(FaderDock_devval)); memset(FaderDock_devmask,0,sizeof(FaderDock_devmask));
+  sprintf(string_save_load_report[idf],"No %s (old show)", file_dock_devval); }
 }
 idf++;
 if ((fp=fopen(file_fader_locked, "rb"))==NULL)

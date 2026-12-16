@@ -47,6 +47,10 @@ int colorpreset_linked_to_dock[8][2];
 char string_docktypvideo[8];
 char DockName[48][6][50];
 unsigned char FaderDockContains[48][6][514];
+// [LTP faders] parametres des devices memorises par dock (valeur 16 bit par output) + masque des
+// outputs que le dock "possede" (seuls ceux-la seront pris en main quand le fader monte).
+unsigned short FaderDock_devval[48][6][514];
+unsigned char  FaderDock_devmask[48][6][514];
 unsigned short FaderDoDmx[49][514]; // [fader 16 bit] sortie de chaque fader (49 pour éviter débordement ECHO SNAP)
 bool show_who_is_in_FADER_DOCK[514];
 bool FaderLocked[48];

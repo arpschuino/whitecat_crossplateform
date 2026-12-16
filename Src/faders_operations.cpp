@@ -75,8 +75,46 @@ return(0);
 
 
 
+// [LTP faders] Memorise dans le dock les parametres (non-Dimmer) des devices dont le circuit est
+// marque dans circuits[1..512], depuis le buffer courant (scene, ou preset en blind).
+// keep_others : garde les devices deja memorises (Modify) ; sinon le dock repart de zero.
+// Renvoie le nombre de devices memorises.
+void dock_clear_devices(int fad, int dk)
+{
+ memset(FaderDock_devval[fad][dk], 0, sizeof(FaderDock_devval[fad][dk]));
+ memset(FaderDock_devmask[fad][dk], 0, sizeof(FaderDock_devmask[fad][dk]));
+}
+
+int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others)
+{
+ if(fad<0 || fad>47 || dk<0 || dk>5) return 0;
+ if(!keep_others) dock_clear_devices(fad,dk);
+ unsigned short* src=devval_edit_buffer();
+ int ndev=0;
+ for(size_t f=0; f<wc_patch.size(); f++)
+ {
+  if(wc_patch[f].channels.empty()) continue;
+  int c=(int)wc_patch[f].channels[0].circuit;
+  if(c<1 || c>512 || !circuits[c]) continue;
+  bool any=false;
+  for(size_t k=0;k<wc_patch[f].channels.size();k++)
+  {
+   const wc::Channel& ch=wc_patch[f].channels[k];
+   if(ch.attribute==wc::ATTR_DIMMER) continue;   // ATTR_RAW compris : CMY, roues, gobos... reglables dans Control Fixtures
+   int o=(int)ch.coarse_addr;
+   if(o<1 || o>513) continue;
+   FaderDock_devval[fad][dk][o]=src[o];
+   FaderDock_devmask[fad][dk][o]=1;
+   any=true;
+  }
+  if(any) ndev++;
+ }
+ return ndev;
+}
+
 int ClearDock(int fad, int dk)
 {
+ dock_clear_devices(fad,dk);   // [LTP faders]
 
  for (int dc=1;dc<514;dc++)
  {
@@ -254,11 +292,14 @@ int DoDock(int fad, int dk)
  bufferSaisie[dc]=0;
  Selected_Channel[dc]=0;
  }
+ bool _circ[514]; for(int c=0;c<514;c++) _circ[c]=(c>0 && FaderDockContains[fad][dk][c]>0);
+ int _ndev=dock_capture_devices(fad,dk,_circ,false);   // [LTP faders] parametres des devices allumes
  index_do_dock=0;
  Unselect_other_docks(fad,dk);
  DockIsSelected[fad][dk]=1;
  Fader[fad]=65535;// [fader 16 bit]
- sprintf(string_Last_Order,">>n Stage Stored in F %d Dock %d",fad+1, dk);
+ if(_ndev>0) sprintf(string_Last_Order,">>n Stage Stored in F %d Dock %d + %d devices",fad+1, dk, _ndev);
+ else sprintf(string_Last_Order,">>n Stage Stored in F %d Dock %d",fad+1, dk);
  }
 
  else if(index_blind==1)
@@ -267,8 +308,11 @@ int DoDock(int fad, int dk)
  {
  FaderDockContains[fad][dk][dc]=bufferBlind[dc];
  }
+ bool _circ[514]; for(int c=0;c<514;c++) _circ[c]=(c>0 && FaderDockContains[fad][dk][c]>0);
+ int _ndev=dock_capture_devices(fad,dk,_circ,false);   // [LTP faders] (blind : parametres du preset)
  index_do_dock=0;
- sprintf(string_Last_Order,">>n Preset Stored in F %d Dock %d",fad+1, dk);
+ if(_ndev>0) sprintf(string_Last_Order,">>n Preset Stored in F %d Dock %d + %d devices",fad+1, dk, _ndev);
+ else sprintf(string_Last_Order,">>n Preset Stored in F %d Dock %d",fad+1, dk);
  }
  }
  else if (numeric_postext>0)
@@ -294,6 +338,13 @@ int DoDock(int fad, int dk)
 
 int DoModify(int fad, int dk)
 {
+ // [LTP faders] devices selectionnes : leurs parametres sont (re)memorises, meme a 0 %
+ // (fader "parametres seuls", ex. couleur sans intensite) ; les autres devices du dock restent.
+ {
+  bool _circ[514]; for(int c=0;c<514;c++) _circ[c]=(c>0 && c<513 && Selected_Channel[c]==1);
+  int _ndev=dock_capture_devices(fad,dk,_circ,true);
+  if(_ndev>0) sprintf(string_Last_Order,">>n Modified F %d Dock %d + %d devices",fad+1, dk, _ndev);
+ }
  if(index_blind==0)
  {
  for (int dc=1;dc<514;dc++)
@@ -336,6 +387,8 @@ int DoReport(int fad, int dk)
  FaderDockContains[fad][dk][u]=wc::lvl_to_dmx8(bufferSaisie[u]);   // [2c-2B] 16 bit -> dock 8 bit
  if(wc::lvl_to_dmx8(bufferFaders[u])>FaderDockContains[fad][dk][u]){FaderDockContains[fad][dk][u]=wc::lvl_to_dmx8(bufferFaders[u]);}
  }
+ { bool _circ[514]; for(int c=0;c<514;c++) _circ[c]=(c>0 && FaderDockContains[fad][dk][c]>0);
+   dock_capture_devices(fad,dk,_circ,false); }   // [LTP faders]
  for (int x=1;x<514;x++)
  {
  bufferSaisie[x]=0;
