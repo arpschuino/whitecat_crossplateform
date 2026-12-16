@@ -203,7 +203,7 @@ static int fxc_build_display(std::string* out, int maxn)
 
 // Valeur affichee d'un attribut + drapeau "mixte" (plusieurs devices selectionnes aux valeurs
 // differentes -> le nombre n'a plus de sens, on affichera "..."). Pour Int : bufferSaisie[circuit].
-static void fxc_value_and_mixed(const std::string& key, int& val, bool& mixed, bool stage=false)
+static void fxc_value_and_mixed(const std::string& key, int& val, bool& mixed, bool stage=false, bool scene_only=false)
 {
     mixed=false; int first=-1;
     if(fxc_is_int(key)){
@@ -219,7 +219,9 @@ static void fxc_value_and_mixed(const std::string& key, int& val, bool& mixed, b
             const wc::Channel& ch=wc_patch[f].channels[c];
             if(ch.attribute==wc::ATTR_DIMMER) continue;
             if(fxc_chan_key(ch)!=key) continue;
-            int v=(int)(stage ? output_devval : devval_edit_buffer())[ch.coarse_addr];   // [blind] scene ou cue en preparation
+            int v= scene_only ? (int)ltp_scene_devval(ch.coarse_addr)                           // [LTP faders] scene seule (bleu)
+                 : (stage || index_blind!=1) ? (int)ltp_effective_devval(ch.coarse_addr)   // [LTP faders] valeur reellement envoyee
+                                            : (int)devval_edit_buffer()[ch.coarse_addr];   // [blind] cue en preparation
             if(first<0)first=v; else if(v!=first) mixed=true;
             break;
         }
@@ -311,9 +313,9 @@ static void fxc_step_slot(const std::string& key, int dir)
             if(ch.slots.size()>=2){
                 int o=(int)ch.coarse_addr;
                 if(o>0 && o<514){
-                    int idx=fxc_slot_index(&ch,(int)devval_edit_buffer()[o]); if(idx<0) idx=0;
+                    int idx=fxc_slot_index(&ch,(int)(index_blind==1 ? devval_edit_buffer()[o] : ltp_effective_devval(o))); if(idx<0) idx=0;
                     idx+=dir; if(idx<0)idx=0; if(idx>=(int)ch.slots.size())idx=(int)ch.slots.size()-1;
-                    devval_edit_buffer()[o]=ch.slots[idx].from16;
+                    if(!hipass_write_devval(o,ch.slots[idx].from16)) devval_edit_buffer()[o]=ch.slots[idx].from16;
                 }
             }
             break;
@@ -336,7 +338,7 @@ static void fxc_set_slot(const std::string& key, int idx)
                 int o=(int)ch.coarse_addr;
                 if(o>0 && o<514){
                     int i2=idx; if(i2<0)i2=0; if(i2>=(int)ch.slots.size())i2=(int)ch.slots.size()-1;
-                    devval_edit_buffer()[o]=ch.slots[i2].from16;
+                    if(!hipass_write_devval(o,ch.slots[i2].from16)) devval_edit_buffer()[o]=ch.slots[i2].from16;
                 }
             }
             break;
@@ -378,7 +380,8 @@ void fxc_apply_delta(const char* name, int delta)
             if(ch.attribute==wc::ATTR_DIMMER) continue;
             if(fxc_chan_key(ch)!=key) continue;
             int o=(int)ch.coarse_addr;
-            if(o>0 && o<514){ unsigned short* b=devval_edit_buffer(); int v=(int)b[o]+delta; if(v<0)v=0; if(v>65535)v=65535; b[o]=(unsigned short)v; }
+            if(o>0 && o<514){ unsigned short* b=devval_edit_buffer(); int v=(int)(index_blind==1 ? b[o] : ltp_effective_devval(o))+delta; if(v<0)v=0; if(v>65535)v=65535;
+                if(!hipass_write_devval(o,v)) b[o]=(unsigned short)v; }   // [LTP faders] part de la valeur affichee ; [hipass] -> dans le fader
             break; // 1 channel de cet attribut par device
         }
     }
@@ -412,7 +415,7 @@ int fxc_apply_rgb_to_selected(int r, int g, int b)
             else if(k.compare(0,9,"ColorAdd_")==0) v=0;
             if(v<0) continue;
             int o=(int)ch.coarse_addr;
-            if(o>0 && o<514){ buf[o]=wc::dmx8_to_lvl(v); any=true; }
+            if(o>0 && o<514){ if(!hipass_write_devval(o,wc::dmx8_to_lvl(v))) buf[o]=wc::dmx8_to_lvl(v); any=true; }
         }
         if(any) n++;
     }
@@ -485,7 +488,7 @@ static void fxc_apply_home(const std::string& key)
             if(ch.attribute==wc::ATTR_DIMMER) continue;
             if(fxc_chan_key(ch)!=key) continue;
             int o=(int)ch.coarse_addr;
-            if(o>0&&o<514) devval_edit_buffer()[o]=output_devdefault[o];
+            if(o>0&&o<514){ if(!hipass_write_devval(o,output_devdefault[o])) devval_edit_buffer()[o]=output_devdefault[o]; }
             break;
         }
     }
@@ -688,7 +691,52 @@ static std::string fxc_value_text(const std::string& key, int refval, bool mixed
 // slotted (canal a modes) = facon EOS : la molette reste (plage continue) ET un declencheur de menu
 // en bas. mixed = plusieurs devices aux valeurs differentes -> "..." au lieu du nombre/mode.
 // [blind] deux valeurs empilees sous la molette (scene / preset) : la rangee home + F descend d'une ligne
-static inline int fxc_blind_dy(){ return (index_blind==1) ? 12 : 0; }
+// [LTP faders] Intensite des circuits selectionnes venant des faders (bufferFaders) : any = au moins un > 0.
+static void fxc_int_fader_value(int& val, bool& mixed, bool& any)
+{
+    any=false; mixed=false; int first=-1;
+    for(int c=1;c<514;c++) if(Selected_Channel[c]==1){
+        int v=(int)bufferFaders[c]; if(v>0) any=true;
+        if(first<0)first=v; else if(v!=first) mixed=true;
+    }
+    val = first<0?0:first;
+}
+static bool fxc_key_by_fader(const std::string& key);
+// Une 2e ligne de valeurs est affichee (blind : preset ; sinon : valeur issue des faders) -> on decale
+// d'autant les boutons home / F et la suite.
+static bool fxc_any_by_fader()
+{
+    int v; bool m, any; fxc_int_fader_value(v, m, any);
+    if(any) return true;
+    for(size_t f=0; f<wc_patch.size(); f++){
+        if(wc_patch[f].channels.empty()) continue;
+        if(!fxc_circuit_selected_device((int)wc_patch[f].channels[0].circuit)) continue;
+        for(size_t c=0;c<wc_patch[f].channels.size();c++){
+            const wc::Channel& ch=wc_patch[f].channels[c];
+            if(ch.attribute==wc::ATTR_DIMMER) continue;
+            if(ltp_owner_of((int)ch.coarse_addr)>=0) return true;
+        }
+    }
+    return false;
+}
+static inline int fxc_blind_dy(){ return (index_blind==1 || fxc_any_by_fader()) ? 12 : 0; }
+
+// [LTP faders] un parametre de devices selectionnes est-il impose par un fader (valeur en orange) ?
+static bool fxc_key_by_fader(const std::string& key)
+{
+    if(fxc_is_int(key)){ int v; bool m, any; fxc_int_fader_value(v, m, any); return any; }
+    for(size_t f=0; f<wc_patch.size(); f++){
+        if(wc_patch[f].channels.empty()) continue;
+        if(!fxc_circuit_selected_device((int)wc_patch[f].channels[0].circuit)) continue;
+        for(size_t c=0;c<wc_patch[f].channels.size();c++){
+            const wc::Channel& ch=wc_patch[f].channels[c];
+            if(ch.attribute==wc::ATTR_DIMMER || fxc_chan_key(ch)!=key) continue;
+            if(ltp_owner_of((int)ch.coarse_addr)>=0) return true;
+            break;
+        }
+    }
+    return false;
+}
 
 static void fxc_draw_encoder(int cx, int cy, const std::string& key, int refval, bool mixed, bool hovered,
                              bool slotted, const std::string& slotName,
@@ -760,8 +808,23 @@ static void fxc_draw_encoder(int cx, int cy, const std::string& key, int refval,
             std::string ss = fxc_value_text(key, stageval, stagemixed);
             petitchiffre.Print(ss.c_str(), cx - petitchiffre.TextWidth(ss.c_str())/2, by);                 // scene
             petitchiffrerouge.Print(vs.c_str(), cx - petitchiffrerouge.TextWidth(vs.c_str())/2, by + 12);  // preset (dessous)
-        } else {
-            petitchiffre.Print(vs.c_str(), cx - petitchiffre.TextWidth(vs.c_str())/2, by);
+        } else {   // [LTP faders] comme l'espace circuits : scene en bleu ; si un fader a la main, sa valeur en orange dessous
+            if(fxc_key_by_fader(key)){
+                int sv; bool smx; std::string fs;
+                if(fxc_is_int(key)){   // intensite : saisie (bleu) | niveau issu des faders (orange)
+                    sv=refval; smx=mixed;
+                    int fv; bool fmx, any; fxc_int_fader_value(fv, fmx, any);
+                    fs = fxc_value_text(key, fv, fmx);
+                } else {               // parametre : scene (bleu) | valeur imposee par le fader (orange)
+                    fxc_value_and_mixed(key, sv, smx, false, true);
+                    fs = vs;
+                }
+                std::string ss = fxc_value_text(key, sv, smx);
+                circuitlevel.Print(ss.c_str(), cx - circuitlevel.TextWidth(ss.c_str())/2, by);
+                circuitfaderlevel.Print(fs.c_str(), cx - circuitfaderlevel.TextWidth(fs.c_str())/2, by + 12);
+            } else {
+                circuitlevel.Print(vs.c_str(), cx - circuitlevel.TextWidth(vs.c_str())/2, by);
+            }
         }
     }
 }

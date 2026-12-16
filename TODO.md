@@ -232,6 +232,9 @@ Cibles :
 - [ ] Tester sur Intel et Apple Silicon (arm64)
 
 ## Devices — Control Fixtures (attributs GDTF)
+
+- [ ] **Pan par le chemin le plus court (option, désactivée par défaut)** — demandé par Jacques (17/12). Le fondu de pan est linéaire en valeur DMX : une lyre 540° peut faire le grand tour alors que la même direction existe à ±360°. Il faut d'abord lire l'amplitude réelle du pan (PhysicalFrom/To de la fiche GDTF, non lue aujourd'hui), puis au fondu choisir parmi les valeurs équivalentes (±360°, dans la plage) la plus proche du départ. Contreparties : la valeur d'arrivée n'est plus celle de la mémoire et dépend du point de départ ; câbles/butées → option par appareil ou générale.
+- [ ] **LTP faders, suites** : afficher dans Control Fixtures la valeur imposée par un fader ; paramètres des docks de type mémoire ; « Assert » à la Eos (ex. Shift+Flash : un fader monté reprend la main sans repasser par zéro) ; doc du LTP des faders ; lien fenêtre Color en mode DOCKS (étape 5).
 - [ ] Ascenseur HORIZONTAL des rouleaux (device à >9 canaux : ne tiennent pas dans la fenêtre)
 - [ ] Classer les attributs par CATÉGORIE GDTF (Feature : Position / Color / Beam / Gobo / Control…) — sections/onglets
 - [ ] COLOR PICKER pour les attributs couleur (ColorAdd R/G/B/W, ColorSub C/M/Y) au lieu de rouleaux séparés

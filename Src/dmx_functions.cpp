@@ -1290,6 +1290,63 @@ static inline int ltp_apply(int o, int v)
     return v;
 }
 
+// [LTP faders] Valeur REELLEMENT envoyee pour l'output o (gel, fondu du sequentiel, faders qui ont
+// la main) : ce que l'on voit. Sert a l'affichage de Control Fixtures, aux reglages (sans saut)
+// et a l'enregistrement des docks.
+unsigned short ltp_effective_devval(int o)
+{
+    if (o < 1 || o > 513) return 0;
+    if (devval_frozen[o]) return devval_freeze_val[o];
+    int from = output_devval[o], to = devval_preset[o];
+    int v = from + (int)((long long)(to - from) * niveauX2 / wc::LVL_MAX);
+    if (ltp_list_n > 0) v = ltp_apply(o, v);
+    if (v < 0) v = 0;
+    if (v > 65535) v = 65535;
+    return (unsigned short)v;
+}
+
+// [LTP faders] fader qui a la main sur l'output o (le plus recent), -1 si aucun.
+int ltp_owner_of(int o)
+{
+    if (o < 1 || o > 513) return -1;
+    for (int k = ltp_list_n - 1; k >= 0; k--) {
+        int f = ltp_list[k];
+        if (ltp_fader_act[f] <= ltp_manual_seq[o]) continue;
+        if (FaderDock_devmask[f][dock_used_by_fader_is[f]][o]) return f;
+    }
+    return -1;
+}
+
+// [hipass] En mode HiPass (hors blind), un reglage de parametre va DANS LE FADER (comme HiPass pour
+// l'intensite) : celui qui a la main sur l'output, sinon le dernier fader bouge a la main.
+// Seulement un dock "circuits". true = ecrit dans le fader (ne pas toucher la scene).
+bool hipass_write_devval(int o, int v)
+{
+    if (!index_do_hipass || index_blind == 1 || o < 1 || o > 513) return false;
+    int f = ltp_owner_of(o);
+    if (f < 0) f = last_fader_touched;
+    if (f < 0 || f > 47) return false;
+    int d = dock_used_by_fader_is[f];
+    if (d < 0 || d > 5 || DockTypeIs[f][d] != 0) return false;
+    if (v < 0) v = 0;
+    if (v > 65535) v = 65535;
+    FaderDock_devval[f][d][o] = (unsigned short)v;
+    FaderDock_devmask[f][d][o] = 1;
+    return true;
+}
+
+// [LTP faders] Valeur de SCENE de l'output o (gel, fondu du sequentiel), sans les faders.
+unsigned short ltp_scene_devval(int o)
+{
+    if (o < 1 || o > 513) return 0;
+    if (devval_frozen[o]) return devval_freeze_val[o];
+    int from = output_devval[o], to = devval_preset[o];
+    int v = from + (int)((long long)(to - from) * niveauX2 / wc::LVL_MAX);
+    if (v < 0) v = 0;
+    if (v > 65535) v = 65535;
+    return (unsigned short)v;
+}
+
 static void ltp_faders_prepare()
 {
     if (!ltp_init) {
@@ -1299,6 +1356,17 @@ static void ltp_faders_prepare()
         memset(ltp_manual_seq, 0, sizeof(ltp_manual_seq));
         memcpy(ltp_shadow, output_devval, sizeof(ltp_shadow));
         ltp_init = true;
+    }
+    // 0. [hipass] dernier fader bouge a la main (un fader anime par son LFO / cycle ne compte pas)
+    {
+        static unsigned short prev_lvl[48];
+        static bool prev_init = false;
+        for (int f = 0; f < 48; f++) {
+            if (prev_init && Fader[f] != prev_lvl[f] && lfo_mode_is[f] == 0 && !lfo_cycle_is_on[f])
+                last_fader_touched = f;
+            prev_lvl[f] = Fader[f];
+        }
+        prev_init = true;
     }
     // 1. faders actifs, date de prise de main
     for (int f = 0; f < 48; f++) {

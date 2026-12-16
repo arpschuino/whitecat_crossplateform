@@ -643,8 +643,8 @@ chlevelis=d;
  case 1://mode hipass faders
  if(Selected_Channel[ci]==1)
  {
-  FaderManipulating=highest_level_comes_from_fader[ci]-1;
-  if(DockTypeIs[FaderManipulating][dock_used_by_fader_is[FaderManipulating]]==0)//pas les contenus dynamiques, juste les circuits enregistrés on the fly
+  FaderManipulating=highest_level_comes_from_fader[ci]-1; if(FaderManipulating<0) FaderManipulating=last_fader_touched;   // [hipass] circuit eclaire par aucun fader : dernier fader bouge
+  if(FaderManipulating>=0 && FaderManipulating<48 && DockTypeIs[FaderManipulating][dock_used_by_fader_is[FaderManipulating]]==0)// [hipass] aucun fader n'eclaire le circuit -> rien//pas les contenus dynamiques, juste les circuits enregistrés on the fly
   {
    FaderDockContains[FaderManipulating][dock_used_by_fader_is[FaderManipulating]][ci]  =chlevelis;
   }
@@ -906,8 +906,8 @@ for (int i=1;i<513;i++)
  if(Selected_Channel[i]==1)
  {
 
-  FaderManipulating=highest_level_comes_from_fader[i]-1;
-  if(DockTypeIs[FaderManipulating][dock_used_by_fader_is[FaderManipulating]]==0)//pas les contenus dynamiques, juste les circuits enregistrés on the fly
+  FaderManipulating=highest_level_comes_from_fader[i]-1; if(FaderManipulating<0) FaderManipulating=last_fader_touched;   // [hipass] circuit eclaire par aucun fader : dernier fader bouge
+  if(FaderManipulating>=0 && FaderManipulating<48 && DockTypeIs[FaderManipulating][dock_used_by_fader_is[FaderManipulating]]==0)// [hipass] aucun fader n'eclaire le circuit -> rien//pas les contenus dynamiques, juste les circuits enregistrés on the fly
   {
   if(dmx_view==0)
   {
@@ -1008,8 +1008,8 @@ for (int i=1;i<513;i++)
 {
  if(Selected_Channel[i]==1)
  {
-  FaderManipulating=highest_level_comes_from_fader[i]-1;
-  if(DockTypeIs[FaderManipulating][dock_used_by_fader_is[FaderManipulating]]==0)//pas les contenus dynamiques, juste les circuits enregistrés on the fly
+  FaderManipulating=highest_level_comes_from_fader[i]-1; if(FaderManipulating<0) FaderManipulating=last_fader_touched;   // [hipass] circuit eclaire par aucun fader : dernier fader bouge
+  if(FaderManipulating>=0 && FaderManipulating<48 && DockTypeIs[FaderManipulating][dock_used_by_fader_is[FaderManipulating]]==0)// [hipass] aucun fader n'eclaire le circuit -> rien//pas les contenus dynamiques, juste les circuits enregistrés on the fly
   {
   if(dmx_view==0)
   {

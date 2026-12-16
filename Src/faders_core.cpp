@@ -54,6 +54,7 @@ int indicate_wich_fader_is_the_highest()
   for(int ig=1;ig<514;ig++)
   {
     int temp_highest=0;
+    highest_level_comes_from_fader[ig]=0;   // [hipass] sinon le dernier fader connu restait meme redescendu a zero
     for (int fd=0;fd<core_user_define_nb_faders;fd++)
     {
       if (FaderDoDmx[fd][ig]>temp_highest)

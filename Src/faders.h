@@ -52,8 +52,13 @@ extern char DockName[48][6][50];
 extern unsigned char FaderDockContains[48][6][514];
 extern unsigned short FaderDock_devval[48][6][514];   // [LTP faders] parametres devices du dock
 extern unsigned char  FaderDock_devmask[48][6][514];  // [LTP faders] 1 = output possede par le dock
-int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others);
+int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others, bool effective=false);   // effective : faders compris (Report)
 void dock_clear_devices(int fad, int dk);
+unsigned short ltp_effective_devval(int o);   // [LTP faders] valeur reellement envoyee (faders compris)
+unsigned short ltp_scene_devval(int o);       // [LTP faders] valeur de scene (sans les faders)
+extern int last_fader_touched;               // [hipass] dernier fader bouge a la main (-1 = aucun)
+int  ltp_owner_of(int o);                     // [LTP faders] fader qui a la main sur l'output (-1 = aucun)
+bool hipass_write_devval(int o, int v);       // [hipass] reglage de parametre ecrit dans le fader (true = fait)
 extern unsigned short FaderDoDmx[49][514]; // [fader 16 bit]
 extern bool show_who_is_in_FADER_DOCK[514];
 extern bool FaderLocked[48];

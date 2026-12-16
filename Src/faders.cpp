@@ -51,6 +51,7 @@ unsigned char FaderDockContains[48][6][514];
 // outputs que le dock "possede" (seuls ceux-la seront pris en main quand le fader monte).
 unsigned short FaderDock_devval[48][6][514];
 unsigned char  FaderDock_devmask[48][6][514];
+int last_fader_touched = -1;   // [hipass] dernier fader bouge a la main (souris, MIDI...) ; LFO/cycle exclus
 unsigned short FaderDoDmx[49][514]; // [fader 16 bit] sortie de chaque fader (49 pour éviter débordement ECHO SNAP)
 bool show_who_is_in_FADER_DOCK[514];
 bool FaderLocked[48];

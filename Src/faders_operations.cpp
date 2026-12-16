@@ -85,7 +85,7 @@ void dock_clear_devices(int fad, int dk)
  memset(FaderDock_devmask[fad][dk], 0, sizeof(FaderDock_devmask[fad][dk]));
 }
 
-int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others)
+int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others, bool effective)
 {
  if(fad<0 || fad>47 || dk<0 || dk>5) return 0;
  if(!keep_others) dock_clear_devices(fad,dk);
@@ -103,7 +103,9 @@ int dock_capture_devices(int fad, int dk, const bool* circuits, bool keep_others
    if(ch.attribute==wc::ATTR_DIMMER) continue;   // ATTR_RAW compris : CMY, roues, gobos... reglables dans Control Fixtures
    int o=(int)ch.coarse_addr;
    if(o<1 || o>513) continue;
-   FaderDock_devval[fad][dk][o]=src[o];
+   // Store/Modify : la SCENE (sequentiel + reglages), sans les faders, comme l'intensite (retoucher un fader : HiPass).
+   // Report (effective) : tout ce qui sort, faders compris, comme Report le fait pour l'intensite.
+   FaderDock_devval[fad][dk][o]=effective ? ltp_effective_devval(o) : src[o];
    FaderDock_devmask[fad][dk][o]=1;
    any=true;
   }
@@ -388,7 +390,7 @@ int DoReport(int fad, int dk)
  if(wc::lvl_to_dmx8(bufferFaders[u])>FaderDockContains[fad][dk][u]){FaderDockContains[fad][dk][u]=wc::lvl_to_dmx8(bufferFaders[u]);}
  }
  { bool _circ[514]; for(int c=0;c<514;c++) _circ[c]=(c>0 && FaderDockContains[fad][dk][c]>0);
-   dock_capture_devices(fad,dk,_circ,false); }   // [LTP faders]
+   dock_capture_devices(fad,dk,_circ,false,true); }   // [LTP faders] Report : parametres tels qu'on les voit
  for (int x=1;x<514;x++)
  {
  bufferSaisie[x]=0;
