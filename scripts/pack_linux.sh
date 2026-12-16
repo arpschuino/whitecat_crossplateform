@@ -31,7 +31,9 @@ for item in "$BASE"/*; do
     case "$b" in lib|Whitecat_Crossplatform|whitecat.log) continue ;; esac
     cp -r "$item" "$D/"
 done
-rm -rf "$D/saves/last_save"
+# derniere sauvegarde vierge (chargee au demarrage ; sans elle : "Error opening file memories...")
+rm -rf "$D/saves/last_save"; mkdir -p "$D/saves"
+tar xzf "$ROOT/scripts/runtime/last_save.tar.gz" -C "$D/saves"
 
 # correction de données : GamColor 365 Warm_Straw (bleu 285 -> 185)
 for f in "$D"/ressources/gel_list_*order.txt; do

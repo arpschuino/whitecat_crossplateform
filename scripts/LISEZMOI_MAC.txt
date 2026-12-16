@@ -8,41 +8,35 @@ Stage lighting console. macOS build for Apple Silicon Macs (M1, M2, M3, M4...).
 
 INSTALLATION
 -------------
-FR : 1. Décompresser le zip et placer le dossier où vous voulez (Documents,
-        Applications...). Gardez WhiteCat.app et les autres dossiers (Fonts,
-        user, saves...) ENSEMBLE : l'application cherche ses fichiers à côté d'elle.
+FR : 1. Ouvrir le fichier .dmg, puis glisser WhiteCat dans le dossier Applications.
 
-     2. L'application n'est pas signée par Apple. Une seule fois, ouvrir le
-        Terminal (Applications > Utilitaires > Terminal), taper :
-
-          xattr -cr
-
-        (avec un espace à la fin), puis glisser le dossier de WhiteCat dans la
-        fenêtre du Terminal, et appuyer sur Entrée.
-
-     3. Double-clic sur WhiteCat.app.
-
-        Si macOS dit encore que l'application ne peut pas être ouverte :
+     2. Premier lancement : l'application n'est pas signée par Apple, macOS la bloque.
+        Double-clic sur WhiteCat, fermer le message, puis :
         Réglages Système > Confidentialité et sécurité > en bas, « Ouvrir quand même ».
+        (Une seule fois.)
 
-EN : 1. Unzip and put the folder wherever you like (Documents, Applications...).
-        Keep WhiteCat.app and the other folders (Fonts, user, saves...)
-        TOGETHER: the application looks for its files next to itself.
+     3. Vos spectacles et réglages sont dans le dossier  Documents/WhiteCat
+        (créé au premier lancement : saves, user, audio, plans, import_export...).
+        Une nouvelle version de WhiteCat ne les écrase pas.
 
-     2. The application is not signed by Apple. Once, open Terminal
-        (Applications > Utilities > Terminal), type:
+     Art-Net : au premier envoi, macOS peut demander l'accès au « réseau local » :
+     accepter (sinon : Réglages Système > Confidentialité et sécurité > Réseau local).
 
-          xattr -cr
+EN : 1. Open the .dmg file, then drag WhiteCat into the Applications folder.
 
-        (with a trailing space), then drag the WhiteCat folder into the
-        Terminal window, and press Enter.
-
-     3. Double-click WhiteCat.app.
-
-        If macOS still says the application cannot be opened:
+     2. First launch: the application is not signed by Apple, macOS blocks it.
+        Double-click WhiteCat, close the message, then:
         System Settings > Privacy & Security > at the bottom, "Open Anyway".
+        (Only once.)
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     3. Your shows and settings are in the  Documents/WhiteCat  folder
+        (created at first launch: saves, user, audio, plans, import_export...).
+        A new version of WhiteCat does not overwrite them.
+
+     Art-Net: on first send, macOS may ask for "local network" access:
+     accept it (otherwise: System Settings > Privacy & Security > Local Network).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 DMX
 ----
@@ -58,8 +52,8 @@ EN : - Art-Net (network): works as on Windows and Linux.
 
 DOCUMENTATION
 --------------
-FR : dossier doc/ (introduction.html), ou en ligne :
-EN : doc/ folder (introduction.html), or online:
+FR : bouton Help de WhiteCat, ou en ligne :
+EN : WhiteCat's Help button, or online:
 https://arpschuino.github.io/whitecat_crossplateform/doc/introduction.html
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
