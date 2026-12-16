@@ -2,6 +2,16 @@
 
 ## Version 0.9.2 (en cours — Jacques Bouault)
 
+### Paquets Linux / Raspberry Pi / Mac, saisie directe de l'IP — retours de Théo (décembre)
+
+- **Paquets Linux, Raspberry Pi et Mac fabriqués automatiquement** (GitHub Actions, `.github/workflows/build.yml`, scripts `scripts/pack_linux.sh`, `pack_mac.sh`, `mac_deps.sh`). Linux compilé sur Ubuntu 22.04 : fonctionne sur Ubuntu 22.04+, Debian 12, Raspberry Pi OS Bookworm. Documentation incluse.
+- **Fix Linux : les bibliothèques embarquées cherchaient leurs voisines dans le système** (RUNPATH de libpulse) → WhiteCat pouvait refuser de démarrer sur une autre distribution. Corrigé (patchelf `$ORIGIN`).
+- **Fix : « Error opening file memories… » au premier lancement** des paquets Linux / Mac : la sauvegarde vierge `saves/last_save` manquait (`scripts/runtime/last_save.tar.gz`).
+- **Mac (Apple Silicon, macOS 11+)** : application autonome `WhiteCat.app` en image disque `.dmg` (frameworks SDL2 officiels). Les fichiers livrés sont dans l'application ; le dossier de travail est `Documents/WhiteCat` (spectacles, réglages, jamais écrasés par une mise à jour). Corrige « Couldn't load Fonts/doom.ttf » quand macOS déplace une application non signée (App Translocation).
+- **Mac : touches [+] et [-] reconnues** sur clavier Mac (AZERTY : le « = + » n'est pas à la même place que sur PC) → « 1 + 2 + 50 Entrée » fonctionne.
+- **CFG > dmx : saisie directe de l'adresse IP Art-Net** (« To IP ») : double-clic, taper, Entrée. Une adresse invalide est refusée avec un message (« Invalid IP address ») et l'ancienne est gardée. L'ancienne méthode (taper puis cliquer la case) reste. Doc DMX : rappel de l'adresse de diffusion en Broadcast (x.x.x.255).
+- **Saisie directe (tous les champs) : un clic en dehors du champ valide la saisie**, et les espaces de fin laissés par les anciennes saisies F5 ne sont plus édités (les premiers retours arrière les effaçaient sans effet visible).
+
 ### Wizard et Channel Views — retours d'Eric (décembre)
 
 - **Fix : la vue « Patched » restait vide après un patch.** Elle excluait tout circuit déjà présent dans une autre Channel View : avec des vues couvrant tous les circuits, elle se vidait. Elle liste désormais **tous** les circuits patchés, comme l'indique la doc (même correctif qu'en 0.10).
