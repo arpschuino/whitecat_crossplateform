@@ -57,9 +57,6 @@ La fenêtre Minifaders offre une vue synthétique de l&#039;état des 48 faders.
 Les 48 minifaders représentent les mêmes faders que l&#039;espace Faders.
 </p>
 
-<p>
-Pour les utilisateurs de versions antérieures (0.7.6 et précédentes) : les All At Zero et les Lock Presets sont intégrés dans cette fenêtre.
-</p>
 
 <p>
 Pour accéder aux Minifaders, taper [Shift-F10].
@@ -108,12 +105,16 @@ Ce système de sélection de faders ouvre sur l&#039;une des autres particularit
 Le minifader se présente de la manière suivante :
 </p>
 <ul>
-<li class="level1"><div class="li"> la case de sélection du minifader pour les presets de sélection</div></li>
+<li class="level1"><div class="li"> la case de sélection du minifader, avec son numéro, pour les presets de sélection</div></li>
 <li class="level1"><div class="li"> le fader</div></li>
 <li class="level1"><div class="li"> le niveau du fader</div></li>
 <li class="level1"><div class="li"> (en rouge : le niveau de lock si en mode lock)</div></li>
+<li class="level1"><div class="li"> la petite case du <strong>damper</strong> (lissage du fader) : cliquer pour l'activer ou le désactiver ; elle est bleue quand le damper est actif</div></li>
 <li class="level1"><div class="li"> la case de flash, qui affiche le dock actif du fader et indique si ce dock est en Loop</div></li>
 </ul>
+<p>
+Le numéro du minifader est en gris clair. <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span> Il passe en <strong>jaune pâle</strong> quand le dock actif porte des paramètres d'appareils asservis, et en <strong>jaune vif</strong> quand le fader a la main sur ces paramètres (voir <a href="faders_devices.html" class="wikilink1">Les paramètres des appareils dans les faders</a>).
+</p>
 
 <p>
 <img src="minifaders_selected.jpeg" class="media" title="minifaders_selected.jpg" alt="minifaders_selected.jpg" />
@@ -374,12 +375,14 @@ Dans la fenêtre Minifaders, vous pouvez voir au survol le contenu d&#039;un Fgr
 <h3 class="sectionedit15" id="affecter_les_commandes_en_midi">Affecter les commandes en midi</h3>
 <div class="level3">
 <ol>
-<li class="level1"><div class="li"> Cliquer [CFG MENU] &gt; Page [MIDI] &gt; [MIDI AFFECTATION]</div></li>
-<li class="level1"><div class="li"> Cliquer le mode d&#039;attribution (solo, x8)</div></li>
+<li class="level1"><div class="li"> Cliquer <strong>[MidiAffect]</strong> dans la barre du haut ; recliquer pour passer du mode <strong>Solo</strong> au mode <strong>X8</strong> (par lot de 8)</div></li>
 <li class="level1"><div class="li"> Survoler le bouton désiré (il apparaît encadré en rouge)</div></li>
 <li class="level1"><div class="li"> Appuyer sur la touche midi désirée</div></li>
 <li class="level1"><div class="li"> Cliquer le bouton auquel affecter le signal reçu</div></li>
 </ol>
+<p>
+Pour le détail des modes, voir <a href="configuration_affectation_midi.html" class="wikilink1">Configuration MIDI et affectations MIDI</a>.
+</p>
 </div>
 
 </div>

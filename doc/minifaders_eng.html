@@ -57,9 +57,6 @@ The Minifaders window provides a compact view of all 48 faders.
 The 48 minifaders represent the same faders as the Faders space.
 </p>
 
-<p>
-For users of earlier versions (0.7.6 and below): All At Zero and Lock Presets are now integrated into this window.
-</p>
 
 <p>
 To open the Minifaders window, press [Shift-F10].
@@ -108,12 +105,16 @@ This fader selection system opens up two other features of the Minifaders:
 Each minifader displays:
 </p>
 <ul>
-<li class="level1"><div class="li"> the selection checkbox (for selection presets)</div></li>
+<li class="level1"><div class="li"> the selection checkbox, with the fader number (for selection presets)</div></li>
 <li class="level1"><div class="li"> the fader</div></li>
 <li class="level1"><div class="li"> the fader level</div></li>
 <li class="level1"><div class="li"> (in red: the lock level when in lock mode)</div></li>
+<li class="level1"><div class="li"> the small <strong>damper</strong> box (fader smoothing): click to turn it on or off; it is blue when the damper is on</div></li>
 <li class="level1"><div class="li"> the flash button, showing the active dock and whether it is in Loop</div></li>
 </ul>
+<p>
+The minifader number is light grey. <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="New in version 0.10">0.10</span> It turns <strong>pale yellow</strong> when the active dock carries moving fixture parameters, and <strong>bright yellow</strong> when the fader has control of those parameters (see <a href="faders_devices_eng.html" class="wikilink1">Device parameters in the faders</a>).
+</p>
 
 <p>
 <img src="minifaders_selected.jpeg" class="media" title="minifaders_selected.jpg" alt="minifaders_selected.jpg" />
@@ -373,12 +374,14 @@ In the Minifaders window, you can hover over a fader to see the content of its F
 <h3 class="sectionedit15" id="midi_assignments">MIDI assignments</h3>
 <div class="level3">
 <ol>
-<li class="level1"><div class="li"> Click [CFG MENU] &gt; [MIDI] page &gt; [MIDI AFFECTATION]</div></li>
-<li class="level1"><div class="li"> Click the assignment mode (solo, x8)</div></li>
+<li class="level1"><div class="li"> Click <strong>[MidiAffect]</strong> in the top bar; click again to switch from <strong>Solo</strong> mode to <strong>X8</strong> mode (series of 8)</div></li>
 <li class="level1"><div class="li"> Hover over the desired button (it appears outlined in red)</div></li>
 <li class="level1"><div class="li"> Press the desired MIDI key</div></li>
 <li class="level1"><div class="li"> Click the button to assign the received signal to it</div></li>
 </ol>
+<p>
+For details on the modes, see <a href="configuration_affectation_midi_eng.html" class="wikilink1">MIDI configuration and assignments</a>.
+</p>
 </div>
 
 </div>
