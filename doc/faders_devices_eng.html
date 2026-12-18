@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>Device parameters in the faders — WhiteCat</title>
+  <meta name="date" content="2026-12-18"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
+</head>
+<body>
+<div class="dokuwiki export">
+
+<div class="lang-switch"><a href="faders_devices.html">🇫🇷 Version française</a></div>
+
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table of contents</h3>
+<div>
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#faders_devices">Device parameters in the faders</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#principle">The principle: intensity in HTP, parameters in LTP</a></div></li>
+<li class="level2"><div class="li"><a href="#recording">Recording parameters in a dock</a></div></li>
+<li class="level2"><div class="li"><a href="#control">Raising and lowering the fader: who has control?</a></div></li>
+<li class="level2"><div class="li"><a href="#indicators">On-screen indicators</a></div></li>
+<li class="level2"><div class="li"><a href="#hipass">Editing a fader: HiPass</a></div></li>
+<li class="level2"><div class="li"><a href="#memories">“Stage + faders” memories</a></div></li>
+<li class="level2"><div class="li"><a href="#philosophy">Why two logics?</a></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1><a name="faders_devices" id="faders_devices">Device parameters in the faders</a></h1>
+
+<p class="level1">
+Besides the levels of its channels, a fader can carry the <strong>parameters of moving lights and other devices</strong>: colour, position, zoom, gobo… Raising a “blue mood” fader can thus both light LED PARs and turn them blue, or bring up moving heads and aim them at the singer.
+</p>
+<p class="level1">
+To set device parameters, see <a href="control_fixtures_eng.html" class="wikilink1">Controlling moving fixtures (Control Fixtures)</a>. For faders and docks in general, see <a href="espace_faders_eng.html" class="wikilink1">The Faders space</a>.
+</p>
+
+
+<h2><a name="principle" id="principle">The principle: intensity in HTP, parameters in LTP</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>intensity</strong> stays in <strong>HTP</strong> (highest takes precedence), as always in WhiteCat. Nothing changes for conventional channels;</div>
+</li>
+<li class="level1"><div class="li"> <strong>parameters</strong> are in <strong>LTP</strong> (latest takes precedence): when a fader is raised, it <strong>takes control</strong> of the parameters it contains. “Highest” would make no sense for a colour or a position.</div>
+</li>
+</ul>
+<p class="level2">
+Only faders in <strong>HTP</strong> mode (normal mode) carry parameters. FX modes (Substract, Add, Screen, Exclusion, Off) act on intensity only.
+</p>
+
+
+<h2><a name="recording" id="recording">Recording parameters in a dock</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>[STORE] / F1</strong>: the dock records the stage levels and the parameters of the devices that are <strong>lit</strong> on stage. The message “Stage Stored in F… Dock… <strong>+ n devices</strong>” tells how many devices were recorded;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[MODIFY] / F2</strong>: the parameters of the <strong>selected</strong> devices are (re)recorded, <strong>even at 0%</strong>. This is how to make a <strong>parameters-only</strong> fader (for example a colour without intensity): select the devices at 0, set their colour, Modify on the dock;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[REPORT] / F3</strong>: as for intensity, everything that is output goes into the dock, including parameters set by other faders;</div>
+</li>
+<li class="level1"><div class="li"> a <strong>memory</strong> dock carries the memory's parameters, for the devices that are <strong>lit</strong> in that memory. As for intensity, it follows the memory: if the memory is re-recorded, the fader follows.</div>
+</li>
+</ul>
+<p class="level2">
+STORE and MODIFY take the <strong>stage</strong> (sequencer and manual settings), without the faders: to change what a fader does, use <a href="#hipass">HiPass</a>.
+</p>
+<p class="level2">
+Dock parameters are saved with the show.
+</p>
+
+
+<h2><a name="control" id="control">Raising and lowering the fader: who has control?</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> when the fader <strong>leaves zero</strong>, it takes control of its parameters;</div>
+</li>
+<li class="level1"><div class="li"> parameters <strong>follow the fader travel</strong>: at half travel, a colour is halfway between the stage colour and the fader colour; at 100% it is reached;</div>
+</li>
+<li class="level1"><div class="li"> the <strong>last fader raised wins</strong>. When it is lowered, control goes back to the fader raised before it, then, when no fader has control any more, to the sequencer;</div>
+</li>
+<li class="level1"><div class="li"> a <strong>GO</strong> takes control back: parameters fade from their current value to the next memory. A setting in <strong>Control Fixtures</strong> also takes control of the parameter touched;</div>
+</li>
+<li class="level1"><div class="li"> a fader that has lost control gets it back by <strong>bringing it down to zero and raising it again</strong>;</div>
+</li>
+<li class="level1"><div class="li"> <strong>Flash</strong> applies the fader's parameters at once; a fader driven by an <strong>LFO</strong> makes its parameters vary with its level.</div>
+</li>
+</ul>
+<p class="level2">
+Example: the PARs are red (memory on stage). Raise fader 1 (blue): the colour glides to blue. Raise fader 2 (green): the PARs turn green. Lower fader 2: back to fader 1's blue. Lower fader 1: back to the memory's red.
+</p>
+<p class="level2">
+Movements (pan, tilt) follow DMX values: a moving head may take “the long way round” if its start and end positions are far apart in value, even if they are close in direction.
+</p>
+
+
+<h2><a name="indicators" id="indicators">On-screen indicators</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> the <strong>fader number</strong> (Faders and Minifaders windows) turns <strong>pale yellow</strong> when its active dock carries parameters, and <strong>bright yellow</strong> when the fader has control of those parameters;</div>
+</li>
+<li class="level1"><div class="li"> in <strong>Control Fixtures</strong>, as in the channel space: the stage value in <strong>blue</strong> and, below, the value set by a fader in <strong>orange</strong> (for intensity: the level coming from the faders).</div>
+</li>
+</ul>
+
+
+<h2><a name="hipass" id="hipass">Editing a fader: HiPass</a></h2>
+<p class="level2">
+In <strong>[HiPass]</strong> mode, you edit the content of the faders rather than the stage:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> a <strong>parameter</strong> setting in Control Fixtures goes into the fader that has control of that parameter; if there is none, into the <strong>last fader moved</strong> by hand;</div>
+</li>
+<li class="level1"><div class="li"> for <strong>intensity</strong>, the level goes into the fader sending the highest level to the channel; if no fader lights the channel, into the <strong>last fader moved</strong> by hand.</div>
+</li>
+</ul>
+<p class="level2">
+Only “channels” docks can be edited this way (not memories or dynamic contents). A fader driven by its LFO does not count as “moved by hand”.
+</p>
+
+
+<h2><a name="memories" id="memories">“Stage + faders” memories</a></h2>
+<p class="level2">
+<strong>Shift+F3</strong> (create) and <strong>Ctrl+F3</strong> (re-record) a “stage + faders” memory also take device parameters <strong>as you see them</strong>, faders included.
+</p>
+
+
+<h2><a name="philosophy" id="philosophy">Why two logics?</a></h2>
+<p class="level2">
+In WhiteCat, faders work as <strong>layers</strong> for intensity (see <a href="fxmodes_eng.html" class="wikilink1">FX modes</a>): fader 1 is at the bottom, fader 48 on top, and FX modes act on what is below. The fader <strong>number</strong> is what counts.
+</p>
+<p class="level2">
+For device parameters, WhiteCat instead follows the rule of all lighting consoles: the <strong>moment</strong> the fader is raised is what counts (the latest wins). During a show, you expect the fader you have just raised to take control, whatever its number. Both logics coexist: layers for intensity, LTP for parameters.
+</p>
+
+
+</div>
+</body>
+</html>

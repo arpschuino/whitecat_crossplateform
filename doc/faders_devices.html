@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>Les paramètres des appareils dans les faders — WhiteCat</title>
+  <meta name="date" content="2026-12-18"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
+</head>
+<body>
+<div class="dokuwiki export">
+
+<div class="lang-switch"><a href="faders_devices_eng.html">🇬🇧 English</a></div>
+
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table des matières</h3>
+<div>
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#faders_devices">Les paramètres des appareils dans les faders</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#principe">Le principe : intensité en HTP, paramètres en LTP</a></div></li>
+<li class="level2"><div class="li"><a href="#enregistrer">Enregistrer des paramètres dans un dock</a></div></li>
+<li class="level2"><div class="li"><a href="#prise_de_main">Monter et descendre le fader : qui a la main ?</a></div></li>
+<li class="level2"><div class="li"><a href="#reperes">Les repères à l'écran</a></div></li>
+<li class="level2"><div class="li"><a href="#hipass">Retoucher un fader : HiPass</a></div></li>
+<li class="level2"><div class="li"><a href="#memoires">Mémoires « scène + faders »</a></div></li>
+<li class="level2"><div class="li"><a href="#philosophie">Pourquoi deux logiques ?</a></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1><a name="faders_devices" id="faders_devices">Les paramètres des appareils dans les faders</a></h1>
+
+<p class="level1">
+Un fader peut porter, en plus des niveaux de ses circuits, les <strong>paramètres des appareils asservis</strong> (devices) : couleur, position, zoom, gobo… Monter un fader « ambiance bleue » peut ainsi à la fois allumer des PAR LED et les passer en bleu, ou monter des lyres et les orienter sur le chanteur.
+</p>
+<p class="level1">
+Pour régler les paramètres des appareils, voir <a href="control_fixtures.html" class="wikilink1">Contrôler les appareils asservis (Control Fixtures)</a>. Pour le fonctionnement général des faders et de leurs docks, voir <a href="espace_faders2.html" class="wikilink1">L'espace Faders</a>.
+</p>
+
+
+<h2><a name="principe" id="principe">Le principe : intensité en HTP, paramètres en LTP</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> l'<strong>intensité</strong> reste en <strong>HTP</strong> (le plus haut gagne), comme toujours dans WhiteCat. Rien ne change pour les circuits classiques ;</div>
+</li>
+<li class="level1"><div class="li"> les <strong>paramètres</strong> sont en <strong>LTP</strong> (le dernier gagne) : quand on monte un fader, il <strong>prend la main</strong> sur les paramètres qu'il contient. « Le plus haut » n'aurait pas de sens pour une couleur ou une position.</div>
+</li>
+</ul>
+<p class="level2">
+Seuls les faders en mode <strong>HTP</strong> (mode normal) portent des paramètres. Les modes FX (Substract, Add, Screen, Exclusion, Off) n'agissent que sur l'intensité.
+</p>
+
+
+<h2><a name="enregistrer" id="enregistrer">Enregistrer des paramètres dans un dock</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>[STORE] / F1</strong> : le dock mémorise les niveaux de la scène et les paramètres des appareils <strong>allumés</strong> sur scène. Le message « Stage Stored in F… Dock… <strong>+ n devices</strong> » indique combien d'appareils ont été mémorisés ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[MODIFY] / F2</strong> : les paramètres des appareils <strong>sélectionnés</strong> sont (re)mémorisés, <strong>même à 0 %</strong>. C'est ainsi qu'on fait un fader de <strong>paramètres seuls</strong> (par exemple une couleur sans intensité) : sélectionner les appareils à 0, régler leur couleur, Modify sur le dock ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>[REPORT] / F3</strong> : comme pour l'intensité, tout ce qui sort est reporté dans le dock, paramètres imposés par les autres faders compris ;</div>
+</li>
+<li class="level1"><div class="li"> un dock <strong>mémoire</strong> porte les paramètres de la mémoire, pour les appareils <strong>allumés</strong> dans cette mémoire. Comme pour l'intensité, il suit la mémoire : si on la ré-enregistre, le fader suit.</div>
+</li>
+</ul>
+<p class="level2">
+STORE et MODIFY prennent la <strong>scène</strong> (séquentiel et réglages), sans les faders : pour modifier ce que fait un fader, utiliser <a href="#hipass">HiPass</a>.
+</p>
+<p class="level2">
+Les paramètres des docks sont enregistrés avec le spectacle.
+</p>
+
+
+<h2><a name="prise_de_main" id="prise_de_main">Monter et descendre le fader : qui a la main ?</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> quand le fader <strong>quitte zéro</strong>, il prend la main sur ses paramètres ;</div>
+</li>
+<li class="level1"><div class="li"> les paramètres <strong>suivent la course</strong> du fader : à mi-course, une couleur est à mi-chemin entre celle de la scène et celle du fader ; à 100 %, elle est atteinte ;</div>
+</li>
+<li class="level1"><div class="li"> le <strong>dernier fader monté gagne</strong>. Quand on le redescend, la main revient au fader monté avant lui, puis, quand plus aucun fader n'a la main, au séquentiel ;</div>
+</li>
+<li class="level1"><div class="li"> un <strong>GO</strong> reprend la main : les paramètres partent en fondu de leur valeur du moment vers la mémoire suivante. Un réglage dans <strong>Control Fixtures</strong> reprend aussi la main sur le paramètre touché ;</div>
+</li>
+<li class="level1"><div class="li"> un fader qui a perdu la main la reprend en le <strong>redescendant à zéro puis en le remontant</strong> ;</div>
+</li>
+<li class="level1"><div class="li"> <strong>Flash</strong> applique aussitôt les paramètres du fader ; un fader animé par un <strong>LFO</strong> fait varier ses paramètres avec son niveau.</div>
+</li>
+</ul>
+<p class="level2">
+Exemple : les PAR sont rouges (mémoire en scène). Monter le fader 1 (bleu) : la couleur glisse vers le bleu. Monter le fader 2 (vert) : les PAR passent au vert. Redescendre le fader 2 : retour au bleu du fader 1. Redescendre le fader 1 : retour au rouge de la mémoire.
+</p>
+<p class="level2">
+Les mouvements (pan, tilt) suivent les valeurs DMX : une lyre peut faire « le grand tour » si sa position de départ et d'arrivée sont éloignées en valeur, même si elles sont proches en direction.
+</p>
+
+
+<h2><a name="reperes" id="reperes">Les repères à l'écran</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> le <strong>numéro du fader</strong> (fenêtres Faders et Minifaders) passe en <strong>jaune pâle</strong> quand son dock actif porte des paramètres, et en <strong>jaune vif</strong> quand le fader a la main sur ces paramètres ;</div>
+</li>
+<li class="level1"><div class="li"> dans <strong>Control Fixtures</strong>, comme dans l'espace circuits : la valeur de scène en <strong>bleu</strong> et, dessous, la valeur imposée par un fader en <strong>orange</strong> (pour l'intensité : le niveau issu des faders).</div>
+</li>
+</ul>
+
+
+<h2><a name="hipass" id="hipass">Retoucher un fader : HiPass</a></h2>
+<p class="level2">
+En mode <strong>[HiPass]</strong>, on retouche le contenu des faders plutôt que la scène :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> un réglage de <strong>paramètre</strong> dans Control Fixtures va dans le fader qui a la main sur ce paramètre ; s'il n'y en a pas, dans le <strong>dernier fader bougé</strong> à la main ;</div>
+</li>
+<li class="level1"><div class="li"> pour l'<strong>intensité</strong>, le niveau va dans le fader qui envoie le niveau le plus haut au circuit ; si aucun fader n'éclaire le circuit, dans le <strong>dernier fader bougé</strong> à la main.</div>
+</li>
+</ul>
+<p class="level2">
+Seuls les docks « circuits » se retouchent ainsi (pas les mémoires ni les contenus dynamiques). Un fader animé par son LFO ne compte pas comme « bougé à la main ».
+</p>
+
+
+<h2><a name="memoires" id="memoires">Mémoires « scène + faders »</a></h2>
+<p class="level2">
+<strong>Shift+F3</strong> (créer) et <strong>Ctrl+F3</strong> (ré-enregistrer) une mémoire « scène + faders » prennent aussi les paramètres des appareils <strong>tels qu'on les voit</strong>, faders compris.
+</p>
+
+
+<h2><a name="philosophie" id="philosophie">Pourquoi deux logiques ?</a></h2>
+<p class="level2">
+Dans WhiteCat, les faders fonctionnent comme des <strong>calques</strong> pour l'intensité (voir <a href="fx_modes.html" class="wikilink1">Les modes FX</a>) : le fader 1 est en dessous, le 48 au-dessus, et les modes FX agissent sur ce qui est en dessous. C'est le <strong>numéro</strong> du fader qui compte.
+</p>
+<p class="level2">
+Pour les paramètres des appareils, WhiteCat suit au contraire la règle de toutes les consoles : c'est le <strong>moment</strong> où l'on monte le fader qui compte (le dernier gagne). En spectacle, on s'attend à ce que le fader que l'on vient de monter prenne la main, quel que soit son numéro. Les deux logiques coexistent : calques pour l'intensité, LTP pour les paramètres.
+</p>
+
+
+</div>
+</body>
+</html>
