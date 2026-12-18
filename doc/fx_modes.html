@@ -2,263 +2,140 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>fx_modes</title>
-<meta name="generator" content="DokuWiki"/>
-<meta name="robots" content="index,follow"/>
-<meta name="date" content="2011-12-20T00:04:24+0100"/>
-<meta name="keywords" content="fx_modes"/>
-<link rel="search" type="application/opensearchdescription+xml" href="lib/exe/opensearch.html" title="White Cat lighting board"/>
-<link rel="start" href="fx_modes.html"/>
-<link rel="contents" href="fx_modes.html" title="Plan du site"/>
-<link rel="alternate" type="application/rss+xml" title="Derniers changements" />
-<link rel="alternate" type="application/rss+xml" title="Namespace actuel" />
-<link rel="alternate" type="text/html" title="HTML brut" href="fx_modes.html"/>
-<link rel="alternate" type="text/plain" title="Wiki balise" href="fx_modes.html"/>
-<link rel="canonical" href="http://www.le-chat-noir-numerique.fr/whitecat/dokuwiki/doku.php?id=fx_modes"/>
-<link rel="stylesheet" type="text/css" href="lib/exe/css.php.t.dokuwiki.css"/>
-<script type="text/javascript">/*<![CDATA[*/var NS='';var JSINFO = {"id":"fx_modes","namespace":""};
-/*!]]>*/</script>
-<script type="text/javascript" charset="utf-8" src="lib/exe/js.php.t.dokuwiki.js"></script>
+  <title>FX modes des faders — WhiteCat</title>
+  <meta name="date" content="2026-12-18"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
+
+<div class="lang-switch"><a href="fxmodes_eng.html">🇬🇧 English</a></div>
+
 <!-- TOC START -->
 <div id="dw__toc">
 <h3 class="toggle">Table des matières</h3>
 <div>
-
 <ul class="toc">
-<li class="level2"><div class="li"><a href="#les_differents_modes_fx_de_restitution">Les différents modes FX de restitution</a></div>
+<li class="level1"><div class="li"><a href="#fx_modes">FX modes des faders</a></div>
 <ul class="toc">
-<li class="level3"><div class="li"><a href="#dans_le_buffer_faders_le_htp_de_base">Dans le Buffer Faders, le HTP de base</a></div></li>
-<li class="level3"><div class="li"><a href="#en_fx_mode">En FX mode</a></div></li>
-<li class="level3"><div class="li"><a href="#dans_le_buffer_issu_du_sequenciel">Dans le Buffer issu du séquenciel</a></div></li>
-<li class="level3"><div class="li"><a href="#creation_de_groupes_par_le_mode_off">Création de groupes par le mode Off</a></div></li>
-</ul></li>
+<li class="level2"><div class="li"><a href="#htp">Le mode normal : HTP</a></div></li>
+<li class="level2"><div class="li"><a href="#calques">Les FX modes : les faders comme des calques</a></div></li>
+<li class="level2"><div class="li"><a href="#modes">Les six modes</a></div></li>
+<li class="level2"><div class="li"><a href="#applications">Applications pratiques</a></div></li>
+<li class="level2"><div class="li"><a href="#sequentiel">Agir sur le séquentiel</a></div></li>
+<li class="level2"><div class="li"><a href="#fgroup">Groupes de faders (Fgroup) avec le mode Off</a></div></li>
+<li class="level2"><div class="li"><a href="#appareils">FX modes et appareils asservis</a></div></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
 <!-- TOC END -->
 
-<h2 class="sectionedit1"><a name="les_differents_modes_fx_de_restitution" id="les_differents_modes_fx_de_restitution">Les différents modes FX de restitution</a></h2>
-<!-- EDIT1 SECTION "Les différents modes FX de restitution" [1-53] -->
-<h3 class="sectionedit2"><a name="dans_le_buffer_faders_le_htp_de_base" id="dans_le_buffer_faders_le_htp_de_base">Dans le Buffer Faders, le HTP de base</a></h3>
-
-<p class="level3">
-Jusqu&#039;à présent, les faders ont été envisagés en mode HTP: le plus haut niveau prend le pas dans la restitution du Buffer des Faders. 
+<h1><a name="fx_modes" id="fx_modes">FX modes des faders</a></h1>
+<p class="level1">
+Chaque fader a un <strong>mode</strong> qui dit comment son contenu se combine avec celui des autres faders : le mode normal (HTP), ou un mode « FX » inspiré du compositing vidéo et des calques des logiciels de dessin.
 </p>
 
-<p class="level3">
-Chaque Fader est lu, <strong>du fader 1 au fader 48</strong>, et comparé à l&#039;état du Buffer des Faders Général. 
+<h2><a name="htp" id="htp">Le mode normal : HTP</a></h2>
+<p class="level2">
+En mode <strong>HTP</strong> (Highest Takes Precedence), pour chaque circuit, <strong>le niveau le plus haut l'emporte</strong>, quel que soit le fader d'où il vient. L'ordre des faders n'a aucune importance.
+</p>
+<p class="level2">
+<strong>Exemple :</strong> le circuit 5 est envoyé à 40 % par le fader 1 et à 70 % par le fader 2 : il sort à <strong>70 %</strong>.
 </p>
 
-<p class="level3">
-Si un circuit issu d&#039;un Fader est supérieur au niveau du Buffer des Faders Général, ce circuit prend la valeur issue de ce fader.
+<h2><a name="calques" id="calques">Les FX modes : les faders comme des calques</a></h2>
+<p class="level2">
+Pour les FX modes, il faut imaginer les faders comme des <strong>calques</strong> : le fader 1 est tout en dessous, le fader 48 tout au-dessus. Chaque fader agit sur <strong>ce qui est en dessous de lui</strong>, c'est-à-dire sur le buffer calculé avec les faders de numéro inférieur. Le fader 48 est donc le dernier à avoir une incidence.
+</p>
+<p class="level2" style="overflow-x:auto;">
+<!-- ancienne image (gardee dans doc/) : synopt_buffer.jpeg -->
+<div style="overflow-x:auto;"><svg viewBox="0 0 660 349" width="660" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="Les faders empiles comme des calques, du fader 1 en dessous au fader 48 au-dessus">
+  <defs><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ddd"/></marker></defs>
+  <rect x="150" y="12" width="360" height="34" rx="6" fill="#c2410c"/>
+  <text x="330" y="34" fill="#fff" text-anchor="middle" font-weight="bold">Résultat : état final du buffer des faders</text>
+  <path d="M120,334 V24 H145" stroke="#ddd" stroke-width="2" fill="none" marker-end="url(#fb)"/>
+  <text x="105" y="179" fill="#bbb" text-anchor="middle" font-size="12" transform="rotate(-90 105 179)">calcul du fader 1 au fader 48</text>
+  <rect x="150" y="70" width="360" height="26" rx="5" fill="#e8742a" opacity="1.00"/><text x="170" y="88" fill="#fff" font-weight="bold">Fader 48</text><text x="495" y="88" fill="#fff" text-anchor="end" font-size="12">calque du dessus</text><text x="330" y="124" fill="#aaa" text-anchor="middle" font-size="18">⋮</text><rect x="150" y="138" width="360" height="26" rx="5" fill="#e8742a" opacity="0.87"/><text x="170" y="156" fill="#fff" font-weight="bold">Fader 18</text><rect x="150" y="172" width="360" height="26" rx="5" fill="#e8742a" opacity="0.81"/><text x="170" y="190" fill="#fff" font-weight="bold">Fader 17</text><text x="330" y="226" fill="#aaa" text-anchor="middle" font-size="18">⋮</text><rect x="150" y="240" width="360" height="26" rx="5" fill="#e8742a" opacity="0.68"/><text x="170" y="258" fill="#fff" font-weight="bold">Fader 3</text><rect x="150" y="274" width="360" height="26" rx="5" fill="#e8742a" opacity="0.61"/><text x="170" y="292" fill="#fff" font-weight="bold">Fader 2</text><rect x="150" y="308" width="360" height="26" rx="5" fill="#e8742a" opacity="0.55"/><text x="170" y="326" fill="#fff" font-weight="bold">Fader 1</text><text x="495" y="326" fill="#fff" text-anchor="end" font-size="12">calque du dessous</text>
+</svg></div>
+</p>
+<p class="level2">
+Au lieu de garder le plus haut, un fader en FX mode soustrait, ajoute, fait la moyenne ou l'écart. On change le mode d'un fader en cliquant sur sa <strong>case de mode</strong>, au-dessus du fader ; elle prend la couleur du mode et affiche son nom.
+</p>
+<p class="level2">
+<img src="faders_fx_choice.png" class="mediacenter" alt="La case de mode au-dessus du fader" />
 </p>
 
-<p class="level3">
-<strong>L&#039;action est faite sur le résultat issu de l&#039;action du fader  sur le buffer fader général.</strong>
+<h2><a name="modes" id="modes">Les six modes</a></h2>
+<p class="level2">
+Pour chaque circuit contenu dans le fader, dont le niveau rendu est supérieur à 0 :
 </p>
-
-<p class="level3">
-<strong>Exemple:</strong>
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> Le fader 1 contient les circuits 1/20 et 30 à Full. Il est mis à 50%.</div>
-</li>
-</ul>
-
-<p class="level3">
-Le Buffer des Faders, après lecture du Fader 1 contiendra 1/10 et 30/50.
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> Le fader 2 contient le circuit 2 à 50% et le fader est à Full.</div>
-</li>
-</ul>
-
-<p class="level3">
-Le Buffer des Faders, après lecture du Fader 1 et 2 contiendra 1/10 2/50 et 30/50.
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> Le fader 3 contient le circuit 1 à Full et est à 90%.</div>
-</li>
-</ul>
-
-<p class="level3">
-Le Buffer des Faders, après lecture du Fader 1, 2 et 3 contiendra 1/90 2/50 et 30/50.
-</p>
-
-<p class="level3">
-Ce jusqu&#039;au Fader 48.
-</p>
-
-<p class="level3">
-<img src="synopt_buffer.jpeg" class="media" title="synopt_buffer.jpg" alt="synopt_buffer.jpg" />
-</p>
-
-<p class="level3">
-Ceci est le mode HTP ( Highest takes preeminence) : la plus grande valeur est gardée.
-</p>
-<!-- EDIT2 SECTION "Dans le Buffer Faders, le HTP de base" [54-1191] -->
-<h3 class="sectionedit3"><a name="en_fx_mode" id="en_fx_mode">En FX mode</a></h3>
-
-<p class="level3">
-Concernant les FX, il faut  imaginer les faders comme des calques.
-</p>
-
-<p class="level3">
-Le fader 1 est tout en dessous. Le fader 48 est tout au dessus, et le 48 est donc le dernier à avoir une incidence.
-</p>
-
-<p class="level3">
-Au lieu de faire une vérification en HTP, on choisira des modes de calculs en soustraction, addition, exclusion.
-</p>
-
-<p class="level3">
-Les Fx de restitution sont basés sur les principes de compositing en vidéo ou de gestion des calques pour les logiciels de dessin.
-</p>
-
-<p class="level3">
-On change le mode d&#039;action du Fader en clickant sur la case d&#039;FX.
-</p>
-
-<p class="level3">
-<img src="faders_fx_choice.jpeg" class="media" title="faders_fx_choice.jpg" alt="faders_fx_choice.jpg" />
-</p>
-
-<p class="level3">
-Quand un circuit est contenu dans le fader, et que son état rendu est supérieur à 0, il va se comporter de la manière suivante:
-</p>
-<div class="table sectionedit4"><table class="inline">
-	<tr class="row0">
-		<td class="col0"> Mode </td><td class="col1"> Couleur du mode </td><td class="col2"> Calcul </td>
-	</tr>
-	<tr class="row1">
-		<td class="col0"> HTP </td><td class="col1"> Orange </td><td class="col2"> C&#039;est le mode normal. Le plus haut niveau l&#039;emporte </td>
-	</tr>
-	<tr class="row2">
-		<td class="col0"> Off </td><td class="col1"> Noir </td><td class="col2"> Le rendu est retiré des calculs des buffer Faders pour être injecté dans un autre fader </td>
-	</tr>
-	<tr class="row3">
-		<td class="col0"> Substract </td><td class="col1"> Rouge </td><td class="col2"> Le rendu est soustrait de l&#039;état du buffer Faders </td>
-	</tr>
-	<tr class="row4">
-		<td class="col0"> Add </td><td class="col1"> Blanc </td><td class="col2"> Le rendu est ajouté à l&#039;état du buffer Faders </td>
-	</tr>
-	<tr class="row5">
-		<td class="col0"> Screen </td><td class="col1"> Blanc Bleu </td><td class="col2"> On prend la moyenne de l&#039;état dans le  buffer Faders et lee Fader concerné. On divise par deux cette moyenne et on a l&#039;ajoute au Buffer Faders</td>
-	</tr>
-	<tr class="row6">
-		<td class="col0"> Exclusion </td><td class="col1"> Bleu foncé </td><td class="col2"> Si le buffer Faders est supérieur au rendu du Fader, le rendu du Fader est retranché au buffer. </td>
-	</tr>
-	<tr class="row7">
-		<td class="col0"> </td><td class="col1"> </td><td class="col2"> Si le buffer Fader est inférieur au rendu du Fader, il est retranché du rendu du Fader </td>
-	</tr>
+<div class="table"><table class="inline">
+<tr class="row0"><th class="col0">Mode</th><th class="col1">Couleur de la case</th><th class="col2">Calcul</th></tr>
+<tr class="row1"><td class="col0">HTP</td><td class="col1">orange</td><td class="col2">mode normal : le plus haut l'emporte</td></tr>
+<tr class="row2"><td class="col0">Off</td><td class="col1">noir</td><td class="col2">le fader n'entre pas dans le buffer des faders (sert aux <a href="#fgroup">Fgroups</a>)</td></tr>
+<tr class="row3"><td class="col0">Subtract</td><td class="col1">rouge</td><td class="col2">le niveau du fader est <strong>soustrait</strong> de ce qui est en dessous</td></tr>
+<tr class="row4"><td class="col0">Add</td><td class="col1">blanc</td><td class="col2">le niveau du fader est <strong>ajouté</strong> à ce qui est en dessous (plafonné à Full)</td></tr>
+<tr class="row5"><td class="col0">Screen</td><td class="col1">bleu clair</td><td class="col2">le résultat est la <strong>moyenne</strong> du fader et de ce qui est en dessous</td></tr>
+<tr class="row6"><td class="col0">Exclusion</td><td class="col1">bleu foncé</td><td class="col2">le résultat est l'<strong>écart</strong> entre le fader et ce qui est en dessous (le plus grand moins le plus petit)</td></tr>
 </table></div>
-<!-- EDIT4 TABLE [1877-2628] -->
-<p class="level3">
-<strong>Applications pratiques:</strong>
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> en concert: plutot que de baisser son fader contenant ses contres pour monter un fader contenant un chaser sur ces mêmes circuits, on mettra le fader du chaser en mode Substract ou Exclusion pour creuser les valeurs des contres.</div>
-</li>
-</ul>
-<ul class="level3">
-<li class="level1"><div class="li"> en tournée: corriger à la baisse ou à la hausse ses faces ou ses contres fonctions des hauteurs, sans passer par wizard</div>
-</li>
-</ul>
-<ul class="level3">
-<li class="level1"><div class="li"> en spectacle: impacter le contenu du séquenciel en jeu, de manière manuelle et souple. ( voir ci dessous)</div>
-</li>
-</ul>
-<!-- EDIT3 SECTION "En FX mode" [1192-3136] -->
-<h3 class="sectionedit5"><a name="dans_le_buffer_issu_du_sequenciel" id="dans_le_buffer_issu_du_sequenciel">Dans le Buffer issu du séquenciel</a></h3>
-
-<p class="level3">
-L&#039;impact des faders peut être exécuté dans le buffer du séquenciel ( issu du calcul du crossfade).
+<p class="level2">
+Exemple, avec un circuit à 60 % en dessous et un fader qui l'amène à 20 % : Subtract donne 40 %, Add 80 %, Screen 40 %, Exclusion 40 %. Avec le fader à 80 % : Subtract 0 %, Add Full, Screen 70 %, Exclusion 20 %.
 </p>
 
-<p class="level3">
-Enclencher la pastille carrée: elle est alors bleue, indiquant que le calcul des FX est reporté dans le séquenciel.
-</p>
-
-<p class="level3">
-<img src="faderfx_sur_seq.png" class="media" alt="" />
-</p>
-<!-- EDIT5 SECTION "Dans le Buffer issu du séquenciel" [3137-3431] -->
-<h3 class="sectionedit6"><a name="creation_de_groupes_par_le_mode_off" id="creation_de_groupes_par_le_mode_off">Création de groupes par le mode Off</a></h3>
-
-<p class="level3">
-Vous pouvez créer des Faders Group ( Fgroup) via la mise en Off d&#039;un fader.
-</p>
-
-<p class="level3">
-Un Fgroup est un fader qui contient la résultante de faders qui y ont été affectés.
-</p>
-
-<p class="level3">
-Les Fgroups fonctionnent comme des sous groupes en son, <strong>uniquement en HTP</strong>. 
-</p>
-
-<p class="level3">
-Pour créer un Fgroup:
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> sélectionner dans la fenêtre minifaders les faders à affecter à un groupe</div>
-</li>
+<h2><a name="applications" id="applications">Applications pratiques</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>en concert</strong> : plutôt que de baisser le fader des contres pour monter un chaser sur ces mêmes circuits, mettre le fader du chaser en <strong>Subtract</strong> ou <strong>Exclusion</strong>, pour « creuser » les contres au rythme du chaser ;</div></li>
+<li class="level1"><div class="li"> <strong>en tournée</strong> : corriger à la baisse ou à la hausse ses faces ou ses contres selon les hauteurs de la salle, sans passer par le Wizard ;</div></li>
+<li class="level1"><div class="li"> <strong>en spectacle</strong> : agir sur le contenu du séquentiel en jeu, à la main et en souplesse (voir ci-dessous).</div></li>
 </ul>
 
-<p class="level3">
-<img src="fgroup_selection.png" class="media" alt="" />
+<h2><a name="sequentiel" id="sequentiel">Agir sur le séquentiel</a></h2>
+<p class="level2">
+Le calcul d'un fader peut être reporté sur le <strong>buffer du séquentiel</strong> (le résultat du fondu en cours) au lieu du buffer des faders. Cliquer la <strong>pastille carrée</strong> à gauche de la case de mode : d'orange, elle passe au <strong>bleu</strong>, et le calcul du fader s'applique alors au séquentiel.
 </p>
-<ul class="level3">
-<li class="level1"><div class="li"> clicker [Fgroup]</div>
-</li>
-</ul>
-
-<p class="level3">
-<img src="fgroup.png" class="media" alt="" />
+<p class="level2">
+Par exemple, un fader en Subtract reporté sur le séquentiel permet de <strong>creuser à la main</strong> un long fondu d'un état à l'autre, en direct, sans toucher à la conduite.
 </p>
-<ul class="level3">
-<li class="level1"><div class="li"> enclencher [F1]</div>
-</li>
-</ul>
-
-<p class="level3">
-<strong>Affecter à un dock:</strong>
+<p class="level2">
+<img src="faderfx_sur_seq.png" class="mediacenter" alt="La pastille qui reporte le calcul sur le sequentiel" />
 </p>
 
-<p class="level3">
-en fenêtre minifaders: 
+<h2><a name="fgroup" id="fgroup">Groupes de faders (Fgroup) avec le mode Off</a></h2>
+<p class="level2">
+Un <strong>Fgroup</strong> est un fader qui contient la résultante d'autres faders, comme un sous-groupe en son. Les faders du groupe sont mis en mode <strong>Off</strong> : ils ne sortent plus directement, seulement à travers le Fgroup. Les Fgroups fonctionnent <strong>uniquement en HTP</strong>.
 </p>
-<ul class="level3">
-<li class="level1"><div class="li"> clicker le numéro de fader pour lui affecter un Fgroup</div>
-</li>
-</ul>
+<p class="level2">
+Pour créer un Fgroup :
+</p>
+<ol class="level2">
+<li class="level1"><div class="li"> dans la fenêtre Minifaders, sélectionner les faders à regrouper ;</div></li>
+</ol>
+<p class="level2"><img src="fgroup_selection.png" class="mediacenter" alt="Selection des faders" /></p>
+<ol class="level2" start="2">
+<li class="level1"><div class="li"> cliquer <strong>[Fgroup]</strong> ;</div></li>
+</ol>
+<p class="level2"><img src="fgroup.png" class="mediacenter" alt="Le bouton Fgroup" /></p>
+<ol class="level2" start="3">
+<li class="level1"><div class="li"> enclencher <strong>[F1]</strong>, puis affecter le Fgroup :</div>
+<ul>
+<li class="level2"><div class="li"> dans la fenêtre Minifaders : cliquer le <strong>numéro</strong> du fader qui recevra le Fgroup ;</div></li>
+<li class="level2"><div class="li"> dans la fenêtre Faders : cliquer le <strong>dock</strong> qui recevra le Fgroup.</div></li>
+</ul></li>
+</ol>
+<p class="level2"><img src="fgroup_creation.png" class="mediacenter" alt="Affecter le Fgroup dans les Minifaders" /></p>
+<p class="level2"><img src="fgroup_faders_view.png" class="mediacenter" alt="Affecter le Fgroup a un dock" /></p>
+<p class="level2">
+Dans la fenêtre Minifaders, le survol d'un Fgroup montre son contenu.
+</p>
+<p class="level2"><img src="fgroup_survol.png" class="mediacenter" alt="Contenu d'un Fgroup au survol" /></p>
 
-<p class="level3">
-<img src="fgroup_creation.png" class="media" alt="" />
+<h2><a name="appareils" id="appareils">FX modes et appareils asservis <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span></a></h2>
+<p class="level2">
+Les FX modes n'agissent que sur l'<strong>intensité</strong>. Seuls les faders en mode <strong>HTP</strong> portent les paramètres des appareils asservis (couleur, position…), qui suivent une autre règle : le <strong>dernier fader monté</strong> prend la main, quel que soit son numéro, et non l'ordre des calques. Voir <a href="faders_devices.html" class="wikilink1">Les paramètres des appareils dans les faders</a>.
 </p>
 
-<p class="level3">
-en fenêtre faders:
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> Clicker le dock pour affecter le FGroup au dock désiré</div>
-</li>
-</ul>
-
-<p class="level3">
-<img src="fgroup_faders_view.png" class="media" alt="" />
-</p>
-
-<p class="level3">
-Dans la fenêtre minifaders, vous pouvez voir au survol le contenu d&#039;un Fgroup.
-</p>
-
-<p class="level3">
-<img src="fgroup_survol.png" class="media" alt="" />
-</p>
-<!-- EDIT6 SECTION "Création de groupes par le mode Off" [3432-] --></div>
+</div>
 </body>
 </html>
