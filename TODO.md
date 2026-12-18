@@ -231,6 +231,13 @@ Cibles :
 - [ ] Valider RtMidi CoreMIDI, Art-Net POSIX, audio SDL_mixer
 - [ ] Tester sur Intel et Apple Silicon (arm64)
 
+## Doc — captures à refaire (pages faders reprises le 18/12/2026)
+
+- [ ] **Espace Faders** (`espace_faders2.html`) : `descriptif_fader.png` (sans numéro jaune ni damper), `faders_hipass.jpeg`, `midi_do_orders_affect.jpeg` (ancienne page de config MIDI), et plus généralement les captures de 2014 (docks, LFO, StopPos, Lock, accéléromètre, courbe, MIDI). Fait : `faders_direct_chan.png`.
+- [ ] **FX modes** (`fx_modes.html`) : `faderfx_sur_seq.png`, captures Fgroup. Fait : `faders_fx_choice.png`. Schéma des calques dessiné dans la page (l'ancien `synopt_buffer.jpeg` est gardé dans doc/ pour l'instant).
+- [ ] **Minifaders** (`minifaders2.html`) : `minifaders_selected.jpeg` (anciens numéros orange). Fait : `minifaders_window.png`.
+- Une fois les nouvelles captures en place, retirer de `doc/` les anciennes images devenues inutiles (`synopt_buffer.jpeg`, `faders_fx_choice.jpeg`, `faders_direct_chan.jpeg`…) après vérification qu'aucune page ne les utilise.
+
 ## Devices — Control Fixtures (attributs GDTF)
 
 - [ ] **Pan par le chemin le plus court (option, désactivée par défaut)** — demandé par Jacques (17/12). Le fondu de pan est linéaire en valeur DMX : une lyre 540° peut faire le grand tour alors que la même direction existe à ±360°. Il faut d'abord lire l'amplitude réelle du pan (PhysicalFrom/To de la fiche GDTF, non lue aujourd'hui), puis au fondu choisir parmi les valeurs équivalentes (±360°, dans la plage) la plus proche du départ. Contreparties : la valeur d'arrivée n'est plus celle de la mémoire et dépend du point de départ ; câbles/butées → option par appareil ou générale.
