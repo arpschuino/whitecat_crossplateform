@@ -733,7 +733,7 @@ if( index_main_clear==0)
 int val=((ymf+127+20+(lfad*hmfd))-mouse_y)*2;
 if (val > 255) val = 255;
 if (val < 0) val = 0;
-fader_set_level(cmptfader+(lfad*24),val);
+fader_set_level(cmptfader+(lfad*24),wc::dmx8_to_lvl((unsigned char)val));   // [fader 16 bit] 0-255 -> 0-65535 (oubli : les minifaders restaient a 0,4 %)
 //if(Fader[cmptfader+(lfad*24)]>=254){Fader[cmptfader+(lfad*24)]=255;midi_levels[cmptfader+(lfad*24)]=127;}
 
 //index_fader_is_manipulated[cmptfader+(lfad*24)]=1;

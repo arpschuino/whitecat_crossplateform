@@ -1,141 +1,94 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>presentation_des_faders_eng</title>
-<meta name="generator" content="DokuWiki"/>
-<meta name="robots" content="index,follow"/>
-<meta name="date" content="2012-09-09T15:30:13+0200"/>
-<meta name="keywords" content="presentation_des_faders_eng"/>
-<link rel="search" type="application/opensearchdescription+xml" href="lib/exe/opensearch.html" title="White Cat lighting board"/>
-<link rel="start" href="presentation_des_faders_eng.html"/>
-<link rel="contents" href="presentation_des_faders_eng.html" title="Plan du site"/>
-<link rel="alternate" type="application/rss+xml" title="Derniers changements" />
-<link rel="alternate" type="application/rss+xml" title="Namespace actuel" />
-<link rel="alternate" type="text/html" title="HTML brut" href="presentation_des_faders_eng.html"/>
-<link rel="alternate" type="text/plain" title="Wiki balise" href="presentation_des_faders_eng.html"/>
-<link rel="canonical" href="http://www.le-chat-noir-numerique.fr/whitecat/dokuwiki/doku.php?id=presentation_des_faders_eng"/>
-<link rel="stylesheet" type="text/css" href="lib/exe/css.php.t.dokuwiki.css"/>
-<script type="text/javascript">/*<![CDATA[*/var NS='';var JSINFO = {"id":"presentation_des_faders_eng","namespace":""};
-/*!]]>*/</script>
-<script type="text/javascript" charset="utf-8" src="lib/exe/js.php.t.dokuwiki.js"></script>
+  <title>Faders overview — WhiteCat</title>
+  <meta name="date" content="2026-12-18"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
 
-<h1 class="sectionedit1"><a name="role_du_fader" id="role_du_fader">Rôle du Fader</a></h1>
+<div class="lang-switch"><a href="presentation_des_faders.html">🇫🇷 Version française</a></div>
 
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table of contents</h3>
+<div>
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#faders_overview">Faders overview</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#docks">Six docks per fader</a></div></li>
+<li class="level2"><div class="li"><a href="#buffer">The faders buffer</a></div></li>
+<li class="level2"><div class="li"><a href="#controlling">Controlling the faders</a></div></li>
+<li class="level2"><div class="li"><a href="#two_windows">Two windows for the faders</a></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1><a name="faders_overview" id="faders_overview">Faders overview</a></h1>
 <p class="level1">
-Les 48 Faders de White Cat sont un peu plus que des Masters.
+WhiteCat's <strong>48 faders</strong> are a bit more than masters. Unlike the classic masters of theatre consoles, each fader has <strong>6 docks</strong>: six possible contents to choose from.
 </p>
 
-<p class="level1">
-A la différence des Masters classiques que l&#039;on retrouve dans les consoles de théâtre, les faders de White Cat comprennent 6 docks.
+<h2><a name="docks" id="docks">Six docks per fader</a></h2>
+<p class="level2">
+Each dock can hold:
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> a <strong>fixed lighting state</strong> recorded on the fly (classic master);</div></li>
+<li class="level1"><div class="li"> a <strong>memory</strong> from the sequencer (the fader follows the memory if it is changed);</div></li>
+<li class="level1"><div class="li"> a <strong>dynamic state</strong> produced by WhiteCat: chaser, Color window, grid player, video tracking, echo, draw;</div></li>
+<li class="level1"><div class="li"> a dynamic state coming from <strong>external DMX</strong> (DMX-in, Art-Net-in);</div></li>
+<li class="level1"><div class="li"> the level of one <strong>channel</strong> (Direct Channel mode);</div></li>
+<li class="level1"><div class="li"> the controls of an <strong>audio player</strong> (volume, pan, pitch);</div></li>
+<li class="level1"><div class="li"> a <strong>group of faders</strong> (Fgroup).</div></li>
+</ul>
+<p class="level2">
+What the fader outputs depends on the <strong>selected dock</strong>: changing the dock changes what the fader sends.
+</p>
+<p class="level2">
+<img src="faders_synthetique.png" class="mediacenter" alt="The possible dock contents, merged into the faders buffer" />
+</p>
+<p class="level2">
+<span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="New in version 0.10">0.10</span> A channels dock or a memory dock can also carry the <strong>parameters of moving fixtures</strong> (colour, position…): see <a href="faders_devices_eng.html" class="wikilink1">Device parameters in the faders</a>.
 </p>
 
-<p class="level1">
-Chaque dock peut contenir:
+<h2><a name="buffer" id="buffer">The faders buffer</a></h2>
+<p class="level2">
+The outputs of the 48 faders are merged in <strong>HTP</strong> (highest takes precedence) into a <strong>buffer dedicated to the faders</strong>, separate from the sequencer buffer. In the channel space, levels coming from the faders are shown in <strong>orange</strong>.
 </p>
-<ul class="level1">
-<li class="level1"><div class="li"> des états lumineux fixes (masters classiques)</div>
-</li>
-</ul>
-<ul class="level1">
-<li class="level1"><div class="li"> des états lumineux dynamiques issus de WhiteCat ( chasers, trichromie, tracking video, grid )</div>
-</li>
-</ul>
-<ul class="level1">
-<li class="level1"><div class="li"> des états lumineux dynamiques issus d&#039;un DMX externe (dmx-in, art-net-in)</div>
-</li>
-</ul>
-<ul class="level1">
-<li class="level1"><div class="li"> le niveau d&#039;un circuit  (direct channel)</div>
-</li>
-</ul>
-<ul class="level1">
-<li class="level1"><div class="li"> les commandes de l&#039;audio (audio player)</div>
-</li>
-</ul>
-
-<p class="level1">
-<strong>Selon le dock sélectionné, le rendu du Fader est différent. 
-
-Il dépend de ce qui est chargé dans le dock. 
-
-Quand on change de dock, on change ce qui est rendu par le fader.</strong>
+<p class="level2">
+A fader can also act other than in HTP thanks to the <a href="fxmodes_eng.html" class="wikilink1">FX modes</a> (subtract, add…): faders then work as layers. The final result, combined with the sequencer, goes through the Grand Master before the output: see <a href="grandmaster_et_buffers_eng.html" class="wikilink1">Grand Master and DMX buffers</a>.
 </p>
 
-<p class="level1">
-Les sorties des 48 faders sont mergées en HTP dans un buffer dédiés aux faders, distinct du buffer du séquenciel. Les circuits issus du buffer Faders sont affichés en orange.
-</p>
-
-<p class="level1">
-<img src="faders_synthetique.png" class="media" alt="" />
-</p>
-
-<p class="level1">
-Chaque fader peut être contrôlé:
-</p>
-<ul class="level1">
-<li class="level1"><div class="li"><strong>manuellement</strong> à la souris ou via un contrôleur midi</div>
-</li>
-<li class="level1"><div class="li">chaque fader peut être <strong>timé</strong> par les LFO (recevoir un temps de montée, de descente et des delays in/out)</div>
-</li>
-<li class="level1"><div class="li"><strong>ou être automatisé</strong> en interne par le module Banger, ou bien en midi par un logiciel externe</div>
-</li>
+<h2><a name="controlling" id="controlling">Controlling the faders</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> <strong>by hand</strong>, with the mouse or a <strong>MIDI</strong> controller (with MIDI feedback for motorised faders);</div></li>
+<li class="level1"><div class="li"> <strong>over time</strong>, with the <strong>LFOs</strong>: fade-in and fade-out times, delays, loops;</div></li>
+<li class="level1"><div class="li"> <strong>automatically</strong>, with the <a href="banger_eng.html" class="wikilink1">bangers</a>, or over MIDI from external software;</div></li>
+<li class="level1"><div class="li"> with an <strong>Arduino</strong> board.</div></li>
 </ul>
 
-<p class="level1">
-D&#039;autres entrées permettent de piloter les faders:
-</p>
-<ul class="level1">
-<li class="level1"><div class="li"> une carte Arduino</div>
-</li>
-<li class="level1"><div class="li"><strong>la télécommande iCat </strong> pour iPhone/iPod</div>
-</li>
-</ul>
-<!-- EDIT1 SECTION "Rôle du Fader" [1-1428] -->
-<h3 class="sectionedit2"><a name="il_y_a_deux_espaces_dedies_aux_faders_dans_whitecat" id="il_y_a_deux_espaces_dedies_aux_faders_dans_whitecat">Il y a deux espaces dédiés aux Faders dans WhiteCat:</a></h3>
-<ul class="level3">
-<li class="level1"><div class="li">une version étendue, nommée <a href="espace_faders2.html" class="wikilink1" title="Espace Faders2">l&#039;espace Faders</a>    </div>
-</li>
-</ul>
-
+<h2><a name="two_windows" id="two_windows">Two windows for the faders</a></h2>
+<h3>The Faders space</h3>
 <p class="level3">
-<img src="espace_fader.jpeg" class="media" alt="" />
+The full version, for precise work: all the settings of each fader and its docks. Open it with the <strong>[F10]</strong> key, or from the menu, <strong>[FADERS]</strong> button. See <a href="espace_faders_eng.html" class="wikilink1">The Faders space</a>.
+</p>
+<p class="level3">
+<img src="espace_fader.jpeg" class="mediacenter" alt="The Faders space" />
+</p>
+<h3>The Minifaders window</h3>
+<p class="level3">
+An overview of the 48 faders in a single window, with the Lock presets and the “All at Zero” commands. Open it with <strong>[Shift]+[F10]</strong>, or from the menu, <strong>[MiniFaders]</strong> button. See <a href="minifaders_eng.html" class="wikilink1">The Minifaders window</a>.
+</p>
+<p class="level3">
+<img src="minifaders_window.png" class="mediacenter" alt="The Minifaders window" />
 </p>
 
-<p class="level3">
-On y accède avec la touche [F10] ou en cliquant [Faders]
-</p>
-
-<p class="level3">
-<img src="click_faders.jpeg" class="media" title="click_faders.jpg" alt="click_faders.jpg" />
-</p>
-
-<p class="level3">
-L&#039;espace Faders permet un travail plus précis et pointu que les Minifaders.
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> une vision synthétique, en fenêtre, <a href="minifaders2.html" class="wikilink1" title="Minifaders2">la fenêtre des Minifaders</a></div>
-</li>
-</ul>
-
-<p class="level3">
-<img src="minifaders_window.jpeg" class="media" alt="" />
-</p>
-
-<p class="level3">
-On y accède avec la combinaison de touches [shift] [F10] ou en cliquant [MiniFaders] 
-</p>
-
-<p class="level3">
-<img src="click_minifaders.jpeg" class="media" title="click_minifaders.jpg" alt="click_minifaders.jpg" />
-</p>
-
-<p class="level3">
-Les Minifaders intègrent une vision globale, les Locks preset et les commandes All at Zero. 
-</p>
-<!-- EDIT2 SECTION "Il y a deux espaces dédiés aux Faders dans WhiteCat:" [1429-] --></div>
+</div>
 </body>
 </html>
