@@ -3609,7 +3609,7 @@ int record_memory_plus_faders(int mem_is)
             Selected_Channel[u]=0;
         }
         // [devices] capture des attributs devices (par output) avec la cue
-        for (int o=1; o<514; o++) { Memoires_devval[mem_is][o]=output_devval[o]; }
+        for (int o=1; o<514; o++) { Memoires_devval[mem_is][o]=ltp_effective_devval(o); }   // [LTP faders] scene + faders : parametres tels qu'on les voit
 //refresh stage
         refresh_mem_onstage(mem_is);
 
@@ -3645,7 +3645,7 @@ int overrecord_memory_plus_faders(int mem_is)
             Selected_Channel[u]=0;
         }
         // [devices] capture des attributs devices (par output) avec la cue
-        for (int o=1; o<514; o++) { Memoires_devval[mem_is][o]=output_devval[o]; }
+        for (int o=1; o<514; o++) { Memoires_devval[mem_is][o]=ltp_effective_devval(o); }   // [LTP faders] scene + faders : parametres tels qu'on les voit
 //refresh stage
         refresh_mem_onstage(mem_is);
 

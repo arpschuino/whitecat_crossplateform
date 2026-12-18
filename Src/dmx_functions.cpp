@@ -1277,14 +1277,40 @@ static bool           ltp_init = false;
 static int            ltp_list[48], ltp_list_n = 0;   // faders qui ont la main, du plus ancien au plus recent
 static unsigned short ltp_list_lvl[48];
 
+// [LTP faders] circuit du device auquel appartient chaque output de parametre (0 = aucun),
+// recalcule a chaque image (ltp_faders_prepare) : sert aux docks "memoire".
+static int ltp_out_circ[514];
+
+// [LTP faders] Le dock actif du fader f porte-t-il un parametre pour l'output o ? -> sa valeur.
+//  - dock "circuits" (type 0) : parametres memorises dans le dock (Store/Modify/Report/HiPass) ;
+//  - dock "memoire" (type 5)  : parametres de la memoire, pour les devices ALLUMES dans la memoire
+//    (sinon le fader prendrait la main sur tout le plateau) ; suit la memoire si on la re-enregistre.
+static inline bool ltp_dock_param(int f, int o, int& val)
+{
+    int d = dock_used_by_fader_is[f];
+    if (d < 0 || d > 5) return false;
+    if (DockTypeIs[f][d] == 0) {
+        if (!FaderDock_devmask[f][d][o]) return false;
+        val = FaderDock_devval[f][d][o];
+        return true;
+    }
+    if (DockTypeIs[f][d] == 5) {
+        int m = DockHasMem[f][d];
+        int c = ltp_out_circ[o];
+        if (m < 0 || m > 9999 || c < 1 || c > 512 || Memoires[m][c] == 0) return false;
+        val = Memoires_devval[m][o];
+        return true;
+    }
+    return false;
+}
+
 static inline int ltp_apply(int o, int v)
 {
     for (int k = 0; k < ltp_list_n; k++) {
         int f = ltp_list[k];
         if (ltp_fader_act[f] <= ltp_manual_seq[o]) continue;   // reglage manuel plus recent
-        int d = dock_used_by_fader_is[f];
-        if (!FaderDock_devmask[f][d][o]) continue;
-        int fd = FaderDock_devval[f][d][o];
+        int fd;
+        if (!ltp_dock_param(f, o, fd)) continue;
         v = v + (int)((long long)(fd - v) * ltp_list_lvl[k] / wc::LVL_MAX);
     }
     return v;
@@ -1312,7 +1338,8 @@ int ltp_owner_of(int o)
     for (int k = ltp_list_n - 1; k >= 0; k--) {
         int f = ltp_list[k];
         if (ltp_fader_act[f] <= ltp_manual_seq[o]) continue;
-        if (FaderDock_devmask[f][dock_used_by_fader_is[f]][o]) return f;
+        int fv;
+        if (ltp_dock_param(f, o, fv)) return f;
     }
     return -1;
 }
@@ -1357,6 +1384,18 @@ static void ltp_faders_prepare()
         memcpy(ltp_shadow, output_devval, sizeof(ltp_shadow));
         ltp_init = true;
     }
+    // 0a. output de parametre -> circuit de son device (docks "memoire")
+    memset(ltp_out_circ, 0, sizeof(ltp_out_circ));
+    for (size_t fx = 0; fx < wc_patch.size(); fx++) {
+        if (wc_patch[fx].channels.empty()) continue;
+        int c = (int)wc_patch[fx].channels[0].circuit;
+        for (size_t k = 0; k < wc_patch[fx].channels.size(); k++) {
+            const wc::Channel& ch = wc_patch[fx].channels[k];
+            if (ch.attribute == wc::ATTR_DIMMER) continue;
+            int o = (int)ch.coarse_addr;
+            if (o > 0 && o < 514) ltp_out_circ[o] = c;
+        }
+    }
     // 0. [hipass] dernier fader bouge a la main (un fader anime par son LFO / cycle ne compte pas)
     {
         static unsigned short prev_lvl[48];
@@ -1373,7 +1412,7 @@ static void ltp_faders_prepare()
         int d = dock_used_by_fader_is[f];
         unsigned short lvl = FaderIsFlash[f] ? (unsigned short)wc::LVL_MAX : Fader[f];
         bool ok = f < core_user_define_nb_faders && d >= 0 && d < 6 && lvl > 0 &&
-                  fader_mode_with_buffers[f] == 0 && DockTypeIs[f][d] == 0;
+                  fader_mode_with_buffers[f] == 0 && (DockTypeIs[f][d] == 0 || DockTypeIs[f][d] == 5);   // circuits ou memoire
         if (ok) {
             if (ltp_fader_prev_lvl[f] == 0 || ltp_fader_prev_dock[f] != d || ltp_fader_act[f] == 0)
                 ltp_fader_act[f] = ++ltp_seq;

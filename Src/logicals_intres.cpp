@@ -162,15 +162,15 @@ int entetes_confirmation()
  {
   if(numeric_postext>0)
    {
- sprintf(string_confirmation,"Create Mem %d.%d ?", mem_to_create/10,mem_to_create%10);
+ sprintf(string_confirmation,"Create Mem %d.%d + faders ?", mem_to_create/10,mem_to_create%10);
     }
  else  {
- sprintf(string_confirmation,"Add Memory %d.%d to CueList ?", mem_to_create/10, mem_to_create%10);
+ sprintf(string_confirmation,"Add Mem %d.%d + faders to CueList ?", mem_to_create/10, mem_to_create%10);
    }
  }
  else if(MemoiresExistantes[mem_to_create]==1)
  {
- sprintf(string_confirmation,"Sure to Over-Record Mem %d.%d ?", mem_to_create/10,mem_to_create%10);
+ sprintf(string_confirmation,"Sure to Over-Record Mem %d.%d + faders ?", mem_to_create/10,mem_to_create%10);
  }
  }
 
