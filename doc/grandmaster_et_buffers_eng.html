@@ -3,89 +3,136 @@
 <head>
   <meta charset="utf-8" />
   <title>Grand Master and DMX buffers — WhiteCat</title>
-  <meta name="date" content="2012-01-19"/>
+  <meta name="date" content="2026-12-18"/>
   <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
 
-<div class="lang-switch"><a href="grandmaster_et_buffers.html">🇫🇷 Français</a></div>
+<div class="lang-switch"><a href="grandmaster_et_buffers.html">🇫🇷 Version française</a></div>
 
 <!-- TOC START -->
 <div id="dw__toc">
 <h3 class="toggle">Table of contents</h3>
 <div>
-
 <ul class="toc">
-<li class="level1"><div class="li"><a href="#grand_master_and_dmx_buffers_in_white_cat">Grand Master and DMX buffers in White Cat</a></div>
+<li class="level1"><div class="li"><a href="#grand_master_and_dmx_buffers">Grand Master and DMX buffers in WhiteCat</a></div>
 <ul class="toc">
 <li class="level2"><div class="li"><a href="#grand_master">Grand Master</a></div></li>
-<li class="level2"><div class="li"><a href="#midi_assignment_of_the_grand_master">Midi Assignment of the Grand Master</a></div></li>
-<li class="level2"><div class="li"><a href="#dmx_buffers">DMX Buffers</a></div></li>
+<li class="level2"><div class="li"><a href="#exclude">Excluding channels from the Grand Master</a></div></li>
+<li class="level2"><div class="li"><a href="#midi">MIDI assignment of the Grand Master</a></div></li>
+<li class="level2"><div class="li"><a href="#dmx_buffers">DMX buffers: from settings to output</a></div></li>
+<li class="level2"><div class="li"><a href="#devices">Moving fixture parameters</a></div></li>
 </ul></li>
 </ul>
 </div>
 </div>
 <!-- TOC END -->
 
-<h1 class="sectionedit1"><a name="grand_master_and_dmx_buffers_in_white_cat" id="grand_master_and_dmx_buffers_in_white_cat">Grand Master and DMX buffers in White Cat</a></h1>
+<h1><a name="grand_master_and_dmx_buffers" id="grand_master_and_dmx_buffers">Grand Master and DMX buffers in WhiteCat</a></h1>
 
-<h2 class="sectionedit2"><a name="grand_master" id="grand_master">Grand Master</a></h2>
-
+<h2><a name="grand_master" id="grand_master">Grand Master</a></h2>
 <p class="level2">
-The Grand Master is a general master that affects the data sent to the DMX card and/or over the network via Art-Net.
+The Grand Master is a general master: it acts on the <strong>intensity</strong> of everything that is output, to the DMX interface as well as over Art-Net. It does not change the levels shown in the channel space, only the signal that is sent.
+</p>
+<p class="level2">
+<img src="grandmaster.png" class="mediacenter" alt="The Grand Master" />
+</p>
+<p class="level2">
+It is set with the mouse or over MIDI (see below). The number above shows its level.
 </p>
 
+<h2><a name="exclude" id="exclude">Excluding channels from the Grand Master</a></h2>
 <p class="level2">
-<div align="center" style="text-align: center"><img src="grandmaster.png" class="mediacenter" title="grandmaster" alt="grandmaster" /></div>
-</p>
-
-<h2 class="sectionedit3"><a name="midi_assignment_of_the_grand_master" id="midi_assignment_of_the_grand_master">Midi Assignment of the Grand Master</a></h2>
-
-<p class="level2">
-The Grand Master can be controlled via midi:
+Some channels must stay on whatever happens (work lights, booth light, smoke machine…):
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> click the [MidiAfect] menu</div>
-</li>
-<li class="level1"><div class="li"> move a midi fader</div>
-</li>
-<li class="level1"><div class="li"> click the Grand Master</div>
-</li>
+<li class="level1"><div class="li"> select the channels;</div></li>
+<li class="level1"><div class="li"> click <strong>[Exclude]</strong> in the top menu, and confirm.</div></li>
 </ul>
-
 <p class="level2">
-For more about midi, see: <a href="configuration_affectation_midi_eng.html" class="wikilink1" title="Configuration Affectation Midi_eng">Midi Configuration and Midi Assignments</a>
+<img src="exclude_window.png" class="mediacenter" alt="The Exclude button and its confirmation" />
+</p>
+<p class="level2">
+These channels are no longer affected by the Grand Master. Doing the same on an already excluded selection brings it back under the Grand Master. See also <a href="espace_circuits_eng.html" class="wikilink1">The channel space</a>.
 </p>
 
+<h2><a name="midi" id="midi">MIDI assignment of the Grand Master</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> click the <strong>[MidiAffect]</strong> menu;</div></li>
+<li class="level1"><div class="li"> move a MIDI potentiometer;</div></li>
+<li class="level1"><div class="li"> click the Grand Master.</div></li>
+</ul>
 <p class="level2">
-By clicking the circle, you send to the midi out port the midi signal assigned to this Grand Master.
+Clicking the small round button sends the MIDI signal assigned to the Grand Master to the MIDI OUT port (feedback for a motorised fader, for example). For more details, see <a href="configuration_affectation_midi_eng.html" class="wikilink1">MIDI configuration and assignments</a>.
 </p>
 
-<h2 class="sectionedit4"><a name="dmx_buffers" id="dmx_buffers">DMX Buffers</a></h2>
-
+<h2><a name="dmx_buffers" id="dmx_buffers">DMX buffers: from settings to output</a></h2>
 <p class="level2">
-Moving the grand master up or down will not change the displayed levels, only the total DMX signal coming from the two DMX buffers:
+A <strong>buffer</strong> is a memory holding the level of the 512 channels. WhiteCat computes two buffers, then combines them:
 </p>
+<ul class="level2">
+<li class="level1"><div class="li"> the <strong>sequencer</strong> buffer: the memory on stage, the fade in progress and the keyboard or mouse settings (levels in <strong>blue</strong> in the channel space);</div></li>
+<li class="level1"><div class="li"> the <strong>faders</strong> buffer: the contribution of the 48 faders, with their FX modes (levels in <strong>orange</strong>, see <a href="fxmodes_eng.html" class="wikilink1">FX fader modes</a>).</div></li>
+</ul>
+<p class="level2">
+Then, for each channel, in this order:
+</p>
+
+<div class="level2" style="overflow-x:auto;">
+<svg viewBox="0 0 860 130" width="860" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="From the sequencer and faders to the DMX output">
+  <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ddd"/></marker></defs>
+  <g stroke="#ddd" stroke-width="1.5" fill="none" marker-end="url(#fl)">
+    <path d="M120,35 H138 V60 H157"/>
+    <path d="M120,95 H138 V70 H157"/>
+    <path d="M250,65 H285"/>
+    <path d="M370,65 H405"/>
+    <path d="M510,65 H545"/>
+    <path d="M655,65 H690"/>
+  </g>
+  <g stroke="none">
+    <rect x="10" y="15" width="110" height="40" rx="8" fill="#1e3a8a"/>
+    <text x="65" y="40" fill="#fff" text-anchor="middle">Sequencer</text>
+    <rect x="10" y="75" width="110" height="40" rx="8" fill="#b45309"/>
+    <text x="65" y="100" fill="#fff" text-anchor="middle">Faders</text>
+    <rect x="160" y="45" width="90" height="40" rx="8" fill="#333"/>
+    <text x="205" y="63" fill="#fff" text-anchor="middle">HTP</text>
+    <text x="205" y="78" fill="#bbb" text-anchor="middle" font-size="11">highest wins</text>
+    <rect x="285" y="45" width="85" height="40" rx="8" fill="#333"/>
+    <text x="327" y="70" fill="#fff" text-anchor="middle">Freeze</text>
+    <rect x="405" y="45" width="105" height="40" rx="8" fill="#991b1b"/>
+    <text x="457" y="63" fill="#fff" text-anchor="middle">Grand Master</text>
+    <text x="457" y="78" fill="#fcc" text-anchor="middle" font-size="11">except excluded</text>
+    <rect x="545" y="45" width="110" height="40" rx="8" fill="#333"/>
+    <text x="600" y="63" fill="#fff" text-anchor="middle">Patch</text>
+    <text x="600" y="78" fill="#bbb" text-anchor="middle" font-size="11">+ curves</text>
+    <rect x="690" y="45" width="110" height="40" rx="8" fill="#14532d"/>
+    <text x="745" y="63" fill="#fff" text-anchor="middle">DMX</text>
+    <text x="745" y="78" fill="#bfb" text-anchor="middle" font-size="11">Art-Net</text>
+  </g>
+</svg>
+</div>
+
 <ol class="level2">
-<li class="level1"><div class="li"> the buffer from the sequencer (channels printed in blue)</div>
-</li>
-<li class="level1"><div class="li"> the buffer from the faders (channels printed in orange)</div>
-</li>
+<li class="level1"><div class="li"> <strong>HTP</strong>: the highest of the two buffers is kept (Highest Takes Precedence);</div></li>
+<li class="level1"><div class="li"> <strong>Freeze</strong>: a frozen channel keeps its frozen level;</div></li>
+<li class="level1"><div class="li"> <strong>Grand Master</strong>: the level is scaled by the Grand Master, except for excluded channels;</div></li>
+<li class="level1"><div class="li"> <strong>patch and curves</strong>: each channel is sent to its dimmers, through their curve;</div></li>
+<li class="level1"><div class="li"> <strong>output</strong> to the DMX interface and/or over Art-Net.</div></li>
 </ol>
 
+<h2><a name="devices" id="devices">Moving fixture parameters <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="New in version 0.10">0.10</span></a></h2>
 <p class="level2">
-A buffer is a memory that stores the states of the 512 channels.
+The <strong>intensity</strong> of a moving fixture follows the path above, like any channel: it is therefore affected by the Grand Master.
 </p>
-
 <p class="level2">
-These two buffers are merged in HTP (Highest Takes Precedence): the highest level is taken.
-Then the final result is subject to the action of the Grand Master.
+Its <strong>other parameters</strong> (colour, position, zoom, gobo…) follow a separate path, and go <strong>neither through the Grand Master nor through the curves</strong>: lowering the Grand Master darkens the stage without moving the heads or changing the colours. For these parameters:
 </p>
-
-<p class="level2">
-<img src="grandmaster_buffers.jpeg" class="media" title="grandmaster_buffers.jpg" alt="grandmaster_buffers.jpg" />
-</p>
+<ul class="level2">
+<li class="level1"><div class="li"> the sequencer provides the value of the memory on stage, fading during a GO;</div></li>
+<li class="level1"><div class="li"> the faders that have control replace it in LTP, the last one raised winning (see <a href="faders_devices_eng.html" class="wikilink1">Device parameters in the faders</a>);</div></li>
+<li class="level1"><div class="li"> a frozen parameter (F button in <a href="control_fixtures_eng.html" class="wikilink1">Control Fixtures</a>) keeps its frozen value.</div></li>
+</ul>
 
 </div>
 </body>

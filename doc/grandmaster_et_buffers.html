@@ -2,8 +2,8 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>Grand Master et buffers dmx — WhiteCat</title>
-  <meta name="date" content="2011-12-23"/>
+  <title>Grand Master et buffers DMX — WhiteCat</title>
+  <meta name="date" content="2026-12-18"/>
   <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
@@ -15,78 +15,125 @@
 <div id="dw__toc">
 <h3 class="toggle">Table des matières</h3>
 <div>
-
 <ul class="toc">
-<li class="level1"><div class="li"><a href="#grand_master_et_buffers_dmx_dans_whitecat">Grand Master et buffers dmx dans WhiteCat</a></div>
+<li class="level1"><div class="li"><a href="#grand_master_et_buffers_dmx_dans_whitecat">Grand Master et buffers DMX dans WhiteCat</a></div>
 <ul class="toc">
 <li class="level2"><div class="li"><a href="#grand_master">Grand Master</a></div></li>
-<li class="level2"><div class="li"><a href="#affectation_midi_du_grand_master">Affectation Midi du Grand Master</a></div></li>
-<li class="level2"><div class="li"><a href="#buffers_dmx">Buffers dmx</a></div></li>
+<li class="level2"><div class="li"><a href="#exclure">Exclure des circuits du Grand Master</a></div></li>
+<li class="level2"><div class="li"><a href="#affectation_midi_du_grand_master">Affectation MIDI du Grand Master</a></div></li>
+<li class="level2"><div class="li"><a href="#buffers_dmx">Buffers DMX : du réglage à la sortie</a></div></li>
+<li class="level2"><div class="li"><a href="#appareils">Les paramètres des appareils asservis</a></div></li>
 </ul></li>
 </ul>
 </div>
 </div>
 <!-- TOC END -->
 
-<h1 class="sectionedit1"><a name="grand_master_et_buffers_dmx_dans_whitecat" id="grand_master_et_buffers_dmx_dans_whitecat">Grand Master et buffers dmx dans WhiteCat</a></h1>
-<!-- EDIT1 SECTION "Grand Master et buffers dmx dans WhiteCat" [1-58] -->
-<h2 class="sectionedit2"><a name="grand_master" id="grand_master">Grand Master</a></h2>
+<h1><a name="grand_master_et_buffers_dmx_dans_whitecat" id="grand_master_et_buffers_dmx_dans_whitecat">Grand Master et buffers DMX dans WhiteCat</a></h1>
 
+<h2><a name="grand_master" id="grand_master">Grand Master</a></h2>
 <p class="level2">
-Le Grand Master est un master général qui affecte l&#039;envoi du data à la carte dmx et/ou sur le réseau en Artnet.
+Le Grand Master est un master général : il agit sur <strong>l'intensité</strong> de tout ce qui sort, vers l'interface DMX comme en Art-Net. Il ne modifie pas les niveaux affichés dans l'espace circuits, seulement le signal envoyé.
+</p>
+<p class="level2">
+<img src="grandmaster.png" class="mediacenter" alt="Le Grand Master" />
+</p>
+<p class="level2">
+On le règle à la souris ou en MIDI (voir plus bas). Le nombre au-dessus indique son niveau.
 </p>
 
-
+<h2><a name="exclure" id="exclure">Exclure des circuits du Grand Master</a></h2>
 <p class="level2">
-<div align="center" style="text-align: center"><img src="grandmaster.png" class="mediacenter" title="grandmaster.jpg" alt="grandmaster.jpg" /></div>
-</p>
-<!-- EDIT2 SECTION "Grand Master" [59-337] -->
-<h2 class="sectionedit3"><a name="affectation_midi_du_grand_master" id="affectation_midi_du_grand_master">Affectation Midi du Grand Master</a></h2>
-
-<p class="level2">
-Le Grand Master est pilotable en midi :
+Certains circuits doivent rester allumés quoi qu'il arrive (services, lumière de régie, machine à fumée…) :
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> cliquer le menu [MidiAfect]</div>
-</li>
-<li class="level1"><div class="li"> bouger un potentiomètre midi</div>
-</li>
-<li class="level1"><div class="li"> cliquer le Grand Master</div>
-</li>
+<li class="level1"><div class="li"> sélectionner les circuits ;</div></li>
+<li class="level1"><div class="li"> cliquer <strong>[Exclude]</strong> dans le menu du haut, et confirmer.</div></li>
 </ul>
-
 <p class="level2">
-Pour plus de précision sur le midi, voir : <a href="configuration_affectation_midi.html" class="wikilink1" title="Configuration Affectation Midi">Configuration Midi et Affectations Midi</a>
+<img src="exclude_window.png" class="mediacenter" alt="Le bouton Exclude et sa confirmation" />
+</p>
+<p class="level2">
+Ces circuits ne sont plus affectés par le Grand Master. Refaire la même opération sur une sélection déjà exclue la réintègre. Voir aussi <a href="espace_circuits.html#exclure_des_circuits_de_l_action_du_grand_master" class="wikilink1">L'espace circuits</a>.
 </p>
 
+<h2><a name="affectation_midi_du_grand_master" id="affectation_midi_du_grand_master">Affectation MIDI du Grand Master</a></h2>
+<ul class="level2">
+<li class="level1"><div class="li"> cliquer le menu <strong>[MidiAffect]</strong> ;</div></li>
+<li class="level1"><div class="li"> bouger un potentiomètre MIDI ;</div></li>
+<li class="level1"><div class="li"> cliquer le Grand Master.</div></li>
+</ul>
 <p class="level2">
-En clickant la pastille vous émettez vers le port midi out le signal midi affecté à ce grand master.
+En cliquant la pastille, vous émettez vers le port MIDI OUT le signal MIDI affecté au Grand Master (retour pour un fader motorisé, par exemple). Pour plus de détails, voir <a href="configuration_affectation_midi.html" class="wikilink1">Configuration MIDI et affectations MIDI</a>.
 </p>
-<!-- EDIT3 SECTION "Affectation Midi du Grand Master" [338-891] -->
-<h2 class="sectionedit4"><a name="buffers_dmx" id="buffers_dmx">Buffers dmx</a></h2>
 
+<h2><a name="buffers_dmx" id="buffers_dmx">Buffers DMX : du réglage à la sortie</a></h2>
 <p class="level2">
-Monter ou descendre le grand master ne changera pas les niveaux affichés, mais juste le signal dmx total issu des deux buffers dmx:
+Un <strong>buffer</strong> est une mémoire tampon qui contient le niveau des 512 circuits. WhiteCat calcule deux buffers, puis les combine :
 </p>
+<ul class="level2">
+<li class="level1"><div class="li"> le buffer du <strong>séquentiel</strong> : la mémoire en scène, le fondu en cours et les réglages au clavier ou à la souris (niveaux en <strong>bleu</strong> dans l'espace circuits) ;</div></li>
+<li class="level1"><div class="li"> le buffer des <strong>faders</strong> : la contribution des 48 faders, avec leurs modes FX (niveaux en <strong>orange</strong>, voir <a href="fx_modes.html" class="wikilink1">FX modes des faders</a>).</div></li>
+</ul>
+<p class="level2">
+Ensuite, pour chaque circuit, dans cet ordre :
+</p>
+
+<div class="level2" style="overflow-x:auto;">
+<svg viewBox="0 0 860 130" width="860" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="Du sequentiel et des faders a la sortie DMX">
+  <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ddd"/></marker></defs>
+  <g stroke="#ddd" stroke-width="1.5" fill="none" marker-end="url(#fl)">
+    <path d="M120,35 H138 V60 H157"/>
+    <path d="M120,95 H138 V70 H157"/>
+    <path d="M250,65 H285"/>
+    <path d="M370,65 H405"/>
+    <path d="M510,65 H545"/>
+    <path d="M655,65 H690"/>
+  </g>
+  <g stroke="none">
+    <rect x="10" y="15" width="110" height="40" rx="8" fill="#1e3a8a"/>
+    <text x="65" y="40" fill="#fff" text-anchor="middle">Séquentiel</text>
+    <rect x="10" y="75" width="110" height="40" rx="8" fill="#b45309"/>
+    <text x="65" y="100" fill="#fff" text-anchor="middle">Faders</text>
+    <rect x="160" y="45" width="90" height="40" rx="8" fill="#333"/>
+    <text x="205" y="63" fill="#fff" text-anchor="middle">HTP</text>
+    <text x="205" y="78" fill="#bbb" text-anchor="middle" font-size="11">le plus haut</text>
+    <rect x="285" y="45" width="85" height="40" rx="8" fill="#333"/>
+    <text x="327" y="70" fill="#fff" text-anchor="middle">Freeze</text>
+    <rect x="405" y="45" width="105" height="40" rx="8" fill="#991b1b"/>
+    <text x="457" y="63" fill="#fff" text-anchor="middle">Grand Master</text>
+    <text x="457" y="78" fill="#fcc" text-anchor="middle" font-size="11">sauf exclus</text>
+    <rect x="545" y="45" width="110" height="40" rx="8" fill="#333"/>
+    <text x="600" y="63" fill="#fff" text-anchor="middle">Patch</text>
+    <text x="600" y="78" fill="#bbb" text-anchor="middle" font-size="11">+ courbes</text>
+    <rect x="690" y="45" width="110" height="40" rx="8" fill="#14532d"/>
+    <text x="745" y="63" fill="#fff" text-anchor="middle">DMX</text>
+    <text x="745" y="78" fill="#bfb" text-anchor="middle" font-size="11">Art-Net</text>
+  </g>
+</svg>
+</div>
+
 <ol class="level2">
-<li class="level1"><div class="li"> le buffer issu du séquenciel ( circuits en bleu )</div>
-</li>
-<li class="level1"><div class="li"> le buffer issu des faders ( circuits en orange )</div>
-</li>
+<li class="level1"><div class="li"> <strong>HTP</strong> : le plus haut des deux buffers est retenu (Highest Takes Precedence) ;</div></li>
+<li class="level1"><div class="li"> <strong>Freeze</strong> : un circuit gelé garde son niveau gelé ;</div></li>
+<li class="level1"><div class="li"> <strong>Grand Master</strong> : le niveau est réduit selon le Grand Master, sauf pour les circuits exclus ;</div></li>
+<li class="level1"><div class="li"> <strong>patch et courbes</strong> : chaque circuit est envoyé vers ses gradateurs, à travers leur courbe ;</div></li>
+<li class="level1"><div class="li"> <strong>sortie</strong> vers l'interface DMX et/ou en Art-Net.</div></li>
 </ol>
 
+<h2><a name="appareils" id="appareils">Les paramètres des appareils asservis <span class="wc-v010" style="display:inline-block;background:#2a7ab0;color:#fff;font-size:0.75em;font-weight:bold;padding:0 0.4em;border-radius:3px;vertical-align:middle;" title="Nouveau en version 0.10">0.10</span></a></h2>
 <p class="level2">
-Un buffer est une mémoire tampon où sont stockés les états des 512 circuits. 
+L'<strong>intensité</strong> d'un appareil asservi suit le chemin ci-dessus, comme n'importe quel circuit : elle est donc soumise au Grand Master.
 </p>
+<p class="level2">
+Ses <strong>autres paramètres</strong> (couleur, position, zoom, gobo…) suivent un chemin à part, et ne passent <strong>ni par le Grand Master ni par les courbes</strong> : baisser le Grand Master assombrit la scène sans faire bouger les lyres ni changer les couleurs. Pour ces paramètres :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> le séquentiel fournit la valeur de la mémoire en scène, en fondu pendant un GO ;</div></li>
+<li class="level1"><div class="li"> les faders qui ont la main la remplacent en LTP, le dernier monté gagnant (voir <a href="faders_devices.html" class="wikilink1">Les paramètres des appareils dans les faders</a>) ;</div></li>
+<li class="level1"><div class="li"> un paramètre gelé (bouton F de <a href="control_fixtures.html" class="wikilink1">Control Fixtures</a>) garde sa valeur gelée.</div></li>
+</ul>
 
-<p class="level2">
-Ces deux buffers sont mergés en htp ( Highest Takes Precedence ): le niveau le plus haut est pris.
-Puis le résultat final est soumis à l&#039;action du Grand Master.
-</p>
-
-<p class="level2">
-<img src="grandmaster_buffers.jpeg" class="media" title="grandmaster_buffers.jpg" alt="grandmaster_buffers.jpg" />
-</p>
-<!-- EDIT4 SECTION "Buffers dmx" [892-] --></div>
+</div>
 </body>
 </html>
