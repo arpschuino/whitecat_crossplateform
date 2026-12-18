@@ -862,7 +862,17 @@ int mini_faders_panel_visu(int xmf, int ymf, int larg)
                 FaderSelB.Draw(CouleurBlind.WithAlpha( minifaders_selected[cmptfader +(lfad*24)]));
 
                 { std::string _num = ol::ToString(cmptfader+1 +(lfad*24));   // [ui] numero centre dans la colonne du minifader
-  petitdoomInspekt.Print(_num, xmf+(cmptfader*larg)+(larg-5)/2-petitdoomInspekt.TextWidth(_num.c_str())/2, ymf+10+(lfad*hmfd)); }
+  // [LTP faders] numero colore (comme la fenetre Faders) : couleur ligne (blanc) = intensite seule,
+  // jaune pale = porte des parametres de devices sans la main, jaune vif = le fader a la main
+  int _mf = cmptfader + (lfad*24);
+  int _st = (_mf < 48) ? ltp_dock_state(_mf, dock_used_by_fader_is[_mf]) : 0;
+  int _nx = xmf+(cmptfader*larg)+(larg-5)/2-petitdoomInspekt.TextWidth(_num.c_str())/2;
+  // police partagee (View de l'espace circuits, Audio, plan de feu... en orange) : couleur changee le temps
+  // du numero seulement, puis remise a CouleurFader
+  petitdoomInspekt.SetColor(_st == 2 ? Rgba(1.0f, 0.85f, 0.1f, 1.0f) : _st == 1 ? Rgba(1.0f, 0.9f, 0.5f, 0.6f) : Rgba(0.75f, 0.75f, 0.75f, 1.0f));   // gris clair par defaut
+  petitdoomInspekt.Print(_num, _nx, ymf+10+(lfad*hmfd));
+  petitdoomInspekt.SetColor(CouleurFader);
+  }
 
                 if (!dmx_view)
                 {

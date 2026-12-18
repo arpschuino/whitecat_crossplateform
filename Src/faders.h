@@ -58,6 +58,7 @@ unsigned short ltp_effective_devval(int o);   // [LTP faders] valeur reellement 
 unsigned short ltp_scene_devval(int o);       // [LTP faders] valeur de scene (sans les faders)
 extern int last_fader_touched;               // [hipass] dernier fader bouge a la main (-1 = aucun)
 int  ltp_owner_of(int o);                     // [LTP faders] fader qui a la main sur l'output (-1 = aucun)
+int  ltp_dock_state(int f, int d);            // [LTP faders] 0 rien, 1 porte des parametres, 2 a la main
 bool hipass_write_devval(int o, int v);       // [hipass] reglage de parametre ecrit dans le fader (true = fait)
 extern unsigned short FaderDoDmx[49][514]; // [fader 16 bit]
 extern bool show_who_is_in_FADER_DOCK[514];

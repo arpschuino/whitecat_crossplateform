@@ -1374,6 +1374,24 @@ unsigned short ltp_scene_devval(int o)
     return (unsigned short)v;
 }
 
+// [LTP faders] Etat d'un dock pour l'affichage : 0 = pas de parametres de devices,
+// 1 = porte des parametres mais le fader n'a pas la main, 2 = le fader a la main sur au moins un.
+static bool ltp_owns_any[48];
+int ltp_dock_state(int f, int d)
+{
+    if (f < 0 || f > 47 || d < 0 || d > 5) return 0;
+    bool has = false;
+    if (DockTypeIs[f][d] == 0) {
+        for (int o = 1; o < 514 && !has; o++) if (FaderDock_devmask[f][d][o]) has = true;
+    } else if (DockTypeIs[f][d] == 5) {
+        int m = DockHasMem[f][d];
+        if (m >= 0 && m <= 9999)
+            for (int o = 1; o < 514 && !has; o++) { int c = ltp_out_circ[o]; if (c > 0 && c < 513 && Memoires[m][c] > 0) has = true; }
+    }
+    if (!has) return 0;
+    return (d == dock_used_by_fader_is[f] && ltp_owns_any[f]) ? 2 : 1;
+}
+
 static void ltp_faders_prepare()
 {
     if (!ltp_init) {
@@ -1433,6 +1451,9 @@ static void ltp_faders_prepare()
         ltp_list[k] = f;
         ltp_list_lvl[k] = FaderIsFlash[f] ? (unsigned short)wc::LVL_MAX : Fader[f];
     }
+    // 2b. [affichage] faders qui ont la main sur au moins un output
+    memset(ltp_owns_any, 0, sizeof(ltp_owns_any));
+    if (ltp_list_n > 0) for (int o = 1; o < 514; o++) { int w = ltp_owner_of(o); if (w >= 0) ltp_owns_any[w] = true; }
     // 3. debut de GO : les valeurs prises par les faders deviennent le depart du fondu, puis le GO prend la main
     if (niveauX2 > 0 && ltp_prev_niveauX2 == 0) {
         if (ltp_list_n > 0) {

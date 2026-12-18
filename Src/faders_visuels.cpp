@@ -930,7 +930,13 @@ int FaderSpace(int x, int y, int espacement, int nbr_fader) {
             // lettrages du chiffre de fader
             neuro.Print(string_niveau, x + (cmptfader * espacement), y - 25); // niveau du fader
 
-            doom.Print(string_channel, x + (cmptfader * espacement) + 70, y - 40);
+            {   // [LTP faders] numero du fader colore (comme Minifaders) : couleur normale = intensite seule,
+                //   jaune pale = le dock actif porte des parametres de devices sans la main, jaune vif = a la main
+                int _st = ltp_dock_state(cmptfader, dock_used_by_fader_is[cmptfader]);
+                if (_st > 0) doom.SetColor(_st == 2 ? Rgba(1.0f, 0.85f, 0.1f, 1.0f) : Rgba(1.0f, 0.9f, 0.5f, 0.6f));
+                doom.Print(string_channel, x + (cmptfader * espacement) + 70, y - 40);
+                if (_st > 0) doom.SetColor(CouleurLigne);   // couleur normale (cf. theme, core.cpp)
+            }
             // modes speciaux
 
             // LOCK BUTTON
