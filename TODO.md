@@ -233,7 +233,7 @@ Cibles :
 
 ## Paquets Windows — chemins trop longs (retour de Dominique, 20/12/2026)
 
-- [ ] `ressources/arduino/` contient des exemples aux noms très longs (jusqu'à 182 caractères dans le zip, ex. `ressources/arduino/WhiteCat_lib/Examples/I2C_jeenode_receive_from_jeelink__send_to_arduino_in_i2C/…ino`) : décompressé dans Téléchargements (+ dossier doublé par « Extraire tout »), on dépasse la limite Windows de 260 caractères (erreur 0x80010135). Proposition : regrouper `ressources/arduino/` dans un `ressources/arduino.zip`, ou raccourcir les noms. Pour 0.9.3 et 0.10 (kit de build / paquets).
+- [x] `ressources/arduino/` (exemples aux noms jusqu'à 182 caractères) dépassait la limite Windows de 260 caractères une fois décompressé (erreur 0x80010135). **Fait le 20/12/2026** : paquets Linux/Mac automatiques -> `ressources/arduino.zip` ; pour les paquets Windows faits à la main : `python scripts/zip_arduino.py DOSSIER_DU_PAQUET` avant de zipper. Reste : l'appliquer aux prochains paquets Windows (et au kit de build).
 
 ## Doc — captures à refaire (pages faders reprises le 18/12/2026)
 
