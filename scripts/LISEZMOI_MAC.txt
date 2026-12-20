@@ -10,10 +10,17 @@ INSTALLATION
 -------------
 FR : 1. Ouvrir le fichier .dmg, puis glisser WhiteCat dans le dossier Applications.
 
-     2. Premier lancement : l'application n'est pas signée par Apple, macOS la bloque.
-        Double-clic sur WhiteCat, fermer le message, puis :
-        Réglages Système > Confidentialité et sécurité > en bas, « Ouvrir quand même ».
-        (Une seule fois.)
+     2. Premier lancement : l'application n'est pas signée par Apple, macOS la bloque,
+        parfois avec un message trompeur (« endommagé, placer dans la Corbeille »).
+        Une seule fois : ouvrir le Terminal (Applications > Utilitaires > Terminal),
+        copier-coller cette ligne, puis Entrée :
+
+          xattr -cr /Applications/WhiteCat.app
+
+        Puis lancer WhiteCat normalement.
+        (Sur les macOS récents, on peut aussi : double-clic sur WhiteCat, fermer le
+        message, puis Réglages Système > Confidentialité et sécurité > en bas,
+        « Ouvrir quand même ».)
 
      3. Vos spectacles et réglages sont dans le dossier  Documents/WhiteCat
         (créé au premier lancement : saves, user, audio, plans, import_export...).
@@ -24,10 +31,16 @@ FR : 1. Ouvrir le fichier .dmg, puis glisser WhiteCat dans le dossier Applicatio
 
 EN : 1. Open the .dmg file, then drag WhiteCat into the Applications folder.
 
-     2. First launch: the application is not signed by Apple, macOS blocks it.
-        Double-click WhiteCat, close the message, then:
-        System Settings > Privacy & Security > at the bottom, "Open Anyway".
-        (Only once.)
+     2. First launch: the application is not signed by Apple, macOS blocks it,
+        sometimes with a misleading message ("damaged, move to the Trash").
+        Once: open Terminal (Applications > Utilities > Terminal), paste this
+        line, then press Enter:
+
+          xattr -cr /Applications/WhiteCat.app
+
+        Then launch WhiteCat normally.
+        (On recent macOS you can also: double-click WhiteCat, close the message,
+        then System Settings > Privacy & Security > at the bottom, "Open Anyway".)
 
      3. Your shows and settings are in the  Documents/WhiteCat  folder
         (created at first launch: saves, user, audio, plans, import_export...).
