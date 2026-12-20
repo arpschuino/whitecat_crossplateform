@@ -42,6 +42,10 @@ for f in "$RT"/ressources/gel_list_*order.txt; do
     [ -f "$f" ] && sed -i '' 's/^\(GamColor	365	Warm_Straw	247	222	\)285	/\1185	/' "$f"
 done
 rm -rf "$RT/doc"; cp -R "$ROOT/doc" "$RT/doc"
+# exemples Arduino regroupes dans un zip (noms tres longs)
+if [ -d "$RT/ressources/arduino" ]; then
+    (cd "$RT/ressources" && zip -qr arduino.zip arduino && rm -rf arduino)
+fi
 cp "$ROOT/scripts/LISEZMOI_MAC.txt" "$D/LISEZMOI_MAC.txt"
 sed -i '' "1s|.*|WhiteCat $LABEL — macOS (Apple Silicon)|" "$D/LISEZMOI_MAC.txt"
 
