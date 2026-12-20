@@ -231,6 +231,10 @@ Cibles :
 - [ ] Valider RtMidi CoreMIDI, Art-Net POSIX, audio SDL_mixer
 - [ ] Tester sur Intel et Apple Silicon (arm64)
 
+## Paquets Windows — chemins trop longs (retour de Dominique, 20/12/2026)
+
+- [ ] `ressources/arduino/` contient des exemples aux noms très longs (jusqu'à 182 caractères dans le zip, ex. `ressources/arduino/WhiteCat_lib/Examples/I2C_jeenode_receive_from_jeelink__send_to_arduino_in_i2C/…ino`) : décompressé dans Téléchargements (+ dossier doublé par « Extraire tout »), on dépasse la limite Windows de 260 caractères (erreur 0x80010135). Proposition : regrouper `ressources/arduino/` dans un `ressources/arduino.zip`, ou raccourcir les noms. Pour 0.9.3 et 0.10 (kit de build / paquets).
+
 ## Doc — captures à refaire (pages faders reprises le 18/12/2026)
 
 - [ ] **Espace Faders** (`espace_faders2.html`) : `descriptif_fader.png` (sans numéro jaune ni damper), `faders_hipass.jpeg`, `midi_do_orders_affect.jpeg` (ancienne page de config MIDI), et plus généralement les captures de 2014 (docks, LFO, StopPos, Lock, accéléromètre, courbe, MIDI). Fait : `faders_direct_chan.png`.
