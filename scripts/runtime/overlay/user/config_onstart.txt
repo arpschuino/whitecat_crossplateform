@@ -1,0 +1,2 @@
+#arguments:values 0-1: open camera / open arduino / expert_mode / bang on open (0=off) /
+0 / 0 / 0 / 0 /

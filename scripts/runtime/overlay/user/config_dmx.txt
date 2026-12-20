@@ -1,0 +1,3 @@
+#arguments: dmxkeyword (legacy) / active interfaces: artnet / enttecopen / enttecpro / sunlite
+ART-NET
+1 / 0 / 0 / 0 /

@@ -15,7 +15,7 @@ FR : 1. Ouvrir le fichier .dmg, puis glisser WhiteCat dans le dossier Applicatio
         Réglages Système > Confidentialité et sécurité > en bas, « Ouvrir quand même ».
         (Une seule fois.)
 
-     3. Vos spectacles et réglages sont dans le dossier  Documents/WhiteCat
+     3. Vos spectacles et réglages sont dans le dossier  Documents/WhiteCat-0.10
         (créé au premier lancement : saves, user, audio, plans, import_export...).
         Une nouvelle version de WhiteCat ne les écrase pas.
 
@@ -29,7 +29,7 @@ EN : 1. Open the .dmg file, then drag WhiteCat into the Applications folder.
         System Settings > Privacy & Security > at the bottom, "Open Anyway".
         (Only once.)
 
-     3. Your shows and settings are in the  Documents/WhiteCat  folder
+     3. Your shows and settings are in the  Documents/WhiteCat-0.10  folder
         (created at first launch: saves, user, audio, plans, import_export...).
         A new version of WhiteCat does not overwrite them.
 

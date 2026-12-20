@@ -1,0 +1,8 @@
+#arguments: index size image
+0
+#arguments: your camera prerecorded size 
+320x240 640x480
+#arguments: (0-1)flip threshold erode blur (Level) thresh erode div
+1 1 0 1 26 1 0
+#arguments: preset ocv_mode
+0 1

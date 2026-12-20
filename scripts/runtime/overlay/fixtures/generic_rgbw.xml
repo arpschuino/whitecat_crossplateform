@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WhiteCat generic fixture (minimal GDTF-like description for internal library) -->
+<GDTF DataVersion="1.2">
+ <FixtureType Manufacturer="Generic" Name="RGBW">
+  <DMXModes>
+   <DMXMode Name="Dimmer + RGBW">
+    <DMXChannels>
+     <DMXChannel Offset="1"><LogicalChannel Attribute="Dimmer"/></DMXChannel>
+     <DMXChannel Offset="2"><LogicalChannel Attribute="ColorAdd_R"/></DMXChannel>
+     <DMXChannel Offset="3"><LogicalChannel Attribute="ColorAdd_G"/></DMXChannel>
+     <DMXChannel Offset="4"><LogicalChannel Attribute="ColorAdd_B"/></DMXChannel>
+     <DMXChannel Offset="5"><LogicalChannel Attribute="ColorAdd_W"/></DMXChannel>
+    </DMXChannels>
+   </DMXMode>
+  </DMXModes>
+ </FixtureType>
+</GDTF>

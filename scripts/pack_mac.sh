@@ -23,7 +23,7 @@ EXE="$ROOT/whitecatbuild/build/mac/Whitecat_Crossplatform"
 OUTDIR="$ROOT/whitecatbuild/release"
 STAGE="$(mktemp -d)"
 D="$STAGE/$NAME"
-APP="$D/WhiteCat.app"
+APP="$D/WhiteCat-0.10.app"   # 0.10 : nom distinct, cohabite avec la 0.9.2 dans Applications
 RT="$APP/Contents/Resources/whitecat"      # fichiers d'exécution livrés
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$RT" "$OUTDIR"
 
@@ -33,6 +33,8 @@ for item in "$BASE"/*; do
     case "$b" in lib|Whitecat_Crossplatform|whitecat.log|*.sh|*.desktop|README_LINUX.txt) continue ;; esac
     cp -R "$item" "$RT/"
 done
+# complements propres a cette branche (ex. 0.10 : fixtures/, user/, gelatines) par-dessus le runtime de base
+[ -d "$ROOT/scripts/runtime/overlay" ] && cp -R "$ROOT/scripts/runtime/overlay/." "$RT/"
 # derniere sauvegarde vierge (chargee au demarrage)
 rm -rf "$RT/saves/last_save"; mkdir -p "$RT/saves"
 tar xzf "$ROOT/scripts/runtime/last_save.tar.gz" -C "$RT/saves"
@@ -63,9 +65,9 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key>               <string>WhiteCat</string>
-    <key>CFBundleDisplayName</key>        <string>WhiteCat</string>
-    <key>CFBundleIdentifier</key>         <string>fr.arpschuino.whitecat</string>
+    <key>CFBundleName</key>               <string>WhiteCat 0.10</string>
+    <key>CFBundleDisplayName</key>        <string>WhiteCat 0.10</string>
+    <key>CFBundleIdentifier</key>         <string>fr.arpschuino.whitecat010</string>
     <key>CFBundleExecutable</key>         <string>Whitecat_Crossplatform</string>
     <key>CFBundleIconFile</key>           <string>whitecat</string>
     <key>CFBundlePackageType</key>        <string>APPL</string>

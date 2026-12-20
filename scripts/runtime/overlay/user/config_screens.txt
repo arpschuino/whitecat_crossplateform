@@ -1,0 +1,2 @@
+#arguments: fullscreen / largeur_ecran / hauteur_ecran / pos_x / pos_y / dpi_native
+0 / 1900 1080 / 0 0 / 1 /

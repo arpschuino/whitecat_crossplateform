@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WhiteCat generic fixture (minimal GDTF-like description for internal library) -->
+<GDTF DataVersion="1.2">
+ <FixtureType Manufacturer="Generic" Name="Dimmer 16bit">
+  <DMXModes>
+   <DMXMode Name="Dimmer 16bit">
+    <DMXChannels>
+     <DMXChannel Offset="1,2"><LogicalChannel Attribute="Dimmer"/></DMXChannel>
+    </DMXChannels>
+   </DMXMode>
+  </DMXModes>
+ </FixtureType>
+</GDTF>

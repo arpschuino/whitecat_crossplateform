@@ -114,7 +114,7 @@ static inline bool wc_apple_bundle_data_dir(const char* exe, char* out, int maxl
     if (!p || !home) return false;
     char res[1100];
     snprintf(res, sizeof(res), "%.*s.app/Contents/Resources/whitecat", (int)(p - exe), exe);
-    snprintf(out, (size_t)maxlen, "%s/Documents/WhiteCat", home);
+    snprintf(out, (size_t)maxlen, "%s/Documents/WhiteCat-0.10", home);   // 0.10 : dossier distinct de la 0.9.2 (formats de show incompatibles)
     char stamp_path[1200], stamp[64] = "", old_stamp[64] = "";
     struct stat st;
     if (stat(exe, &st) == 0) snprintf(stamp, sizeof(stamp), "%ld", (long)st.st_mtime);

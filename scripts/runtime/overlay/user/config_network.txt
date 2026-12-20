@@ -1,0 +1,6 @@
+#arguments: Receive art-net Socket  
+127.0.0.1
+#arguments: Send art-net Socket 
+127.0.0.1
+#arguments: Art-net UDP PORT IN / UDP PORT OUT 
+6454 / 6454 /

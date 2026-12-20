@@ -31,6 +31,8 @@ for item in "$BASE"/*; do
     case "$b" in lib|Whitecat_Crossplatform|whitecat.log) continue ;; esac
     cp -r "$item" "$D/"
 done
+# complements propres a cette branche (ex. 0.10 : fixtures/, user/, gelatines) par-dessus le runtime de base
+[ -d "$ROOT/scripts/runtime/overlay" ] && cp -r "$ROOT/scripts/runtime/overlay/." "$D/"
 # derniere sauvegarde vierge (chargee au demarrage ; sans elle : "Error opening file memories...")
 rm -rf "$D/saves/last_save"; mkdir -p "$D/saves"
 tar xzf "$ROOT/scripts/runtime/last_save.tar.gz" -C "$D/saves"
