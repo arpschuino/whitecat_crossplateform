@@ -40,6 +40,11 @@ for f in "$D"/ressources/gel_list_*order.txt; do
     [ -f "$f" ] && sed -i 's/^\(GamColor\t365\tWarm_Straw\t247\t222\t\)285\t/\1185\t/' "$f"
 done
 
+# exemples Arduino regroupes dans un zip (noms tres longs : chemins > 260 caracteres sous Windows)
+if [ -d "$D/ressources/arduino" ]; then
+    (cd "$D/ressources" && zip -qr arduino.zip arduino && rm -rf arduino)
+fi
+
 # documentation à jour depuis le dépôt
 rm -rf "$D/doc"
 cp -r "$ROOT/doc" "$D/doc"

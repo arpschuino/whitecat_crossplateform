@@ -41,10 +41,10 @@ jobs:
       - name: Paquets de developpement
         run: |
           export DEBIAN_FRONTEND=noninteractive
-          apt-get update
-          apt-get install -y build-essential pkg-config curl git file \
+          for i in 1 2 3; do apt-get update && break; sleep 20; done   # miroirs Ubuntu parfois indisponibles
+          for i in 1 2 3; do apt-get install -y build-essential pkg-config curl git file zip \
             patchelf libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libsdl2-mixer-dev \
-            libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev libgl-dev
+            libhpdf-dev libasound2-dev libftdi1-dev zlib1g-dev libgl-dev && break; sleep 20; done
 
       - uses: actions/checkout@v4
 
