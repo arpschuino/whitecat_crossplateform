@@ -2,341 +2,220 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <title>liste</title>
-<meta name="generator" content="DokuWiki"/>
-<meta name="robots" content="index,follow"/>
-<meta name="date" content="2014-05-05T12:26:37+0200"/>
-<meta name="keywords" content="liste"/>
-<link rel="search" type="application/opensearchdescription+xml" href="lib/exe/opensearch.html" title="White Cat lighting board"/>
-<link rel="start" href="liste.html"/>
-<link rel="contents" href="liste.html" title="Plan du site"/>
-<link rel="alternate" type="application/rss+xml" title="Derniers changements" />
-<link rel="alternate" type="application/rss+xml" title="Namespace actuel" />
-<link rel="alternate" type="text/html" title="HTML brut" href="liste.html"/>
-<link rel="alternate" type="text/plain" title="Wiki balise" href="liste.html"/>
-<link rel="canonical" href="http://www.le-chat-noir-numerique.fr/whitecat/dokuwiki/doku.php?id=liste"/>
-<link rel="stylesheet" type="text/css" href="lib/exe/css.php.t.dokuwiki.css"/>
-<script type="text/javascript">/*<![CDATA[*/var NS='';var JSINFO = {"id":"liste","namespace":""};
-/*!]]>*/</script>
-<script type="text/javascript" charset="utf-8" src="lib/exe/js.php.t.dokuwiki.js"></script>
+  <title>La fenêtre LIST et les Channel Macros — WhiteCat</title>
+  <meta name="date" content="2026-12-21"/>
+  <link rel="stylesheet" type="text/css" href="lib/exe/whitecat.css"/>
 </head>
 <body>
 <div class="dokuwiki export">
+
+<div class="lang-switch"><a href="liste_eng.html">🇬🇧 English</a></div>
+
 <!-- TOC START -->
 <div id="dw__toc">
 <h3 class="toggle">Table des matières</h3>
 <div>
-
 <ul class="toc">
-<li class="level1"><div class="li"><a href="#fenetre_list">Fenêtre LIST</a></div>
+<li class="level1"><div class="li"><a href="#fenetre_list">La fenêtre LIST</a></div>
 <ul class="toc">
-<li class="level2"><div class="li"><a href="#descriptif_des_circuits">Descriptif des circuits</a></div>
-<ul class="toc">
-<li class="level3"><div class="li"><a href="#donner_un_nom_a_un_circuit">Donner un nom à un circuit</a></div></li>
-<li class="level3"><div class="li"><a href="#effacer_un_descriptif_de_circuit">Effacer un descriptif de circuit</a></div></li>
+<li class="level2"><div class="li"><a href="#lire_la_liste">Lire la liste</a></div></li>
+<li class="level2"><div class="li"><a href="#nommer">Donner un nom à un circuit</a></div></li>
 </ul>
 </li>
-<li class="level2"><div class="li"><a href="#channel_macros">Channel Macros</a></div>
+<li class="level1"><div class="li"><a href="#channel_macros">Les Channel Macros</a></div>
 <ul class="toc">
-<li class="level3"><div class="li"><a href="#editer_une_macro">Editer une macro</a></div>
-<ul class="toc">
-<li class="level4"><div class="li"><a href="#condition">Condition</a></div></li>
-<li class="level4"><div class="li"><a href="#val_1">Val 1</a></div></li>
-<li class="level4"><div class="li"><a href="#action">Action</a></div></li>
+<li class="level2"><div class="li"><a href="#principe">Le principe</a></div></li>
+<li class="level2"><div class="li"><a href="#editer">Éditer une macro</a></div></li>
+<li class="level2"><div class="li"><a href="#condition">Condition et Val 1</a></div></li>
+<li class="level2"><div class="li"><a href="#action">Action et Val 2</a></div></li>
+<li class="level2"><div class="li"><a href="#recopies">Recopier un circuit : Ch&gt;FaderNum et Ch&gt;Stage</a></div></li>
+<li class="level2"><div class="li"><a href="#exemple">Exemple : un lecteur audio sur deux circuits</a></div></li>
 </ul>
 </li>
-<li class="level3"><div class="li"><a href="#exemple_concretlecteur_audio_sur_deux_circuits">Exemple concret: lecteur audio sur deux circuits</a></div></li>
-</ul></li>
-</ul></li>
 </ul>
 </div>
 </div>
 <!-- TOC END -->
 
-<h1 class="sectionedit1"><a name="fenetre_list" id="fenetre_list">Fenêtre LIST</a></h1>
-<!-- EDIT1 SECTION "Fenêtre LIST" [1-29] -->
-<h2 class="sectionedit2"><a name="descriptif_des_circuits" id="descriptif_des_circuits">Descriptif des circuits</a></h2>
+<h1><a name="fenetre_list" id="fenetre_list">La fenêtre LIST</a></h1>
+
+<p class="level1">
+La fenêtre LIST (« Spotlights list ») donne un nom à chacun des 512 circuits et montre d&#039;un coup d&#039;œil, par leur nom, les projecteurs allumés sur le plateau. C&#039;est aussi là que l&#039;on programme les <a href="#channel_macros">Channel Macros</a>.
+</p>
+<p class="level1">
+Pour l&#039;ouvrir : bouton <strong>[LIST]</strong> du menu.
+</p>
+
+<p class="level1"><img src="list_button_2.png" class="mediacenter" alt="Le bouton LIST du menu" /></p>
+
+<p class="level1"><img src="list_window.png" class="mediacenter" alt="La fenêtre LIST" /></p>
+
+<h2><a name="lire_la_liste" id="lire_la_liste">Lire la liste</a></h2>
 
 <p class="level2">
-Pour afficher la fenêtre LIST
+Chaque ligne montre le numéro du circuit, son nom et, à droite, son niveau. Le fond du nom est coloré selon l&#039;origine du niveau le plus haut :
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> Clicker le bouton [LIST]</div>
-</li>
+<li class="level1"><div class="li"> <strong>bleu</strong> : le niveau vient de la scène (séquentiel) ;</div></li>
+<li class="level1"><div class="li"> <strong>orange</strong> : le niveau vient des faders.</div></li>
 </ul>
-
 <p class="level2">
-<img src="list_button_2.jpeg" class="media" title="list_button_2.jpg" alt="list_button_2.jpg" />
+L&#039;intensité de la couleur suit le niveau. Un circuit sélectionné est entouré d&#039;un contour blanc. Un circuit gelé (Freeze) est assombri et marqué d&#039;un <strong>F</strong> rouge.
+</p>
+<p class="level2">
+Le numéro d&#039;un circuit qui porte des macros est en couleur : <strong>vert vif</strong> si au moins une macro est active (ON), <strong>vert pâle</strong> si une macro est définie mais aucune n&#039;est active.
+</p>
+<p class="level2">
+Pour se déplacer dans les 512 circuits : les boutons <strong>[line -]</strong> et <strong>[line +]</strong>, ou l&#039;ascenseur gradué à droite (1-48, 49-96…).
+</p>
+<p class="level2">
+Le bouton <strong>[edit]</strong> passe la fenêtre en mode édition : il est nécessaire pour nommer les circuits et pour éditer les macros.
 </p>
 
-<p class="level2">
-La fenêtre LIST permet de donner un nom, un descriptif, à chacun des circuits, et d&#039;avoir un aperçu nominatif de qui est allumé sur le plateau..
-</p>
+<h2><a name="nommer" id="nommer">Donner un nom à un circuit</a></h2>
 
 <p class="level2">
-<div align="center" style="text-align: center"><img src="list_window.jpeg" class="mediacenter" title="list_window.jpg" alt="list_window.jpg" /></div>
+Le plus simple : enclencher <strong>[edit]</strong>, puis <strong>double-cliquer</strong> sur le nom du circuit et taper le texte directement. <strong>Entrée</strong> (ou un clic ailleurs) valide, <strong>Échap</strong> annule.
+</p>
+<p class="level2">
+On peut aussi passer par la fenêtre NAME :
 </p>
 
+<ol class="level2">
+<li class="level1"><div class="li"> Enclencher <strong>[edit]</strong> dans la fenêtre LIST.</div></li>
+<li class="level1"><div class="li"> Ouvrir la fenêtre NAME : bouton <strong>[NAME]</strong> du menu ou touche <strong>F5</strong>.</div></li>
+<li class="level1"><div class="li"> Taper le nom du circuit (descriptif, numéro de gélatine…).</div></li>
+<li class="level1"><div class="li"> Cliquer sur la zone du nom du circuit voulu dans la liste : le texte y est chargé.</div></li>
+</ol>
 <p class="level2">
-Un ascenceur et des boutons Line + / line - permettent de se déplacer dans les 512 circuits.
+Pour <strong>effacer</strong> un nom : même opération sans taper de texte (on charge un nom vide).
 </p>
 
+<h1><a name="channel_macros" id="channel_macros">Les Channel Macros</a></h1>
+
+<h2><a name="principe" id="principe">Le principe</a></h2>
+
 <p class="level2">
-Les circuits sont colorés fonction que le niveau le plus haut provient:
+Chaque circuit peut porter jusqu&#039;à <strong>4 macros</strong> qui déclenchent des actions selon son niveau. Elles servent surtout à :
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> du séquentiel (couleur bleue)</div>
-</li>
-<li class="level1"><div class="li"> des Faders (couleur orange) </div>
-</li>
+<li class="level1"><div class="li"> enregistrer la gestion du son directement dans les mémoires du séquentiel, sans passer par le Banger ;</div></li>
+<li class="level1"><div class="li"> déclencher des événements quand une condition sur le niveau est remplie.</div></li>
 </ul>
-
 <p class="level2">
-Le niveau est affiché à droite du descriptif, permettant une lecture rapide de votre état lumineux.
+Le niveau pris en compte est le niveau de sortie du circuit : le plus haut entre la scène et les faders. Une macro peut donc être déclenchée par une mémoire, un fader, un chaser, le tracking vidéo…
+</p>
+<p class="level2">
+WhiteCat surveille le niveau des circuits. Quand le niveau d&#039;un circuit <strong>change</strong>, chaque macro active (ON) de ce circuit dont la condition est remplie est exécutée.
 </p>
 
+<h2><a name="editer" id="editer">Éditer une macro</a></h2>
+
 <p class="level2">
-De façon à ce que les opérations d&#039;édition soient possibles:
+La fenêtre LIST doit être en mode <strong>[edit]</strong>. Les macros éditées sont celles du <strong>dernier circuit sélectionné</strong> ; elles s&#039;affichent en bas de la fenêtre (« Channel Macro / CHANNEL n »).
+</p>
+
+<p class="level2"><img src="channel_macro_circ2.jpeg" class="mediacenter" alt="Les 4 macros d'un circuit" /></p>
+
+<p class="level2">
+Chaque ligne est une macro : <strong>Condition</strong> | <strong>Val 1</strong> | <strong>Action</strong> | <strong>Val 2</strong> | <strong>On/Off</strong>.
 </p>
 <ul class="level2">
-<li class="level1"><div class="li"> Enclencher [EDIT] de la fenêtre LIST</div>
-</li>
+<li class="level1"><div class="li"> Condition, Action et On/Off changent d&#039;un clic.</div></li>
+<li class="level1"><div class="li"> La molette de la souris fait aussi défiler Condition et Action, au survol de la case.</div></li>
+<li class="level1"><div class="li"> Val 1 et Val 2 : taper la valeur au clavier, puis cliquer la case.</div></li>
 </ul>
 
-<p class="level2">
-<img src="edit_button.jpeg" class="media" title="edit_button.jpg" alt="edit_button.jpg" />
-</p>
-<!-- EDIT2 SECTION "Descriptif des circuits" [30-800] -->
-<h3 class="sectionedit3"><a name="donner_un_nom_a_un_circuit" id="donner_un_nom_a_un_circuit">Donner un nom à un circuit</a></h3>
-<ul class="level3">
-<li class="level1"><div class="li"> Appeler la fenêtre NAME, en clickant [NAME] ou en tapant [F5]</div>
-</li>
-<li class="level1"><div class="li"> Taper le descriptif mémoire</div>
-</li>
-<li class="level1"><div class="li"> Survoler à la souris la zône descriptif du circuit qui vous intéresse</div>
-</li>
-<li class="level1"><div class="li"> clicker pour charger le texte dedans</div>
-</li>
-</ul>
-<!-- EDIT3 SECTION "Donner un nom à un circuit" [801-1057] -->
-<h3 class="sectionedit4"><a name="effacer_un_descriptif_de_circuit" id="effacer_un_descriptif_de_circuit">Effacer un descriptif de circuit</a></h3>
-<ul class="level3">
-<li class="level1"><div class="li"> Même opération, mais ne pas taper de texte. Effacer le texte, c&#039;est rentrer un descriptif vide.</div>
-</li>
-</ul>
-<!-- EDIT4 SECTION "Effacer un descriptif de circuit" [1058-1205] -->
-<h2 class="sectionedit5"><a name="channel_macros" id="channel_macros">Channel Macros</a></h2>
+<h2><a name="condition" id="condition">Condition et Val 1</a></h2>
 
 <p class="level2">
-version 0.8.2.7
+La condition compare le niveau du circuit à <strong>Val 1</strong> :
 </p>
-
-<p class="level2">
-Il est possible d&#039;encoder des macros déclencheuses d&#039;évènements pour chaque circuit.
-</p>
-
-<p class="level2">
-Cette édition des macros se fait dans la fenêtre [LIST].
-</p>
-
-<p class="level2">
-Les macros ont essentiellement deux buts:
-</p>
-<ul class="level2">
-<li class="level1"><div class="li"> permettre l&#039;enregistrement de la gestion audio directement dans le séquenciel, sans passer par Banger</div>
-</li>
-</ul>
-<ul class="level2">
-<li class="level1"><div class="li"> permettre le déclenchement d&#039;évènements fonction d&#039;une condition</div>
-</li>
-</ul>
-
-<p class="level2">
-Ces macros sont déclenchées par des conditions qui se basent sur l&#039;intensité du circuit. C&#039;est la valeur la plus haute qui est prise en compte entre les valeurs issues du buffer des faders et celles issues du séquenciel.
-</p>
-
-<p class="level2">
-Ainsi les macros peuvent être approchées par les mémoires, ou encore manipulées manuellement via un fader, ou encore via les chasers ou le tracking vidéo.
-</p>
-
-<p class="level2">
-WhiteCat vérifie le niveau des circuits, si le niveau d&#039;un circuit change, qu&#039;une macro est active, et que la condition de cete macro est remplie, cette macro sera éxécutée.
-</p>
-<!-- EDIT5 SECTION "Channel Macros" [1206-2189] -->
-<h3 class="sectionedit6"><a name="editer_une_macro" id="editer_une_macro">Editer une macro</a></h3>
-
-<p class="level3">
-Il faut que LIST soit en mode EDIT.
-</p>
-
-<p class="level3">
-Le dernier circuit sélectionné est celui que l&#039;on édite.
-</p>
-
-<p class="level3">
-<img src="channel_macro_audiopl.jpeg" class="media" title="channel_macro_audiopl.jpg" alt="channel_macro_audiopl.jpg" />
-</p>
-
-<p class="level3">
-Il y a 4 macros possibles par circuit.
-</p>
-
-<p class="level3">
-Chaque macro est ainsi présentée:
-</p>
-<div class="table sectionedit7"><table class="inline">
-	<tr class="row0">
-		<td class="col0"> Condition </td><td class="col1"> Val 1 </td><td class="col2"> Action </td><td class="col3"> Val 2 </td><td class="col4"> ON/OFF de la macro </td>
-	</tr>
+<div class="table"><table class="inline">
+<tr class="row0"><th class="col0">Condition</th><th class="col1">La macro s&#039;exécute si le niveau est…</th></tr>
+<tr><td class="col0"> - </td><td class="col1"> macro inactive (aucune condition)</td></tr>
+<tr><td class="col0"> &gt;= </td><td class="col1"> supérieur ou égal à Val 1</td></tr>
+<tr><td class="col0"> &gt; </td><td class="col1"> supérieur à Val 1</td></tr>
+<tr><td class="col0"> == </td><td class="col1"> égal à Val 1</td></tr>
+<tr><td class="col0"> != </td><td class="col1"> différent de Val 1</td></tr>
+<tr><td class="col0"> &lt;= </td><td class="col1"> inférieur ou égal à Val 1</td></tr>
+<tr><td class="col0"> &lt; </td><td class="col1"> inférieur à Val 1</td></tr>
+<tr><td class="col0"> Follow </td><td class="col1"> à chaque changement : l&#039;action <strong>suit</strong> le niveau du circuit</td></tr>
+<tr><td class="col0"> Follow Inv. </td><td class="col1"> à chaque changement : l&#039;action suit le niveau <strong>inversé</strong> (100 % donne 0)</td></tr>
 </table></div>
-<!-- EDIT7 TABLE [2421-2480] -->
-<p class="level3">
-Condition, Action et On/Off s&#039;éditent d&#039;un click souris.
+<p class="level2">
+Avec les conditions de comparaison, Val 1 est un <strong>niveau</strong>, en % ou en 0-255 selon l&#039;affichage choisi. En Follow et Follow Inv., Val 1 ne sert pas, sauf pour les recopies Ch&gt;FaderNum et Ch&gt;Stage où c&#039;est un <strong>numéro de circuit</strong>.
+</p>
+<p class="level2">
+Quand on change de condition, le nombre affiché dans Val 1 est conservé et prend le nouveau sens : un seuil de 40 % devient le circuit 40, et inversement.
 </p>
 
-<p class="level3">
-Val 1 et Val2: taper la valeur, clicker la case val 1 ou val 2.
-</p>
-<!-- EDIT6 SECTION "Editer une macro" [2190-2605] -->
-<h4 class="sectionedit8"><a name="condition" id="condition">Condition</a></h4>
+<h2><a name="action" id="action">Action et Val 2</a></h2>
 
-<p class="level4">
-Chaque macro est composée d&#039;une condition:
+<p class="level2">
+Certaines actions ne fonctionnent qu&#039;en Follow / Follow Inv. : elles ont besoin d&#039;un niveau à suivre.
 </p>
-<div class="table sectionedit9"><table class="inline">
-	<tr class="row0">
-		<td class="col0"> &gt;= </td><td class="col1"> Supérieur ou égal à </td><td class="col2"> Val 1 </td>
-	</tr>
-	<tr class="row1">
-		<td class="col0 leftalign"> &gt;  </td><td class="col1"> Supérieur à </td><td class="col2"> Val 1 </td>
-	</tr>
-	<tr class="row2">
-		<td class="col0"> == </td><td class="col1"> Strictement égal à </td><td class="col2"> Val 1 </td>
-	</tr>
-	<tr class="row3">
-		<td class="col0"> != </td><td class="col1"> Différent de </td><td class="col2"> Val 1 </td>
-	</tr>
-	<tr class="row4">
-		<td class="col0"> ⇐ </td><td class="col1"> Inférieur ou égal à </td><td class="col2"> Val 1 </td>
-	</tr>
-	<tr class="row5">
-		<td class="col0"> &lt; </td><td class="col1"> Inférieur à </td><td class="col2"> Val 1 </td>
-	</tr>
+<div class="table"><table class="inline">
+<tr class="row0"><th class="col0">Action</th><th class="col1">Conditions</th><th class="col2">Effet</th></tr>
+<tr><td class="col0"> Bang Banger </td><td class="col1"> toutes </td><td class="col2"> déclenche le banger Val 2</td></tr>
+<tr><td class="col0"> Load Audio </td><td class="col1"> Follow seulement </td><td class="col2"> charge dans le lecteur audio Val 2 le fichier dont le numéro est donné par le niveau du circuit</td></tr>
+<tr><td class="col0"> Play A.Pl </td><td class="col1"> toutes </td><td class="col2"> lance le lecteur audio Val 2. Sans effet si le lecteur joue déjà : en Follow, bouger le circuit ne relance pas le son au début.</td></tr>
+<tr><td class="col0"> Stop A.Pl </td><td class="col1"> toutes </td><td class="col2"> arrête le lecteur audio Val 2</td></tr>
+<tr><td class="col0"> Seek A.Pl </td><td class="col1"> toutes </td><td class="col2"> rembobine le lecteur audio Val 2</td></tr>
+<tr><td class="col0"> Loop ON A.Pl </td><td class="col1"> toutes </td><td class="col2"> met en boucle le lecteur audio Val 2</td></tr>
+<tr><td class="col0"> Loop OFF A.Pl </td><td class="col1"> toutes </td><td class="col2"> enlève la boucle du lecteur audio Val 2</td></tr>
+<tr><td class="col0"> Volume A.Pl </td><td class="col1"> Follow seulement </td><td class="col2"> le niveau du circuit pilote le volume du lecteur audio Val 2</td></tr>
+<tr><td class="col0"> Pan A.Pl </td><td class="col1"> Follow seulement </td><td class="col2"> le niveau du circuit pilote le panoramique du lecteur audio Val 2</td></tr>
+<tr><td class="col0"> Pitch A.Pl </td><td class="col1"> Follow seulement </td><td class="col2"> le niveau du circuit pilote la hauteur (pitch) du lecteur audio Val 2</td></tr>
+<tr><td class="col0"> MidiCh15 CC </td><td class="col1"> toutes </td><td class="col2"> envoie un Control Change MIDI, canal 15, numéro Val 2, valeur = niveau du circuit</td></tr>
+<tr><td class="col0"> MidiCh15 KOn </td><td class="col1"> toutes </td><td class="col2"> envoie une Note On MIDI, canal 15, note Val 2, vélocité = niveau du circuit</td></tr>
+<tr><td class="col0"> MidiCh15 KOff </td><td class="col1"> toutes </td><td class="col2"> envoie une Note Off MIDI, canal 15, note Val 2</td></tr>
+<tr><td class="col0"> Fader Level </td><td class="col1"> Follow seulement </td><td class="col2"> le niveau du circuit pilote le niveau du fader Val 2</td></tr>
+<tr><td class="col0"> FaderLFOSpeed </td><td class="col1"> Follow seulement </td><td class="col2"> le niveau du circuit pilote la vitesse du LFO du fader Val 2</td></tr>
+<tr><td class="col0"> Ch&gt;Fader Num </td><td class="col1"> Follow seulement </td><td class="col2"> recopie le niveau du circuit dans le circuit Val 1 du dock actif du fader Val 2 (voir <a href="#recopies">ci-dessous</a>)</td></tr>
+<tr><td class="col0"> Ch&gt;Stage % </td><td class="col1"> Follow seulement </td><td class="col2"> recopie le niveau du circuit, multiplié par Val 2 %, dans la scène du circuit Val 1 (voir <a href="#recopies">ci-dessous</a>)</td></tr>
 </table></div>
-<!-- EDIT9 TABLE [2668-2877] -->
-<p class="level4">
-Cas particulier, qui n&#039;est pas à proprement parler une condition mais un instruction: 
+<p class="level2">
+Les actions MIDI permettent de piloter WhiteCat lui-même : en reliant la sortie MIDI à son entrée par un port MIDI virtuel (loopMIDI sous Windows, par exemple), toutes les fonctions assignables en MIDI deviennent accessibles aux macros.
 </p>
-<div class="table sectionedit10"><table class="inline">
-	<tr class="row0">
-		<td class="col0"> Follow </td>
-	</tr>
-</table></div>
-<!-- EDIT10 TABLE [2968-3010] -->
-<p class="level4">
-Dans la plus part des cas, Val 1 ne sert à rien. 
-Il sert lors de la recopie de l&#039;intensité d&#039;un circuit sur un autre circuit (catégories  Ch&gt;FaderNum et Ch&gt;Stage). 
-Dans ce cas, Val 1 est un numéro de circuit.
-</p>
-<!-- EDIT8 SECTION "Condition" [2606-3226] -->
-<h4 class="sectionedit11"><a name="val_1" id="val_1">Val 1</a></h4>
 
-<p class="level4">
-A part Follow, Val 1 est donc la valeur du circuit définissant la condition.
-</p>
-<!-- EDIT11 SECTION "Val 1" [3227-3318] -->
-<h4 class="sectionedit12"><a name="action" id="action">Action</a></h4>
+<h2><a name="recopies" id="recopies">Recopier un circuit : Ch&gt;FaderNum et Ch&gt;Stage</a></h2>
 
-<p class="level4">
-Il y a plusieurs actions, certaines ne sont exécutées que pour certaines conditions:
+<p class="level2">
+Dans les deux cas, la <strong>source</strong> est toujours le circuit qui porte la macro, et <strong>Val 1</strong> est le circuit qui <strong>reçoit</strong> la valeur.
 </p>
-<div class="table sectionedit13"><table class="inline">
-	<tr class="row0">
-		<td class="col0"> Bang Banger </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Déclenche le banger Val 2 </td>
-	</tr>
-	<tr class="row1">
-		<td class="col0"> Load Audio </td><td class="col1"> Uniquement en Follow </td><td class="col2"> Charge le numéro de fichier donné par la valeur du circuit dans le player audio Val 2 </td>
-	</tr>
-	<tr class="row2">
-		<td class="col0 leftalign"> Play A.Pl  </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Déclenche le play du lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row3">
-		<td class="col0 leftalign"> Stop A.Pl  </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Stoppe le lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row4">
-		<td class="col0 leftalign"> Seek A.Pl  </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Rembobine le lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row5">
-		<td class="col0 leftalign"> Loop ON A.Pl  </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Enclenche le mode loop du lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row6">
-		<td class="col0 leftalign"> Loop OFF A.Pl  </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Stoppe le mode loop du lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row7">
-		<td class="col0 leftalign"> Volume A.Pl  </td><td class="col1"> Uniquement en Follow </td><td class="col2"> Pilote le niveau du lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row8">
-		<td class="col0 leftalign"> Pan A.Pl  </td><td class="col1"> Uniquement en Follow </td><td class="col2"> Pilote le pan du lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row9">
-		<td class="col0 leftalign"> Pitch A.Pl  </td><td class="col1"> Uniquement en Follow </td><td class="col2"> Pilote le pitch du lecteur audio Val 2 </td>
-	</tr>
-	<tr class="row10">
-		<td class="col0"> Midi CH15 CC </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Permet d&#039;émettre un signal midi Ctrl Change, Channel 15 , Pitch Val 2 </td>
-	</tr>
-	<tr class="row11">
-		<td class="col0"> Midi CH15 Key-On </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Permet d&#039;émettre un signal midi Key On, Channel 15 , Pitch Val 2 </td>
-	</tr>
-	<tr class="row12">
-		<td class="col0"> Midi CH15 Key-Off </td><td class="col1"> Toutes conditions y compris Follow </td><td class="col2"> Permet d&#039;émettre un signal midi Key-Off, Channel 15 , Pitch Val 2 </td>
-	</tr>
-	<tr class="row13">
-		<td class="col0"> Fader Level </td><td class="col1"> Uniquement en Follow </td><td class="col2"> Pilote le niveau du fader Val 2 </td>
-	</tr>
-	<tr class="row14">
-		<td class="col0"> Fader LFOSPeed </td><td class="col1"> Uniquement en Follow </td><td class="col2"> Pilote la vitesse des LFO du fader Val 2 </td>
-	</tr>
-	<tr class="row15">
-		<td class="col0">Ch&gt;FaderNum</td><td class="col1"> Uniquement en Follow </td><td class="col2"> Recopie l&#039;intensité du circuit de macro dans le circuit Val1, dans le dock utilisé par le fader Val 2</td>
-	</tr>
-	<tr class="row16">
-		<td class="col0">Ch&gt;Stage</td><td class="col1"> Uniquement en Follow </td><td class="col2"> Recopie l&#039;intensité du circuit de macro dans le circuit Val1, multiplié par le ration en % de Val 2</td>
-	</tr>
-</table></div>
-<!-- EDIT13 TABLE [3421-5157] -->
-<p class="level4">
-Noter que grâce au midi, en utilisant MidiYoke comme entrée / sortie midi, vous pouvez réémettre dans WhiteCat et ainsi manipuler toutes les fonctions assignables en midi.
+<p class="level2">
+<strong>Ch&gt;FaderNum</strong> : le niveau du circuit source devient le niveau du circuit Val 1 dans le dock actif du fader <strong>Val 2</strong>. Le circuit Val 1 sort ensuite selon le niveau du fader, comme tout circuit de ce dock. Le dock doit être un dock de circuits (pas une mémoire, un chaser, une grille…), sinon son contenu est réécrit en permanence et la recopie ne se voit pas.
 </p>
-<!-- EDIT12 SECTION "Action" [3319-5335] -->
-<h3 class="sectionedit14"><a name="exemple_concretlecteur_audio_sur_deux_circuits" id="exemple_concretlecteur_audio_sur_deux_circuits">Exemple concret: lecteur audio sur deux circuits</a></h3>
+<p class="level2">
+Exemple : sur le circuit 39, macro <strong>Follow / 40 / Ch&gt;FaderNum / 1 / ON</strong>. Fader 1 levé, quand on monte le circuit 39, le circuit 40 suit à travers le fader 1.
+</p>
+<p class="level2">
+<strong>Ch&gt;Stage</strong> : le niveau du circuit source, multiplié par <strong>Val 2</strong> en %, devient le niveau de scène du circuit Val 1 (Val 2 = 100 : copie à l&#039;identique ; 50 : moitié).
+</p>
+<p class="level2">
+Ch&gt;Stage écrit seulement dans la scène. Si le circuit Val 1 reçoit aussi un niveau d&#039;un fader (par exemple un fader dont le dock contient à la fois le circuit source et le circuit Val 1), il a deux sources presque égales : le fader, immédiat, et la copie de scène, qui suit avec un léger temps de retard. C&#039;est la plus haute qui sort, et sa case passe du bleu (scène) à l&#039;orange (fader) quand les deux se croisent, surtout aux faibles niveaux. Ce n&#039;est pas un défaut : pour l&#039;éviter, ne pas mettre le circuit Val 1 dans le même dock que le circuit source.
+</p>
 
-<p class="level3">
-Circuit 1: 
+<h2><a name="exemple" id="exemple">Exemple : un lecteur audio sur deux circuits</a></h2>
+
+<p class="level2">
+<strong>Circuit 1</strong> : son niveau choisit le numéro du fichier audio et le charge dans le lecteur audio 1 (Follow / Load Audio / 1).
 </p>
-<ul class="level3">
-<li class="level1"><div class="li"> choisit le numéro de fichier audio et l&#039;affecte au Player audio 1 ( en follow)</div>
-</li>
+<p class="level2"><img src="channel_macro_circ1.jpeg" class="mediacenter" alt="Macro du circuit 1" /></p>
+<p class="level2">
+<strong>Circuit 2</strong> :
+</p>
+<ul class="level2">
+<li class="level1"><div class="li"> s&#039;il dépasse 0, il lance le lecteur audio 1 (&gt; 0 / Play A.Pl / 1) ;</div></li>
+<li class="level1"><div class="li"> s&#039;il revient à 0, il arrête et rembobine le lecteur audio 1 (== 0 / Stop A.Pl / 1, puis == 0 / Seek A.Pl / 1) ;</div></li>
+<li class="level1"><div class="li"> son niveau pilote le volume du lecteur audio 1 (Follow / Volume A.Pl / 1).</div></li>
 </ul>
-
-<p class="level3">
-<img src="channel_macro_circ1.jpeg" class="media" title="channel_macro_circ1.jpg" alt="channel_macro_circ1.jpg" />
+<p class="level2"><img src="channel_macro_circ2.jpeg" class="mediacenter" alt="Macros du circuit 2" /></p>
+<p class="level2">
+Il suffit alors d&#039;enregistrer les niveaux des circuits 1 et 2 dans les mémoires : le son est géré par le séquentiel, avec ses temps de fondu.
 </p>
 
-<p class="level3">
-Circuit 2: 
-</p>
-<ul class="level3">
-<li class="level1"><div class="li"> si le circuit 2 est supérieur à 0, lance le play du lecteur audio 1</div>
-</li>
-<li class="level1"><div class="li"> si le circuit 2 est égal à 0, stoppe et rembobine le lecteur audio 1</div>
-</li>
-<li class="level1"><div class="li"> le niveau du circuit 2 pilote le volume du lecteur audio 1</div>
-</li>
-</ul>
-
-<p class="level3">
-<img src="channel_macro_circ2.jpeg" class="media" title="channel_macro_circ2.jpg" alt="channel_macro_circ2.jpg" />
-</p>
-<!-- EDIT14 SECTION "Exemple concret: lecteur audio sur deux circuits" [5336-] --></div>
+</div>
 </body>
 </html>

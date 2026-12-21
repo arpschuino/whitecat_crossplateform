@@ -94,7 +94,10 @@ AffectSoundFile(channel_macro_val[the_chan][num_macro][1]-1);
 
 break;
 case 3://Play A.Pl
-if(player_ignited[channel_macro_val[the_chan][num_macro][1]-1]==1)
+// [fix macro play] ne declenche que si le lecteur n'est pas deja en lecture
+// (le backend SDL2 relance au debut si play() est appele en cours de lecture).
+if(player_ignited[channel_macro_val[the_chan][num_macro][1]-1]==1
+   && !player_op_is_playing(channel_macro_val[the_chan][num_macro][1]-1))
 {
 switch(channel_macro_val[the_chan][num_macro][1]-1)
 {
@@ -214,7 +217,7 @@ lev_to_do=((float)MergerArray[the_chan])/255.0;
 
 if(channel_macro_reaction[the_chan][num_macro]==8)
 {
-lev_to_do=127.0-lev_to_do;
+lev_to_do=1.0-lev_to_do; // [fix] volume 0..1 (etait 127-x -> toujours plein volume)
 }
 if(lev_to_do>1.0){lev_to_do=1.0;}
 else if(lev_to_do<0.0){lev_to_do=0.0;}
@@ -376,7 +379,7 @@ midi_levels[196+ num_f]=(int)(MergerArray[the_chan]/2);
 if(channel_macro_reaction[the_chan][num_macro]==8)
 {
 lfo_speed[ num_f]=127-lfo_speed[ num_f];
-midi_levels[ num_f]=127-midi_levels[ num_f];
+midi_levels[196+num_f]=127-midi_levels[196+num_f]; // [fix] etait midi_levels[num_f] = niveau MIDI du FADER, pas sa vitesse LFO
 }
 
 if(midi_send_out[196+num_f]==1)
@@ -422,6 +425,11 @@ return(0);
 
 int do_channels_macro()
 {
+// [refresh macros] une macro qui se declenche change des niveaux sans entree utilisateur :
+// on reveille l'affichage quelques ticks (sinon en idle la valeur finale n'apparait qu'au
+// rafraichissement stable ~1 s). Hold : wc_request_refresh est limite a ~26/s.
+static int macro_refresh_hold = 0;
+bool macro_fired = false;
 for(int i=1;i<513;i++)
 {
 
@@ -466,6 +474,7 @@ for(int i=1;i<513;i++)
    {
    do_the_macro_of_the_channel(i,evo);
    sprintf(string_Last_Order,"Channel %d: Macro %d !",i, evo+1);
+   macro_fired = true;
    }
      //fin macro on et diff  d etat
    }
@@ -474,11 +483,75 @@ for(int i=1;i<513;i++)
   previous_state_of_outputted_channels[i]=MergerArray[i];//stockage pour declenchements
 }
 //fin 512 circuits
+if(macro_fired) macro_refresh_hold = 6;
+if(macro_refresh_hold > 0) { wc_request_refresh(); macro_refresh_hold--; }
 
 return(0);
 }
 
 
+
+// [val1 macros] Val 1 n'a pas la meme unite selon la condition : seuil (en % ou dmx selon
+// l'affichage, stocke en 0-255) ou Follow (numero de circuit). Au changement de condition,
+// on garde le NOMBRE AFFICHE et on le convertit dans la nouvelle unite (40 % -> circuit 40).
+static void channel_macro_set_reaction(int ch, int i, int newr)
+{
+int oldr=channel_macro_reaction[ch][i];
+int v=channel_macro_val[ch][i][0];
+bool was_follow=(oldr>=7), is_follow=(newr>=7);
+if(was_follow!=is_follow)
+{
+if(!was_follow)   // seuil -> Follow : valeur affichee = numero de circuit
+{
+if(dmx_view==0){ v=(int)(((float)v)/2.55); }
+}
+else              // Follow -> seuil : numero affiche = seuil
+{
+if(dmx_view==0)
+{
+if(v>100) v=100;
+v=(int)((v*2.55)+1);
+if(v==1) v=0;
+}
+else if(v>255) v=255;
+}
+channel_macro_val[ch][i][0]=v;
+}
+channel_macro_reaction[ch][i]=newr;
+}
+
+// [molette macros] en mode edit, la molette au survol fait defiler la condition (comportement)
+// ou l'action d'une macro, comme dans le banger. Appelee a chaque frame par Channel_macros_visu.
+void Channel_macros_wheel(int xlist, int ylist)
+{
+static int last_z = 0;
+int delta = mouse_z - last_z;
+last_z = mouse_z;
+if(index_edit_listproj!=1 || window_focus_id!=W_LIST || last_ch_selected==0) return;
+for(int i=0;i<nbre_macros_per_channel;i++)
+{
+if(mouse_y<=ylist+25+(25*i) || mouse_y>=ylist+25+(25*i)+20) continue;
+int *v=0; int maxv=0;
+if(mouse_x>xlist && mouse_x<xlist+80)
+{ v=&channel_macro_reaction[last_ch_selected][i]; maxv=max_channel_macro_reaction; }
+else if(mouse_x>xlist+140 && mouse_x<xlist+140+80)
+{ v=&channel_macro_action[last_ch_selected][i]; maxv=max_channel_macro_action; }
+if(!v) return;
+bool is_reaction=(v==&channel_macro_reaction[last_ch_selected][i]);
+wheel_used_by_window = 1; // la molette edite la macro, pas les circuits selectionnes
+if(delta!=0)
+{
+// un pas par cran, comme le banger : mouse_z avance de 2 par cran (graphics_backend.h
+// incremente mouse_z ET position_mouse_z, qui ecrit aussi dans mouse_z)
+int n=(*v+(delta>0?1:-1))%(maxv+1);   // boucle comme le clic
+if(n<0) n+=maxv+1;
+if(is_reaction) channel_macro_set_reaction(last_ch_selected,i,n);
+else *v=n;
+wc_request_refresh();
+}
+return;
+}
+}
 
 int Channel_macros_core(int xlist, int ylist)
 {
@@ -495,8 +568,8 @@ if( mouse_y>ylist+25+(25*i) && mouse_y<ylist+25+(25*i)+20 )
 if(mouse_x>xlist && mouse_x<xlist+80  )
 {
 if(channel_macro_reaction[last_ch_selected][i]<max_channel_macro_reaction)
-{channel_macro_reaction[last_ch_selected][i]++;}
-else {channel_macro_reaction[last_ch_selected][i]=0;}
+{channel_macro_set_reaction(last_ch_selected,i,channel_macro_reaction[last_ch_selected][i]+1);}
+else {channel_macro_set_reaction(last_ch_selected,i,0);}
 mouse_released=1;
 }
 
@@ -655,6 +728,19 @@ return(0);
 
 
 
+// [inline edit] nom de circuit edite au double-clic : a la validation, mettre a jour le nom
+// des docks Direct Channel (DCH) qui pilotent ce circuit (comme le chemin F5)
+static int list_inline_chan=0;
+static void list_inline_commit()
+{
+int ch=list_inline_chan;
+if(ch<1 || ch>512) return;
+for(int fa=0;fa<48;fa++)
+for(int dk=0;dk<6;dk++)
+if(DockTypeIs[fa][dk]==10 && FaderDirectChan[fa][dk]==ch)
+{ strcpy(DockName[fa][dk],descriptif_projecteurs[ch]); }
+}
+
 int do_logical_liste_projecteurs(int xlist,int ylist)
 {
 
@@ -666,7 +752,14 @@ if(mouse_x>(xlist+60) && mouse_x<(xlist+60)+185 && mouse_y>(ylist+50+(25*co))-15
 if(co+line_list_is<513)
 {
 
-if(index_type==1 && index_edit_listproj==1)
+// [inline edit] mode edit + double-clic -> saisie directe du nom (sans F5)
+if(index_edit_listproj==1 && mouse_double_click)
+{
+list_inline_chan=co+line_list_is;
+wc_inline_begin(descriptif_projecteurs[co+line_list_is], 25, 175, list_inline_commit);
+mouse_released=1;
+}
+else if(index_type==1 && index_edit_listproj==1)
 {
 for(int tt=0;tt<24;tt++)
 {

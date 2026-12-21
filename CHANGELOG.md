@@ -2,6 +2,18 @@
 
 ## Version 0.9.2 (en cours — Jacques Bouault)
 
+### Channel Macros et fenêtre LIST — retours d'Olivier (décembre)
+
+- **Fix : Follow + Play A.Pl relançait le son au début à chaque mouvement du circuit** (et ne le laissait jouer qu'une fois le circuit immobile). Play ne fait plus rien si le lecteur joue déjà.
+- **Fix : Volume A.Pl en Follow Inv.** restait toujours au maximum ; **FaderLFOSpeed en Follow Inv.** renvoyait la valeur MIDI inversée sur le niveau du fader au lieu de sa vitesse LFO.
+- **Macros : l'affichage suit immédiatement** les niveaux modifiés par une macro (Ch>FaderNum, Fader Level…), au lieu d'attendre jusqu'à une seconde.
+- **Macros : Val 1 garde le nombre affiché quand on change de condition** et le convertit (seuil de 40 % ↔ circuit 40). Avant, 40 tapé avec un seuil devenait le circuit 103 en Follow.
+- **Macros : la molette fait défiler Condition et Action** au survol, en mode edit (comme dans le Banger).
+- **Liste : le numéro des circuits qui portent des macros est en vert** (vif : au moins une macro active ; pâle : définie mais coupée).
+- **Liste : nom d'un circuit édité au double-clic** en mode edit (Entrée valide, Échap annule) ; l'ancienne méthode par la fenêtre NAME reste.
+- **Fix : reset show** : le damper des faders (marche/arrêt et type) restait celui du spectacle précédent.
+- **Doc : page LIST / Channel Macros refaite** (FR/EN), Ch>FaderNum et Ch>Stage expliqués, nouvelles captures.
+
 ### Paquets Linux / Raspberry Pi / Mac, saisie directe de l'IP — retours de Théo (décembre)
 
 - **Paquets Linux, Raspberry Pi et Mac fabriqués automatiquement** (GitHub Actions, `.github/workflows/build.yml`, scripts `scripts/pack_linux.sh`, `pack_mac.sh`, `mac_deps.sh`). Linux compilé sur Ubuntu 22.04 : fonctionne sur Ubuntu 22.04+, Debian 12, Raspberry Pi OS Bookworm. Documentation incluse.

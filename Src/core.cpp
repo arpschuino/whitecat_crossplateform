@@ -5500,6 +5500,8 @@ int GlobInit()
             Fader_dampered[in].set_target_val(Fader[in]);
             Fader_dampered[in].set_damper_decay(1.0);
             Fader_dampered[in].set_damper_dt(0.1);
+            fader_damper_is_on[in]=0; // [fix] show neuf : damper eteint (sinon herite du show precedent)
+            Fader_dampered[in].set_damper_mode(0); // [fix] type de damper par defaut (idem)
             FaderLocked[in]=0;
             LockFader_is_FullLevel[in]=0;
             StateOfFaderBeforeLock[in]=0;
