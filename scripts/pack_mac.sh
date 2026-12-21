@@ -63,7 +63,10 @@ if [ -f "$RT/gfx/logo.png" ]; then
     iconutil -c icns "$IS" -o "$APP/Contents/Resources/whitecat.icns" || echo "icône non créée"
 fi
 
-MINOS=$(otool -l "$APP/Contents/MacOS/Whitecat_Crossplatform" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')
+# binaire universel : la version minimale est la plus petite des architectures (Intel 10.13, Apple Silicon 11.0)
+EXEBIN="$APP/Contents/MacOS/Whitecat_Crossplatform"
+MINOS=$(for a in $(lipo -archs "$EXEBIN"); do otool -arch "$a" -l "$EXEBIN" | awk '/LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX/{f=1} f&&/minos|^ *version/{print $2; exit}'; done | sort -V | head -1)
+echo "== Architectures : $(lipo -archs "$EXEBIN")"
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
