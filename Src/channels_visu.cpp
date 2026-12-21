@@ -271,17 +271,17 @@ int ClassicalChannelSpace( int xchan, int ychan,  int scroll)//les 512 circuits
 //
                         if(bufferFaders[num_circ]>0)
                         {
-                            circuitfaderlevel.Print(ol::ToString((int) (((float)(wc::lvl_to_dmx8(bufferFaders[num_circ])) /2.55))) ,(xchan + (xposch)),((ypos_l) + 84 - ypos_ch),CENTER );
+                            circuitfaderlevel.Print(ol::ToString(wc::lvl_to_pct(bufferFaders[num_circ])) ,(xchan + (xposch)),((ypos_l) + 84 - ypos_ch),CENTER );
                         }
 //blind
                         if( index_blind==1 && bufferBlind[num_circ]>0)
                         {
-                            circuitblindlevel.Print(ol::ToString((int) (((float)(wc::lvl_to_dmx8(bufferBlind[num_circ])) /2.55))) ,(xchan + (xposch)),((ypos_l) + 94 - ypos_ch),CENTER );
+                            circuitblindlevel.Print(ol::ToString(wc::lvl_to_pct(bufferBlind[num_circ])) ,(xchan + (xposch)),((ypos_l) + 94 - ypos_ch),CENTER );
                         }
 //affichage niveau inspekt fader
                         if(index_inspekt==1 && show_who_is_in_FADER_DOCK[num_circ]==1)
                         {
-                            petitpetitchiffre.Print(ol::ToString((int)(((float)(FaderDockContains[over_fader][over_dock][num_circ]) /2.55))) ,(xchan + (xposch))+15,((ypos_l) + 100 -ypos_ch),CENTER );
+                            petitpetitchiffre.Print(ol::ToString(((int)FaderDockContains[over_fader][over_dock][num_circ]*100+127)/255) ,(xchan + (xposch))+15,((ypos_l) + 100 -ypos_ch),CENTER );
                         }
 //inspekt track
                         if(index_inspekt==1 && i_m_over_a_track==1 && over_track_show_channel[num_circ]>0)
@@ -793,17 +793,17 @@ int Draw_Channel_Preset_View(int xchan, int ychan,  int prst_v)
 //
                         if(bufferFaders[num_circ]>0)
                         {
-                            circuitfaderlevel.Print(ol::ToString((int) (((float)(wc::lvl_to_dmx8(bufferFaders[num_circ])) /2.55))) ,(xchan + (xposch)),ypos_ch+50,CENTER );
+                            circuitfaderlevel.Print(ol::ToString(wc::lvl_to_pct(bufferFaders[num_circ])) ,(xchan + (xposch)),ypos_ch+50,CENTER );
                         }
 //blind
                         if( index_blind==1 && bufferBlind[num_circ]>0)
                         {
-                            circuitblindlevel.Print(ol::ToString((int) (((float)(wc::lvl_to_dmx8(bufferBlind[num_circ])) /2.55))) ,(xchan + (xposch)),ypos_ch+60,CENTER );
+                            circuitblindlevel.Print(ol::ToString(wc::lvl_to_pct(bufferBlind[num_circ])) ,(xchan + (xposch)),ypos_ch+60,CENTER );
                         }
 //affichage niveau inspekt fader
                         if(index_inspekt==1 && show_who_is_in_FADER_DOCK[num_circ]==1)
                         {
-                            petitpetitchiffre.Print(ol::ToString((int)(((float)(FaderDockContains[over_fader][over_dock][num_circ]) /2.55))) ,(xchan + (xposch))+15,ypos_ch+60,CENTER );
+                            petitpetitchiffre.Print(ol::ToString(((int)FaderDockContains[over_fader][over_dock][num_circ]*100+127)/255) ,(xchan + (xposch))+15,ypos_ch+60,CENTER );
                         }
 //inspekt track
                         if(index_inspekt==1 && i_m_over_a_track==1 && over_track_show_channel[num_circ]>0)

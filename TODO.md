@@ -28,6 +28,8 @@ Tout est poussé sur GitHub (`arpschuino`) — canal fiable entre postes. **Ne p
 
 ## 🐞 Bugs à corriger
 
+- [ ] **Reset show : vérifier que chaque partie remet tout à plat** (21/12/2026) — la partie « contenu des faders » oubliait le marche/arrêt et le type du damper (corrigé dans `GlobInit`, core.cpp). Comparer, partie par partie (séquentiel, chasers, bangers, grilles, écho, audio, MIDI…), ce que `save_show.cpp` enregistre avec ce que `GlobInit` remet à zéro.
+
 - [x] **Latence dans l'affichage des temps de la séquence** — CORRIGÉ (09/07) : le rendu était en cap idle → `affect_time_entry_to_mem` recalcule (`do_sprintf_job`) + force le refresh (`wc_request_refresh`), et idem après les paires délai/temps de la touche « L ». Au passage : saisie « 80 » → 1:20 (report des secondes ≥ 60 sur les minutes) et nettoyage du flag mort `someone_changed_in_sequences`.
 
 ## ⚠️ À faire avant chaque release
@@ -239,6 +241,7 @@ Cibles :
 
 - [ ] **Espace Faders** (`espace_faders2.html`) : `descriptif_fader.png` (sans numéro jaune ni damper), `faders_hipass.jpeg`, `midi_do_orders_affect.jpeg` (ancienne page de config MIDI), et plus généralement les captures de 2014 (docks, LFO, StopPos, Lock, accéléromètre, courbe, MIDI). Fait : `faders_direct_chan.png`.
 - [ ] **FX modes** (`fx_modes.html`) : `faderfx_sur_seq.png`, captures Fgroup. Fait : `faders_fx_choice.png`. Schéma des calques dessiné dans la page (l'ancien `synopt_buffer.jpeg` est gardé dans doc/ pour l'instant).
+- [x] **Liste / Channel Macros** (`liste.html`, refaite le 22/12/2026) : fait `list_button_2.png` et `list_window.png`. `channel_macro_audiopl.jpeg` n'est plus utilisée (à retirer de doc/ avec les autres).
 - [ ] **Minifaders** (`minifaders2.html`) : `minifaders_selected.jpeg` (anciens numéros orange). Fait : `minifaders_window.png`.
 - Une fois les nouvelles captures en place, retirer de `doc/` les anciennes images devenues inutiles (`synopt_buffer.jpeg`, `faders_fx_choice.jpeg`, `faders_direct_chan.jpeg`…) après vérification qu'aucune page ne les utilise.
 

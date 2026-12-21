@@ -43,8 +43,10 @@ WWWWWWWW           C  WWWWWWWW   |
 *
  **/
 
+void Channel_macros_wheel(int xlist, int ylist); // list_proj_core.cpp
 int Channel_macros_visu(int xlist, int ylist)
 {
+Channel_macros_wheel(xlist, ylist);
 
 Line(Vec2D(xlist,ylist),Vec2D(xlist+300,ylist)).Draw(CouleurLigne.WithAlpha(0.5));
 char titlemacro[36];
@@ -283,7 +285,20 @@ if(Selected_Channel[co+line_list_is]==1)
 NameList.DrawOutline(CouleurLigne);
 }
 sprintf(listnum,"Ch. %d :",co+line_list_is);
+// [macros visibles] numero en vert vif si au moins une macro active (On), vert pale si une
+// macro est definie (action choisie) mais aucune active
+{
+int _cm=co+line_list_is; int _mstate=0;
+for(int _m=0;_m<nbre_macros_per_channel;_m++)
+{
+if(channel_macro_action[_cm][_m]!=0)
+{ if(macro_channel_on[_cm][_m]==1){_mstate=2;break;} _mstate=1; }
+}
+if(_mstate==2) petitchiffre.SetColor(Rgba(0.35,1.0,0.35));
+else if(_mstate==1) petitchiffre.SetColor(Rgba(0.55,0.75,0.55));
 petitchiffre.Print( listnum,(xlist+10), (ylist+50+(25*co)));
+if(_mstate) petitchiffre.SetColor(CouleurLigne);
+}
 
 if(dmx_view==1)
 {
@@ -306,18 +321,20 @@ else if(dmx_view==0)
 int leveltoshowis;
 if(wc::lvl_to_dmx8(bufferSequenciel[co+line_list_is])>=wc::lvl_to_dmx8(bufferFaders[co+line_list_is]))
 {
-    leveltoshowis=(int)(((float)(wc::lvl_to_dmx8(bufferSequenciel[co+line_list_is]))/2.55));
+    leveltoshowis=wc::lvl_to_pct(bufferSequenciel[co+line_list_is]);   // arrondi 16 bit, comme la grille
 }
 if(wc::lvl_to_dmx8(bufferFaders[co+line_list_is])>wc::lvl_to_dmx8(bufferSequenciel[co+line_list_is]))
 {
-    leveltoshowis=(int)(((float)(wc::lvl_to_dmx8(bufferFaders[co+line_list_is]))/2.55));
+    leveltoshowis=wc::lvl_to_pct(bufferFaders[co+line_list_is]);   // arrondi 16 bit, comme la grille
 }
 if(leveltoshowis>0)
 {
 petitpetitchiffre.Print( ol::ToString(leveltoshowis), (xlist+245),(ylist+50+(25*co)));
 }
 }
-petitchiffre.Print( descriptif_projecteurs[co+line_list_is],(xlist+60), (ylist+50+(25*co)));
+if(wc_inline_editing(descriptif_projecteurs[co+line_list_is]))
+ wc_inline_render(xlist+60, ylist+50+(25*co), ylist+37+(25*co), ylist+56+(25*co));
+else petitchiffre.Print( descriptif_projecteurs[co+line_list_is],(xlist+60), (ylist+50+(25*co)));
 //freeze : estompe la ligne + F rouge (coherent avec la vue circuits)
 if(freeze_levels.count(co+line_list_is))
 {
