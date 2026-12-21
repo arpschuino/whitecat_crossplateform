@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# WhiteCat — empaquetage macOS (Apple Silicon)
+# WhiteCat — empaquetage macOS (binaire universel : Apple Silicon + Intel)
 # ------------------------------------------------------------
 #   scripts/pack_mac.sh NOM_DU_PAQUET DOSSIER_RUNTIME [LIBELLE]
 #
@@ -47,7 +47,7 @@ if [ -d "$RT/ressources/arduino" ]; then
     (cd "$RT/ressources" && zip -qr arduino.zip arduino && rm -rf arduino)
 fi
 cp "$ROOT/scripts/LISEZMOI_MAC.txt" "$D/LISEZMOI_MAC.txt"
-sed -i '' "1s|.*|WhiteCat $LABEL — macOS (Apple Silicon)|" "$D/LISEZMOI_MAC.txt"
+sed -i '' "1s|.*|WhiteCat $LABEL — macOS (Apple Silicon et Intel)|" "$D/LISEZMOI_MAC.txt"
 
 # --- application ---
 cp "$EXE" "$APP/Contents/MacOS/Whitecat_Crossplatform"

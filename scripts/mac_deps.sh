@@ -18,7 +18,7 @@ set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEPS="${1:-$ROOT/whitecatlib/mac}"
-export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}"
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-10.13}"   # le plus ancien accepte par les outils Apple actuels
 HARU_TAG="v2.4.5"
 mkdir -p "$DEPS/Frameworks" "$DEPS/include/SDL2" "$DEPS/lib"
 TMP="$(mktemp -d)"
@@ -67,7 +67,7 @@ if [ ! -f "$DEPS/lib/libhpdf.a" ]; then
         -DBUILD_SHARED_LIBS=OFF \
         -DCMAKE_DISABLE_FIND_PACKAGE_PNG=ON \
         -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOSX_DEPLOYMENT_TARGET" \
-        -DCMAKE_OSX_ARCHITECTURES=arm64 \
+        -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
         -DCMAKE_INSTALL_PREFIX="$DEPS" >/dev/null
     cmake --build "$TMP/haru_build" -j4 >/dev/null
     cmake --install "$TMP/haru_build" >/dev/null
