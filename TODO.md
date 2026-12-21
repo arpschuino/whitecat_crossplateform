@@ -75,6 +75,10 @@ Tout est poussé sur GitHub (`arpschuino`) — canal fiable entre postes. **Ne p
 
 ---
 
+## Idées (non prioritaires)
+
+- [ ] **Lumière pilotée par le son** (suggestion d'Olivier, 21/12/2026) : le niveau sonore des lecteurs audio (AudioPlayer) module un ou plusieurs faders / mémoires / circuits. Il faut mesurer le niveau (enveloppe) dans le mixeur SDL, puis l'exposer comme source (macro de circuit, dock de fader ou assignation). Pas prioritaire.
+
 ## Interop ASCII — export/import Eos & Congo/Cobalt
 
 Import Eos/Congo (cue list, patch 8/16 bit, masters, noms) ✅ ; export Eos-flavored ✅ ; export Congo/Cobalt par template-splice (cues+patch+masters+délais) ✅. Reste :
