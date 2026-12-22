@@ -1,8 +1,10 @@
-WhiteCat — macOS (Apple Silicon)
+WhiteCat — macOS (Apple Silicon et Intel)
 =================================================
 
-Console d'éclairage scénique. Version macOS pour Mac Apple Silicon (M1, M2, M3, M4...).
-Stage lighting console. macOS build for Apple Silicon Macs (M1, M2, M3, M4...).
+Console d'éclairage scénique. Version macOS pour Mac Apple Silicon (M1, M2...) et Mac Intel,
+macOS 10.13 (High Sierra) ou plus récent.
+Stage lighting console. macOS build for Apple Silicon (M1, M2...) and Intel Macs,
+macOS 10.13 (High Sierra) or later.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -75,14 +77,12 @@ NOTES
 ------
 FR : - Version de test : merci de signaler tout problème.
      - Le suivi vidéo (OpenCV) est désactivé sur Mac.
-     - Mac Intel : non pris en charge.
      - Projet : https://arpschuino.fr/telechargements.php#WCat
      - Repris et modernisé par Jacques Bouault (arpschuino.fr), 2026.
        Œuvre originale : Christoph Guillermet (2009-2016).
 
 EN : - Test version: please report any problem.
      - Video tracking (OpenCV) is disabled on Mac.
-     - Intel Macs: not supported.
      - Project: https://arpschuino.fr/telechargements.php#WCat
      - Maintained and modernised by Jacques Bouault (arpschuino.fr), 2026.
        Original work: Christoph Guillermet (2009-2016).
